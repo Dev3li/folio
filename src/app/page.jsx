@@ -7,6 +7,7 @@ import Work from "@/sections/Work";
 import Connect from "@/sections/Connect";
 import ScrollToTop from "@/components/ScrollToTop";
 import Footer from "@/components/Footer";
+import PathMap from "@/sections/PathMap";
 
 function Divider() {
   return (
@@ -26,11 +27,12 @@ export default function HomePage() {
         <Divider />
         <About />
         <Divider />
+        <Learning />
+        <Divider />
+        {/* <PathMap/> */}
         <Skills />
         <Divider />
         <Services />
-        <Divider />
-        <Learning />
         <Divider />
         <Work />
         <Divider />

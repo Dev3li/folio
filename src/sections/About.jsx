@@ -69,16 +69,21 @@ export default function About() {
             <p className="font-sans text-[15px] md:text-base leading-[1.8] text-ink/70 max-w-155">
               {profile.bio.split("React").length > 1 ? (
                 <>
-                  I'm a Full-Stack Developer who enjoys turning ideas into
-                  practical, well-crafted digital products. I care about writing
-                  clean, maintainable code, building intuitive user experiences,
-                  and solving problems with thoughtful engineering. I'm a fast
-                  learner who adapts quickly to new technologies and challenges.
-                  I value clear communication, collaboration, and understanding
-                  the bigger picture behind every project. I believe great
-                  software isn't just about making things work — it's about
-                  making them work well, for both users and the people building
-                  them.
+                  I'm a {<H>Full-Stack</H>} Developer who enjoys turning ideas
+                  into practical, well-crafted digital {<H>products</H>}. I care
+                  about writing clean, maintainable code, {<H>building</H>}
+                  intuitive user experiences, and solving problems with
+                  thoughtful {<H>engineering</H>}. I'm a fast learner who adapts
+                  quickly to new technologies and {<H>challenges</H>}. I value
+                  clear communication, collaboration, and {<H>understanding</H>}
+                  the bigger picture behind every project. I {
+                    <H>believe</H>
+                  }{" "}
+                  great software isn't just about making {<H>things</H>}
+                  work — it's about making them work well, {
+                    <H>for both</H>
+                  }{" "}
+                  users and the people building them.
                 </>
               ) : (
                 profile.bio
