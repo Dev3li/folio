@@ -1,5 +1,4 @@
 import { profile } from "@/data/content";
-import { spans } from "next/dist/build/webpack/plugins/profiling-plugin";
 
 function H({ children }) {
   return (
