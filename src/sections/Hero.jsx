@@ -1,0 +1,191 @@
+import { profile } from "@/data/content";
+
+const techs = ["Next.js", "Node.js", "Supabase", "TypeScript"];
+
+export default function Hero() {
+  return (
+    <section
+      id="home"
+      className="relative min-h-dvh flex flex-col justify-center overflow-hidden"
+    >
+      {/* background layer */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-[0.015]"
+        style={{
+          backgroundImage: `
+            repeating-linear-gradient(0deg, transparent, transparent 39px, #2c2c2c 39px, #2c2c2c 40px),
+            repeating-linear-gradient(90deg, transparent, transparent 39px, #2c2c2c 39px, #2c2c2c 40px)
+          `,
+          backgroundSize: "40px 40px",
+        }}
+      />
+
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-12 pt-24 pb-24 md:pt-32 md:pb-24">
+        <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-16">
+          {/* ── LEFT: content ── */}
+          <div className="md:w-[58%]">
+            <p className="font-sans text-sm md:text-base tracking-widest uppercase text-ink-light mb-3 md:mb-4">
+              Hello, I&apos;m
+            </p>
+
+            <div className="relative overflow-hidden mb-4 md:mb-5">
+              <h1 className="font-hand text-[clamp(3.2rem,14vw,5.8rem)] mb-4 leading-[0.9] text-ink relative">
+                {profile.name}
+              </h1>
+            </div>
+
+            <p className="font-sans text-base md:text-lg text-ink-light mb-4 tracking-wide">
+              Full-Stack Developer
+            </p>
+
+            <p className="font-sans text-sm md:text-base text-ink-light h-[1.4em] mb-10 md:mb-10">
+              From pixel-perfect interfaces to robust backend systems, I build
+              products end to end.
+            </p>
+
+            {/* tech badges */}
+            <div className="flex flex-wrap gap-2 mb-6 md:mb-8">
+              {techs.map((t) => (
+                <span
+                  key={t}
+                  className="px-3 py-1 font-sans text-[11px] tracking-wide bg-ink-light text-amber-50  rounded-full"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            {/* CTAs */}
+            <div className="flex  items-center gap-4 mb-4">
+              <a
+                href="#work"
+                className="btn-hand px-7 py-2.5 font-hand text-base md:text-lg text-ink  no-underline"
+              >
+                View Projects <span className="arrow">→</span>
+              </a>
+              <a
+                href={profile.resume}
+                className="font-hand text-md  text-ink-light hover:text-ink/70 transition-colors no-underline"
+              >
+                ↓ Download Resume
+              </a>
+            </div>
+
+            {/* resume */}
+            <p></p>
+          </div>
+
+          {/* ── RIGHT: decorative elements ── */}
+          <div className="hidden md:block md:w-[42%] relative min-h-[420px] select-none">
+            {/* blueprint grid */}
+            <div
+              className="absolute inset-0 opacity-[0.04] pointer-events-none"
+              style={{
+                backgroundImage: `
+                  repeating-linear-gradient(0deg, transparent, transparent 19px, #2c2c2c 19px, #2c2c2c 20px),
+                  repeating-linear-gradient(90deg, transparent, transparent 19px, #2c2c2c 19px, #2c2c2c 20px)
+                `,
+                backgroundSize: "20px 20px",
+              }}
+            />
+
+            
+            {/* diagonal construction lines */}
+            <svg
+              className="absolute inset-0 w-full h-full pointer-events-none opacity-[0.05]"
+              viewBox="0 0 400 400"
+              fill="none"
+              stroke="#2c2c2c"
+              strokeWidth="0.5"
+            >
+              <line x1="0" y1="0" x2="400" y2="400" />
+              <line x1="200" y1="0" x2="400" y2="200" />
+              <line x1="0" y1="200" x2="200" y2="400" />
+              <line x1="100" y1="0" x2="400" y2="300" />
+              <line x1="0" y1="300" x2="300" y2="400" />
+              <line x1="0" y1="100" x2="300" y2="400" />
+            </svg>
+
+            {/* browser window wireframe */}
+            <div className="absolute top-6 right-4 w-44 sketch-border opacity">
+              <div className="flex items-center gap-1.5 px-2 py-1.5 border-b border-ink/10">
+                <span className="w-1.5 h-1.5 rounded-full bg-ink/20" />
+                <span className="w-1.5 h-1.5 rounded-full bg-ink/15" />
+                <span className="w-1.5 h-1.5 rounded-full bg-ink/10" />
+                <div className="ml-auto w-20 h-2 rounded-[2px] bg-ink/6" />
+              </div>
+              <div className="h-24 bg-ink/4" />
+            </div>
+
+            {/* sticky note */}
+            <div
+              className="absolute bottom-12 left-2 w-28 p-3 rotate-[-6deg] opacity"
+              style={{
+                backgroundColor: "#FFF8DC",
+                borderRadius: "2px",
+                boxShadow: "2px 2px 0 rgba(0,0,0,0.04)",
+              }}
+            >
+              <p className="font-hand text-[10px] text-[#8B7355] leading-tight">
+                handcrafted
+                <br />
+                with care ✦
+              </p>
+            </div>
+
+            {/* arrow */}
+            <span className="absolute top-20 right-14 text-3xl text-ink/50 rotate-[-20deg]">
+              ↳
+            </span>
+
+            {/* circles */}
+            <div className="absolute bottom-20 right-8 w-16 h-16 rounded-full border border-ink/30 " />
+            <div className="absolute bottom-28 right-16 w-8 h-8 rounded-full border border-ink/30" />
+            <div className="absolute top-32 left-6 w-12 h-12 rounded-full border border-ink/30" />
+
+            {/* annotation */}
+            <p className="absolute bottom-4 right-4 font-hand text-[12px] text-ink/70">
+              craft · code · create
+            </p>
+
+            {/* folder sketch */}
+            <div className="absolute top-44 right-2 opacity">
+              <div className="w-12 h-[1px] bg-ink/30 rounded-t" />
+              <div className="w-16 h-12 border border-ink/30 rounded-b-[3px] -mt-[1px]" />
+            </div>
+
+            {/* small cross marks */}
+            <span className="absolute top-24 left-12 text-xs text-ink/30">
+              ✕
+            </span>
+            <span className="absolute bottom-32 right-12 text-xs text-ink/30">
+              ✕
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* scroll indicator */}
+      <a
+        href="#about"
+        aria-label="Scroll to explore"
+        className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 flex flex-col items-center gap-2 text-ink-light no-underline"
+      >
+        {/* mouse — desktop only */}
+        <span
+          className="hidden md:flex h-7 w-[18px] items-start justify-center rounded-full border border-ink/30 pt-1.5"
+          aria-hidden="true"
+        >
+          <span className="scroll-wheel block h-1.5 w-[2px] rounded-full bg-ink/40" />
+        </span>
+
+        <span className="font-sans text-[9px] tracking-[0.3em] uppercase ">
+          Scroll to explore
+        </span>
+        <span className="scroll-hint text-ink/40 text-sm leading-none" aria-hidden="true">
+          ↓
+        </span>
+      </a>
+    </section>
+  );
+}

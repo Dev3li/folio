@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/* Fonts are imported from app/layout.jsx instead of here:
+   @fontsource-variable/caveat and @fontsource-variable/plus-jakarta-sans */
+
+@theme {
+  --font-hand: "Caveat Variable", cursive;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #faf6f0;
+  --color-ink: #2c2c2c;
+  --color-ink-light: #888;
+  --color-accent: #d4a373;
+  --color-accent-light: #fae9d8;
+    --color-olive-dark: #4F5130;
+  --color-olive: #737443;
+  --color-olive-light: #A5A47A;
+  --color-olive-soft: #E8E6CF;
+}
+
+html {
+  scroll-behavior: smooth;
+  cursor: none;
+}
+input, textarea {
+  cursor: text !important;
+}
+a, button, [tabindex] {
+  cursor: pointer !important;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+::selection {
+  background: var(--color-accent-light);
+  color: var(--color-ink);
+}
+
+.sketch-underline {
+  position: relative;
+  display: inline-block;
+}
+.sketch-underline::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 2px;
+  height: 12px;
+  background: var(--color-accent-light);
+  z-index: -1;
+  border-radius: 2px;
+  transform: rotate(-0.5deg);
+}
+
+.sketch-border {
+  position: relative;
+  /* border: 1px solid var(--color-ink); */
+  border-radius: 4px;
+}
+.sketch-border::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.sketch-dots {
+  list-style: none;
+  padding: 0;
+}
+.sketch-dots li {
+  position: relative;
+  padding-left: 1.5em;
+  margin-bottom: 0.5em;
+}
+.sketch-dots li::before {
+  content: '○';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  font-family: var(--font-hand);
+  font-size: 1.1em;
+}
+
+.hand-strikethrough {
+  text-decoration: none;
+  position: relative;
+}
+.hand-strikethrough::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 50%;
+  height: 2px;
+  background: var(--color-accent);
+  transform: rotate(-3deg);
+}
+
+
+.btn-hand {
+  position: relative;
+  /* border: 2px solid var(--color-ink); */
+  border-radius: 4px;
+  background: var(--color-accent-light);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-hand::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.btn-hand:hover {
+  transform: rotate(-0.5deg) translateY(-2px);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+.btn-hand:active {
+  transform: rotate(0deg) translateY(1px);
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+
+.btn-hand .arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.btn-hand:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* .btn-ghost {
+  position: relative;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  transition: color 0.2s ease;
+}
+.btn-ghost::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 8px;
+  background: var(--color-accent-light);
+  z-index: -1;
+  transform: rotate(-0.5deg);
+  transition: height 0.2s ease;
+}
+.btn-ghost:hover::after {
+  height: 16px;
+}
+
+.btn-ghost .arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.btn-ghost:hover .arrow {
+  transform: translateX(4px);
+} */
+
+.page-grid {
+  display: grid;
+  grid-template-columns: 1fr min(800px, 100%) 1fr;
+}
+.page-grid > * {
+  grid-column: 2;
+}
+.page-grid > .full {
+  grid-column: 1 / -1;
+}
+
+/* Hero scroll cue — very subtle downward drift */
+@keyframes scroll-cue {
+  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  50% { transform: translateY(3px); opacity: 0.9; }
+}
+
+@keyframes scroll-wheel {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(3px); opacity: 0.9; }
+}
+
+.scroll-hint {
+  display: inline-block;
+  animation: scroll-cue 2.8s ease-in-out infinite;
+}
+
+.scroll-wheel {
+  animation: scroll-wheel 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint,
+  .scroll-wheel {
+    animation: none;
+  }
+}
