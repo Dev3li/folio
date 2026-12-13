@@ -5,7 +5,7 @@ import './globals.css';
 
 import { cookies } from 'next/headers';
 import { Aref_Ruqaa, Marhey } from 'next/font/google';
-
+import { Analytics } from "@vercel/analytics/next";
 import CursorTrail from '@/components/CursorTrail';
 import I18nProvider from '@/components/I18nProvider';
 import Navbar from '@/components/Navbar';
@@ -62,6 +62,7 @@ export default async function RootLayout({ children }) {
       <body>
         <I18nProvider initialLanguage={language}>
           <CursorTrail />
+          <Analytics />
           <Navbar />
           {children}
         </I18nProvider>
