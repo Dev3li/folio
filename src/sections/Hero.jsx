@@ -1,6 +1,4 @@
-import { profile } from "@/data/content";
-
-const techs = ["Next.js", "Node.js", "Supabase", "TypeScript"];
+import { heroContent } from "@/data/content";
 
 export default function Hero() {
   return (
@@ -25,27 +23,26 @@ export default function Hero() {
           {/* ── LEFT: content ── */}
           <div className="md:w-[58%]">
             <p className="font-sans text-sm md:text-base tracking-widest uppercase text-ink-light mb-3 md:mb-4">
-              Hello, I&apos;m
+              {heroContent.eyebrow}
             </p>
 
             <div className="relative overflow-hidden mb-4 md:mb-5">
               <h1 className="font-hand text-[clamp(3.2rem,14vw,5.8rem)] mb-4 leading-[0.9] text-ink relative">
-                {profile.name}
+                {heroContent.name}
               </h1>
             </div>
 
             <p className="font-sans text-base md:text-lg text-ink-light mb-4 tracking-wide">
-              Full-Stack Developer
+              {heroContent.role}
             </p>
 
             <p className="font-sans text-sm md:text-base text-ink-light/60 h-[1.4em] mb-10 md:mb-10">
-              From pixel-perfect interfaces to robust backend systems, I build
-              products end to end.
+              {heroContent.description}
             </p>
 
             {/* tech badges */}
             <div className="flex flex-wrap gap-2 mb-6 md:mb-8">
-              {techs.map((t) => (
+              {heroContent.techs.map((t) => (
                 <span
                   key={t}
                   className="px-3 py-1 font-sans text-[11px] tracking-wide bg-ink-light text-amber-50  rounded-full"
@@ -58,16 +55,16 @@ export default function Hero() {
             {/* CTAs */}
             <div className="flex  items-center gap-4 mb-4">
               <a
-                href="#work"
+                href={heroContent.primaryCta.href}
                 className="btn-hand px-7 py-2.5 font-hand text-base md:text-lg text-ink  no-underline"
               >
-                View Projects <span className="arrow">→</span>
+                {heroContent.primaryCta.label} <span className="arrow">→</span>
               </a>
               <a
-                href={profile.resume}
+                href={heroContent.resumeCta.href}
                 className="font-hand text-md  text-ink-light hover:text-ink/70 transition-colors no-underline"
               >
-                ↓ Download Resume
+                ↓ {heroContent.resumeCta.label}
               </a>
             </div>
 
@@ -89,7 +86,6 @@ export default function Hero() {
               }}
             />
 
-            
             {/* diagonal construction lines */}
             <svg
               className="absolute inset-0 w-full h-full pointer-events-none opacity-[0.05]"
@@ -127,9 +123,12 @@ export default function Hero() {
               }}
             >
               <p className="font-hand text-[10px] text-[#8B7355] leading-tight">
-                handcrafted
-                <br />
-                with care ✦
+                {heroContent.ornament.stickyNote.map((line, i) => (
+                  <span key={line}>
+                    {line}
+                    {i < heroContent.ornament.stickyNote.length - 1 && <br />}
+                  </span>
+                ))}
               </p>
             </div>
 
@@ -145,7 +144,7 @@ export default function Hero() {
 
             {/* annotation */}
             <p className="absolute bottom-4 right-4 font-hand text-[12px] text-ink/70">
-              craft · code · create
+              {heroContent.ornament.annotation}
             </p>
 
             {/* folder sketch */}
@@ -167,8 +166,8 @@ export default function Hero() {
 
       {/* scroll indicator */}
       <a
-        href="#about"
-        aria-label="Scroll to explore"
+        href={heroContent.scrollCta.href}
+        aria-label={heroContent.scrollCta.label}
         className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 flex flex-col items-center gap-2 text-ink-light no-underline"
       >
         {/* mouse — desktop only */}
@@ -180,9 +179,12 @@ export default function Hero() {
         </span>
 
         <span className="font-sans text-[9px] tracking-[0.3em] uppercase ">
-          Scroll to explore
+          {heroContent.scrollCta.label}
         </span>
-        <span className="scroll-hint text-ink/40 text-sm leading-none" aria-hidden="true">
+        <span
+          className="scroll-hint text-ink/40 text-sm leading-none"
+          aria-hidden="true"
+        >
           ↓
         </span>
       </a>

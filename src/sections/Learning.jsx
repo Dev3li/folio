@@ -1,4 +1,4 @@
-import { journey } from "@/data/content";
+import { journey, journeyContent } from "@/data/content";
 
 const isLast = (i) => i === journey.length - 1;
 
@@ -7,7 +7,7 @@ export default function Learning() {
     <section id="journey" className="px-6 md:px-12 py-24 md:py-32">
       <h2 className="font-hand text-4xl md:text-5xl mb-10">
         <span className="washi">
-          <span className="sketch-underline">My Path</span>
+          <span className="sketch-underline">{journeyContent.title}</span>
         </span>
       </h2>
 
@@ -41,7 +41,7 @@ export default function Learning() {
                   <span className="h-[1px] flex-1 bg-ink/8" />
                   {isLast(i) && (
                     <span className="font-hand text-[10px] text-[var(--color-accent)] uppercase tracking-wider">
-                      Current
+                      {journeyContent.currentLabel}
                     </span>
                   )}
                 </div>

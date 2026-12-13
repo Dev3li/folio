@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { navContent } from "@/data/content";
 import Dialog from "./Dialog";
 
 
@@ -11,7 +12,7 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const isHome = pathname === "/";
-  const whatsapp = "https://wa.me/+201013795711";
+  const whatsapp = navContent.whatsapp;
 
   const close = () => setMenuOpen(false);
 
@@ -22,7 +23,7 @@ export default function Navbar() {
           href={isHome ? "#home" : "/"}
           className="font-hand text-xl text-ink no-underline"
         >
-          AA
+          {navContent.logo}
         </a>
         {isHome && (
           <div className="flex items-center gap-1 font-hand text-sm">
@@ -30,7 +31,7 @@ export default function Navbar() {
               onClick={() => setShowComingSoon(true)}
               className="btn-hand px-3 py-1.5 font-hand text-sm text-ink ml-2 no-underline"
             >
-              Ask Ai
+              {navContent.askAi}
             </button>
           </div>
         )}

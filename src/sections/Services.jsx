@@ -1,4 +1,4 @@
-import { services } from "@/data/content";
+import { services, servicesContent } from "@/data/content";
 
 const accentColors = {
   sage: {
@@ -104,19 +104,20 @@ export default function Services() {
         <header className="mb-12 flex flex-col gap-4 md:mb-16 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--color-accent)]">
-              What I can help with
+              {servicesContent.eyebrow}
             </span>
 
             <h2 className="mt-3 font-hand text-4xl text-ink md:text-6xl">
               <span className="washi">
-                <span className="sketch-underline">What I Do</span>
+                <span className="sketch-underline">
+                  {servicesContent.title}
+                </span>
               </span>
             </h2>
           </div>
 
           <p className="max-w-xs font-hand text-base leading-relaxed text-ink-light md:text-lg">
-            I turn ideas into practical digital products, one thoughtful line of
-            code at a time.
+            {servicesContent.intro}
           </p>
         </header>
 
@@ -135,11 +136,11 @@ export default function Services() {
           {/* Paper top */}
           <div className="relative flex items-center justify-between border-b border-dashed border-[#D8CBB9] px-5 py-4 md:px-7">
             <span className="font-hand text-sm text-ink-light">
-              A little about my work
+              {servicesContent.sheet.note}
             </span>
 
             <span className="font-mono text-[9px] tracking-widest text-ink-light">
-              SERVICES / 2026
+              {servicesContent.sheet.stamp}
             </span>
           </div>
 
@@ -153,11 +154,11 @@ export default function Services() {
           {/* Paper footer */}
           <div className="relative flex items-center justify-between border-t border-dashed border-[#D8CBB9] px-5 py-4 md:px-7">
             <span className="font-hand text-xs text-ink-light">
-              Crafted with curiosity & care.
+              {servicesContent.sheet.footer}
             </span>
 
             <span className="font-hand text-sm text-[var(--color-accent)]">
-              Ali Ayman
+              {servicesContent.sheet.signature}
             </span>
           </div>
 

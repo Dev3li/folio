@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { projects } from "@/data/content";
+import { projects, workContent } from "@/data/content";
 import SketchImage from "@/components/SketchImage";
 
 function ProjectEntry({ project, index }) {
@@ -35,11 +35,11 @@ function ProjectEntry({ project, index }) {
           {/* Image footer */}
           <div className="flex items-center justify-between px-2 pb-1 pt-3">
             <span className="font-hand text-xs text-ink-light">
-              Project / {number}
+              {workContent.labels.project} / {number}
             </span>
 
             <span className="font-hand text-xs text-[var(--color-accent)]">
-              Selected work
+              {workContent.labels.imageNote}
             </span>
           </div>
         </div>
@@ -58,7 +58,7 @@ function ProjectEntry({ project, index }) {
           <span className="h-px w-10 bg-[#D4A373]/50" />
 
           <span className="font-hand text-sm text-ink-light">
-            Featured project
+            {workContent.labels.featured}
           </span>
         </div>
 
@@ -84,7 +84,7 @@ function ProjectEntry({ project, index }) {
 
         {/* Explore link */}
         <div className="mt-8 inline-flex w-fit items-center gap-3 border-b border-[var(--color-accent)]/50 pb-1 font-hand text-base text-[var(--color-accent)] transition-all duration-300 group-hover:gap-5">
-          <span>Explore project</span>
+          <span>{workContent.labels.explore}</span>
           <span className="text-lg transition-transform duration-300 group-hover:translate-x-1">
             →
           </span>
@@ -102,19 +102,18 @@ export default function Work() {
         <header className="mb-12 flex flex-col gap-5 md:mb-16 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--color-accent)]">
-              A selection of my work
+              {workContent.eyebrow}
             </span>
 
             <h2 className="mt-3 font-hand text-4xl text-ink md:text-6xl">
               <span className="washi">
-                <span className="sketch-underline">Selected Projects</span>
+                <span className="sketch-underline">{workContent.title}</span>
               </span>
             </h2>
           </div>
 
           <p className="max-w-xs font-hand text-base leading-relaxed text-ink-light md:text-lg">
-            A collection of things I've built, problems I've solved, and ideas
-            I've brought to life.
+            {workContent.intro}
           </p>
         </header>
 
@@ -143,16 +142,16 @@ export default function Work() {
           {/* Sheet footer */}
           <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-[#D8CBB9] py-5">
             <span className="font-hand text-sm text-ink-light">
-              Every project is another step forward.
+              {workContent.footerNote}
             </span>
 
             <a
-              href="https://github.com"
+              href={workContent.githubCta.href}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-ghost inline-flex items-center gap-2 font-hand text-[var(--color-accent)]"
             >
-              More on GitHub <span className="arrow">→</span>
+              {workContent.githubCta.label} <span className="arrow">→</span>
             </a>
           </div>
         </div>

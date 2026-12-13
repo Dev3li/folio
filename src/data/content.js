@@ -1,12 +1,3 @@
-export const profile = {
-  name: 'Ali Ayman',
-  role: 'Frontend Engineer',
-  tagline: 'I build things for the web.',
-  bio: `I'm a front-end developer who cares about clean code, thoughtful design, and the little details that make a site feel right. I work with React, modern CSS, and whatever tools get the job done well.`,
-  handwritten: 'crafting digital experiences',
-  resume: '/resume.pdf',
-};
-
 const base = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons';
 
 export const skillCategories = [
@@ -277,3 +268,146 @@ export const socials = [
   { label: 'Twitter', url: 'https://twitter.com' },
   { label: 'Email', url: 'mailto:hello@aliayman.dev' },
 ];
+
+
+/* ────────────────────────────────────────────────────────────
+   Section copy
+   Every visible string lives here so the sections stay purely
+   presentational. Highlighted words are marked in `bio`.
+   ──────────────────────────────────────────────────────────── */
+
+export const navContent = {
+  logo: 'AA',
+  askAi: 'Ask Ai',
+  whatsapp: 'https://wa.me/+201013795711',
+};
+
+export const dialogContent = {
+  title: 'Coming Soon ✨',
+  message: 'The chat feature is currently under development. Stay tuned!',
+  ok: 'OK',
+  whatsapp: 'Connect via WhatsApp',
+};
+
+export const heroContent = {
+  eyebrow: "Hello, I'm",
+  name: "Ali Ayman",
+  role: "Full-Stack Developer",
+  description:
+    "From pixel-perfect interfaces to robust backend systems, I build products end to end.",
+  techs: ["Next.js", "Node.js", "Supabase", "TypeScript"],
+  primaryCta: { label: "View Projects", href: "#work" },
+  resumeCta: { label: "Download Resume", href: "" },
+  scrollCta: { label: "Scroll to explore", href: "#about" },
+  ornament: {
+    stickyNote: ["handcrafted", "with care ✦"],
+    annotation: "craft · code · create",
+  },
+};
+
+export const aboutContent = {
+  eyebrow: '// Since 2022',
+  title: 'About Me',
+  bio: [
+    { text: "I'm a " },
+    { text: 'Full-Stack', highlight: true },
+    {
+      text: ' Developer who enjoys turning ideas into practical, well-crafted digital ',
+    },
+    { text: 'products', highlight: true },
+    { text: '. I care about writing clean, maintainable code, ' },
+    { text: 'building', highlight: true },
+    { text: ' intuitive user experiences, and solving problems with thoughtful ' },
+    { text: 'engineering', highlight: true },
+    { text: ". I'm a fast learner who adapts quickly to new technologies and " },
+    { text: 'challenges', highlight: true },
+    { text: '. I value clear communication, collaboration, and ' },
+    { text: 'understanding', highlight: true },
+    { text: ' the bigger picture behind every project. I ' },
+    { text: 'believe', highlight: true },
+    { text: " great software isn't just about making " },
+    { text: 'things', highlight: true },
+    { text: " work — it's about making them work well, " },
+    { text: 'for both', highlight: true },
+    { text: ' users and the people building them.' },
+  ],
+  stickyNote: ['ideas →', 'code →', 'product'],
+};
+
+export const skillsContent = {
+  eyebrow: '// the toolkit',
+  title: 'Skills',
+  intro: {
+    line1: 'Three orbits, one stack.',
+    line2: 'Hover a planet — the core reads it out',
+  },
+  coreTitle: 'my stack',
+  toolsLabel: 'tools',
+  legend: {
+    arc: 'arc = comfort level',
+    hint: 'hover or tap a planet',
+  },
+};
+
+export const servicesContent = {
+  eyebrow: 'What I can help with',
+  title: 'What I Do',
+  intro:
+    'I turn ideas into practical digital products, one thoughtful line of code at a time.',
+  sheet: {
+    note: 'A little about my work',
+    stamp: 'SERVICES / 2026',
+    footer: 'Crafted with curiosity & care.',
+    signature: heroContent.name,
+  },
+};
+
+export const workContent = {
+  eyebrow: 'A selection of my work',
+  title: 'Selected Projects',
+  intro:
+    "A collection of things I've built, problems I've solved, and ideas I've brought to life.",
+  labels: {
+    project: 'Project',
+    imageNote: 'Selected work',
+    featured: 'Featured project',
+    explore: 'Explore project',
+  },
+  footerNote: 'Every project is another step forward.',
+  githubCta: { label: 'More on GitHub', href: 'https://github.com' },
+};
+
+export const journeyContent = {
+  title: 'My Path',
+  currentLabel: 'Current',
+};
+
+export const connectContent = {
+  eyebrow: 'The next conversation starts here',
+  title: "Let's Talk",
+  note: 'A little note from me',
+  message: 'A question, an idea, or just saying hello?',
+  body: `You don't need a project brief or a big reason to reach out. Whether you need help with something, have a question, want to discuss an idea, or simply talk tech — my inbox is open.`,
+  signoff: `No pressure, no formalities. Just send me a message. I'd be happy to hear from you.`,
+  cta: { label: 'Say Hello', href: 'https://wa.me/201013795711' },
+  ctaNote: 'Usually just one message away.',
+  closing: 'Looking forward to hearing from you.',
+  signature: heroContent.name,
+  socialsLabel: 'Or find me around the web',
+};
+
+export const footerContent = {
+  name: `${heroContent.name}.`,
+  credit: 'Made with care.',
+};
+
+export const projectDetailContent = {
+  notFound: 'Project not found',
+  backHome: 'Back home',
+  back: 'Back',
+  liveDemo: 'Live Demo',
+  viewSource: 'View Source',
+  features: 'Features',
+  gallery: 'Gallery',
+  screenshotAlt: 'screenshot',
+};

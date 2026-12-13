@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { skillCategories } from "@/data/content";
+import { skillCategories, skillsContent } from "@/data/content";
 
 /* ── layout ──────────────────────────────────────────────────
    Every category gets its own orbit. Angles are hand-picked so
@@ -139,16 +139,18 @@ export default function Skills() {
       {/* ── heading ── */}
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-12 md:mb-16">
         <div>
-          <p className="font-hand text-xs text-ink/45 mb-1">// the toolkit</p>
+          <p className="font-hand text-xs text-ink/45 mb-1">
+            {skillsContent.eyebrow}
+          </p>
           <h2 className="font-hand text-4xl md:text-5xl leading-none">
-            <span className="sketch-underline">Skills</span>
+            <span className="sketch-underline">{skillsContent.title}</span>
           </h2>
         </div>
 
         <p className="font-hand text-sm text-ink-light leading-relaxed max-w-[250px] md:text-right">
-          Three orbits, one stack.
+          {skillsContent.intro.line1}
           <br />
-          Hover a planet — the core reads it out{" "}
+          {skillsContent.intro.line2}{" "}
           <span className="text-[var(--color-accent)]">↳</span>
         </p>
       </div>
@@ -341,10 +343,10 @@ export default function Skills() {
                     ✦
                   </span>
                   <span className="mt-1 font-hand text-sm leading-none text-ink/70 md:text-base">
-                    my stack
+                    {skillsContent.coreTitle}
                   </span>
                   <span className="mt-1 font-hand text-[9px] tracking-wide text-ink/35 md:text-[10px]">
-                    {totalTools} tools
+                    {totalTools} {skillsContent.toolsLabel}
                   </span>
                 </>
               )}
@@ -462,11 +464,11 @@ export default function Skills() {
                 strokeLinecap="round"
               />
             </svg>
-            arc = comfort level
+            {skillsContent.legend.arc}
           </span>
           <span className="font-hand text-xs text-ink/25">✦</span>
           <span className="font-hand text-xs text-ink/50">
-            hover or tap a planet
+            {skillsContent.legend.hint}
           </span>
         </div>
       </div>

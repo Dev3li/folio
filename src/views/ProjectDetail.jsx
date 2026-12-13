@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { projects } from "@/data/content";
+import { projectDetailContent, projects } from "@/data/content";
 import SketchImage from "@/components/SketchImage";
 
 export default function ProjectDetail() {
@@ -17,12 +17,14 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center px-6">
-        <h1 className="font-hand text-4xl mb-4">Project not found</h1>
+        <h1 className="font-hand text-4xl mb-4">
+          {projectDetailContent.notFound}
+        </h1>
         <Link
           href="/"
           className="btn-ghost font-hand text-lg text-[var(--color-accent)]"
         >
-          ← Back home
+          ← {projectDetailContent.backHome}
         </Link>
       </div>
     );
@@ -35,7 +37,7 @@ export default function ProjectDetail() {
           href="/"
           className="inline-flex items-center gap-2 font-hand text-lg text-ink-light hover:text-ink transition-colors mb-8"
         >
-          ← Back
+          ← {projectDetailContent.back}
         </Link>
 
         <div className="mb-8">
@@ -78,7 +80,8 @@ export default function ProjectDetail() {
               rel="noopener noreferrer"
               className="btn-hand px-6 py-3 font-hand text-lg text-ink"
             >
-              Live Demo <span className="arrow">→</span>
+              {projectDetailContent.liveDemo}{" "}
+              <span className="arrow">→</span>
             </a>
             <a
               href={project.github}
@@ -86,12 +89,14 @@ export default function ProjectDetail() {
               rel="noopener noreferrer"
               className="btn-ghost px-3 py-2 font-hand text-lg text-ink-light hover:text-ink"
             >
-              View Source
+              {projectDetailContent.viewSource}
             </a>
           </div>
 
           <h2 className="font-hand text-3xl mb-6">
-            <span className="sketch-underline">Features</span>
+            <span className="sketch-underline">
+              {projectDetailContent.features}
+            </span>
           </h2>
 
           <ul className="sketch-dots space-y-3 mb-12">
@@ -105,14 +110,16 @@ export default function ProjectDetail() {
           {project.images && project.images.length > 1 && (
             <>
               <h2 className="font-hand text-3xl mb-6">
-                <span className="sketch-underline">Gallery</span>
+                <span className="sketch-underline">
+                  {projectDetailContent.gallery}
+                </span>
               </h2>
               <div className="grid md:grid-cols-2 gap-4 mb-12">
                 {project.images.slice(1).map((img, i) => (
                   <div key={i} className="sketch-border overflow-hidden">
                     <SketchImage
                       src={img}
-                      alt={`${project.title} screenshot ${i + 2}`}
+                      alt={`${project.title} ${projectDetailContent.screenshotAlt} ${i + 2}`}
                       className="w-full h-48 object-cover"
                     />
                   </div>

@@ -1,8 +1,6 @@
 "use client";
 
-import { socials } from "@/data/content";
-
-const WHATSAPP_URL = "https://wa.me/201013795711";
+import { connectContent, socials } from "@/data/content";
 
 export default function Connect() {
   return (
@@ -14,12 +12,12 @@ export default function Connect() {
         {/* Heading */}
         <header className="mb-12 text-center">
           <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--color-accent)]">
-            The next conversation starts here
+            {connectContent.eyebrow}
           </span>
 
           <h2 className="mt-4 font-hand text-4xl leading-tight text-ink md:text-6xl">
             <span className="washi">
-              <span className="sketch-underline">Let's Talk</span>
+              <span className="sketch-underline">{connectContent.title}</span>
             </span>
           </h2>
         </header>
@@ -44,42 +42,39 @@ export default function Connect() {
             <div className="mb-8 flex items-center gap-3">
               <span className="h-px w-8 bg-[#D4A373]/60" />
               <span className="font-hand text-sm text-ink-light">
-                A little note from me
+                {connectContent.note}
               </span>
             </div>
 
             {/* Main message */}
             <h3 className="max-w-2xl font-hand text-3xl leading-snug text-ink md:text-5xl">
-              A question, an idea, or just saying hello?
+              {connectContent.message}
             </h3>
 
             <p className="mt-7 max-w-2xl font-sans text-sm leading-8 text-ink-light md:text-base">
-              You don't need a project brief or a big reason to reach out.
-              Whether you need help with something, have a question, want to
-              discuss an idea, or simply talk tech — my inbox is open.
+              {connectContent.body}
             </p>
 
             <p className="mt-4 max-w-2xl font-hand text-lg leading-relaxed text-[#8B7355]">
-              No pressure, no formalities. Just send me a message. I'd be happy
-              to hear from you.
+              {connectContent.signoff}
             </p>
 
             {/* Contact CTA */}
             <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <a
-                href={WHATSAPP_URL}
+                href={connectContent.cta.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-hand group inline-flex items-center gap-4 px-7 py-4 font-hand text-xl text-ink transition-all duration-300 hover:-translate-y-1"
               >
-                <span>Say Hello</span>
+                <span>{connectContent.cta.label}</span>
                 <span className="arrow transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
               </a>
 
               <span className="font-hand text-sm text-ink-light">
-                Usually just one message away.
+                {connectContent.ctaNote}
               </span>
             </div>
 
@@ -87,10 +82,10 @@ export default function Connect() {
             <div className="mt-14 flex items-end justify-between border-t border-dashed border-[#D8CBB9] pt-6">
               <div>
                 <p className="font-hand text-sm text-ink-light">
-                  Looking forward to hearing from you.
+                  {connectContent.closing}
                 </p>
                 <p className="mt-1 font-hand text-2xl text-[var(--color-accent)]">
-                  Ali Ayman
+                  {connectContent.signature}
                 </p>
               </div>
 
@@ -105,7 +100,7 @@ export default function Connect() {
         <div className="mx-auto mt-12 max-w-3xl">
           <div className="flex flex-col items-center justify-between gap-5 sm:flex-row">
             <p className="font-hand text-base text-ink-light">
-              Or find me around the web
+              {connectContent.socialsLabel}
             </p>
 
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">

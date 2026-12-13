@@ -1,4 +1,4 @@
-import { profile } from "@/data/content";
+import { aboutContent } from "@/data/content";
 
 function H({ children }) {
   return (
@@ -38,11 +38,11 @@ export default function About() {
         {/* ── heading ── */}
         <div className="relative mb-12 md:mb-16">
           <p className="font-hand text-xs text-ink/70 mb-1 md:ml-1">
-            // Since 2022
+            {aboutContent.eyebrow}
           </p>
           <div className="relative overflow-hidden inline-block">
             <h2 className="font-hand text-4xl me-5 md:text-5xl text-ink relative">
-              About Me
+              {aboutContent.title}
             </h2>
           </div>
           {/* sketch underline */}
@@ -67,26 +67,8 @@ export default function About() {
           {/* left — text */}
           <div className="md:w-[58%]">
             <p className="font-sans text-[15px] md:text-base leading-[1.8] text-ink/70 max-w-155">
-              {profile.bio.split("React").length > 1 ? (
-                <>
-                  I'm a {<H>Full-Stack</H>} Developer who enjoys turning ideas
-                  into practical, well-crafted digital {<H>products</H>}. I care
-                  about writing clean, maintainable code, {<H>building</H>}
-                  intuitive user experiences, and solving problems with
-                  thoughtful {<H>engineering</H>}. I'm a fast learner who adapts
-                  quickly to new technologies and {<H>challenges</H>}. I value
-                  clear communication, collaboration, and {<H>understanding</H>}
-                  the bigger picture behind every project. I {
-                    <H>believe</H>
-                  }{" "}
-                  great software isn't just about making {<H>things</H>}
-                  work — it's about making them work well, {
-                    <H>for both</H>
-                  }{" "}
-                  users and the people building them.
-                </>
-              ) : (
-                profile.bio
+              {aboutContent.bio.map((part, i) =>
+                part.highlight ? <H key={i}>{part.text}</H> : part.text,
               )}
             </p>
           </div>
@@ -147,9 +129,12 @@ export default function About() {
           }}
         >
           <p className="font-hand text-[9px] text-[#8B7355] leading-tight">
-            ideas →<br />
-            code →<br />
-            product
+            {aboutContent.stickyNote.map((line, i) => (
+              <span key={line}>
+                {line}
+                {i < aboutContent.stickyNote.length - 1 && <br />}
+              </span>
+            ))}
           </p>
         </div>
 
