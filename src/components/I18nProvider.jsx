@@ -6,10 +6,10 @@ import {
   createI18n,
   DEFAULT_LANGUAGE,
   directionOf,
+  LANGUAGE_COOKIE,
   normalizeLanguage,
 } from "@/lib/i18n";
 
-const LANGUAGE_COOKIE = "lang";
 const LANGUAGE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 export function persistLanguage(language) {
@@ -25,13 +25,24 @@ export default function I18nProvider({ initialLanguage = DEFAULT_LANGUAGE, child
 
   useEffect(() => {
     const onChange = (nextLanguage) => {
-      setLanguage(normalizeLanguage(nextLanguage));
+      const value = normalizeLanguage(nextLanguage);
+      setLanguage(value);
+      persistLanguage(value);
     };
 
     i18n.on("languageChanged", onChange);
     return () => i18n.off("languageChanged", onChange);
   }, [i18n]);
 
+  // Seed the cookie on first visit so the default (or cookie-provided)
+  // language is saved even before the user toggles.
+  useEffect(() => {
+    persistLanguage(i18n.language);
+  }, [i18n]);
+
+  // No dependency array: sync after every commit. React re-applies the
+  // server-rendered <title> when the languageChanged re-render lands,
+  // which would otherwise leave the tab title in the previous language.
   useEffect(() => {
     const root = document.documentElement;
 
@@ -41,9 +52,7 @@ export default function I18nProvider({ initialLanguage = DEFAULT_LANGUAGE, child
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", i18n.t("meta.description"));
-
-    persistLanguage(language);
-  }, [i18n, language]);
+  });
 
   return <I18nextProvider i18n={i18n}>{children}</I18nextProvider>;
 }

@@ -109,7 +109,7 @@
     "sheet": {
       "note": "A little about my work",
       "stamp": "SERVICES / 2026",
-      "footer": "Crafted with curiosity & care.",
+      "footer": "Always learning, always building.",
       "signature": "Ali Ayman"
     },
     "items": [
@@ -347,10 +347,10 @@
     "signature": "Ali Ayman",
     "socialsLabel": "Or find me around the web",
     "socials": [
-      { "id": "github", "label": "GitHub", "url": "https://github.com" },
-      { "id": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com" },
-      { "id": "twitter", "label": "Twitter", "url": "https://twitter.com" },
-      { "id": "email", "label": "Email", "url": "mailto:hello@aliayman.dev" }
+      { "id": "github", "label": "GitHub", "url": "https://github.com/Dev3li" },
+      { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/ali-ayman-359262409/" },
+      { "id": "facebook", "label": "Facebook", "url": "https://www.facebook.com/Alidev.code/" },
+      { "id": "email", "label": "Email", "url": "mailto:aliayman.code@gmail.com" }
     ]
   },
   "footer": {

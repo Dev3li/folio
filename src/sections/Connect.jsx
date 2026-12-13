@@ -88,9 +88,9 @@ export default function Connect() {
                 <p className="font-hand text-sm text-ink-light">
                   {connectContent.closing}
                 </p>
-                <p className="hero-name mt-1  text-2xl text-[var(--color-accent)]">
+                {/* <p className="hero-name mt-1  text-2xl text-[var(--color-accent)]">
                   {connectContent.signature}
-                </p>
+                </p> */}
               </div>
 
               <span className="rotate-[-12deg] font-hand text-3xl text-[#D4A373]/50">

@@ -46,6 +46,9 @@ html[dir="rtl"] .hero-name {
 html[dir="rtl"] [class*="tracking-"] {
   letter-spacing: normal;
 }
+html[dir="rtl"] .text-small {
+  font-size: small;
+}
 
 body {
   margin: 0;

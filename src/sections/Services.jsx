@@ -158,13 +158,9 @@ export default function Services() {
           </div>
 
           {/* Paper footer */}
-          <div className="relative flex items-center justify-between border-t border-dashed border-[#D8CBB9] px-5 py-4 md:px-7">
-            <span className="font-hand text-xs text-ink-light">
+          <div className="text-center border-t border-dashed border-[#D8CBB9] px-5 py-4 md:px-7">
+            <span className="font-hand text-xs  text-ink-light">
               {servicesContent.sheet.footer}
-            </span>
-
-            <span className="font-hand text-sm text-[var(--color-accent)]">
-              {servicesContent.sheet.signature}
             </span>
           </div>
 

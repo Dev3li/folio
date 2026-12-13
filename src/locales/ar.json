@@ -109,7 +109,7 @@
     "sheet": {
       "note": "نبذة صغيرة عن عملي",
       "stamp": "الخدمات / 2026",
-      "footer": "مصنوع بفضول وعناية.",
+      "footer": "دائم التعلّم، مستمر في البناء.",
       "signature": "علي أيمن"
     },
     "items": [
@@ -347,10 +347,22 @@
     "signature": "علي أيمن",
     "socialsLabel": "أو تجدني على الويب",
     "socials": [
-      { "id": "github", "label": "GitHub", "url": "https://github.com" },
-      { "id": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com" },
-      { "id": "twitter", "label": "Twitter", "url": "https://twitter.com" },
-      { "id": "email", "label": "البريد الإلكتروني", "url": "mailto:hello@aliayman.dev" }
+      { "id": "github", "label": "GitHub", "url": "https://github.com/Dev3li" },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/ali-ayman-359262409/"
+      },
+      {
+        "id": "facebook",
+        "label": "Facebook",
+        "url": "https://www.facebook.com/Alidev.code/"
+      },
+      {
+        "id": "email",
+        "label": "Email",
+        "url": "mailto:aliayman.code@gmail.com"
+      }
     ]
   },
   "footer": {

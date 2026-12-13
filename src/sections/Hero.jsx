@@ -60,13 +60,13 @@ export default function Hero() {
             <div className="flex  items-center gap-4 mb-4">
               <a
                 href={heroContent.primaryCta.href}
-                className="btn-hand px-7 py-2.5 font-hand text-base md:text-lg text-ink  no-underline"
+                className="text-small btn-hand px-7 py-2.5 font-hand text-base md:text-lg text-ink  no-underline"
               >
                 {heroContent.primaryCta.label} <span className="arrow">→</span>
               </a>
               <a
                 href={heroContent.resumeCta.href}
-                className="font-hand text-md  text-ink-light hover:text-ink/70 transition-colors no-underline"
+                className="text-small font-hand text-md  text-ink-light hover:text-ink/70 transition-colors no-underline"
               >
                 ↓ {heroContent.resumeCta.label}
               </a>

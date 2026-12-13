@@ -9,7 +9,7 @@ import { Analytics } from "@vercel/analytics/next";
 import CursorTrail from '@/components/CursorTrail';
 import I18nProvider from '@/components/I18nProvider';
 import Navbar from '@/components/Navbar';
-import { directionOf, DEFAULT_LANGUAGE, normalizeLanguage } from '@/lib/i18n';
+import { directionOf, DEFAULT_LANGUAGE, LANGUAGE_COOKIE, normalizeLanguage } from '@/lib/i18n';
 import ar from '@/locales/ar.json';
 import en from '@/locales/en.json';
 
@@ -33,7 +33,7 @@ const marhey = Marhey({
 
 async function resolveLanguage() {
   const cookieStore = await cookies();
-  return normalizeLanguage(cookieStore.get('lang')?.value ?? DEFAULT_LANGUAGE);
+  return normalizeLanguage(cookieStore.get(LANGUAGE_COOKIE)?.value ?? DEFAULT_LANGUAGE);
 }
 
 export async function generateMetadata() {
