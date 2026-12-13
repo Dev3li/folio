@@ -38,7 +38,7 @@ export default function Hero() {
               Full-Stack Developer
             </p>
 
-            <p className="font-sans text-sm md:text-base text-ink-light h-[1.4em] mb-10 md:mb-10">
+            <p className="font-sans text-sm md:text-base text-ink-light/60 h-[1.4em] mb-10 md:mb-10">
               From pixel-perfect interfaces to robust backend systems, I build
               products end to end.
             </p>
