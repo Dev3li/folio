@@ -1,156 +1,473 @@
 "use client";
 
-import "@/lib/i18n";
-import { useTranslation } from "react-i18next";
+import { useState } from "react";
 import { skillCategories } from "@/data/content";
 
-const allSkills = skillCategories.flatMap((c) => c.items);
-
-const pieceBySkill = {
-  TypeScript: "♗",
-  JavaScript: "♖",
-  "HTML & CSS": "♘",
-  "Tailwind CSS": "♙",
-  "Node.js": "♖",
-  PostgreSQL: "♗",
-  MongoDB: "♘",
-  "Git & GitHub": "♙",
-  "VS Code": "♗",
-  "Linux / CLI": "♖",
-  Docker: "♘",
+/* ── layout ──────────────────────────────────────────────────
+   Every category gets its own orbit. Angles are hand-picked so
+   icons on different rings never sit on the same spoke.        */
+const ORBITS = {
+  "Front-End": {
+    radius: 43,
+    angles: [0, 72, 144, 216, 288],
+    labelAngle: 180,
+    dash: "1.4 2.6",
+    width: 0.3,
+    speed: 90,
+    reverse: false,
+  },
+  Controls: {
+    radius: 34.5,
+    angles: [30, 102, 174, 246],
+    labelAngle: 330,
+    dash: "3.2 2.4",
+    width: 0.28,
+    speed: 72,
+    reverse: true,
+  },
+  "Back-End": {
+    radius: 26,
+    angles: [57, 201, 309],
+    labelAngle: 270,
+    dash: "0.45 1.5",
+    width: 0.45,
+    speed: 55,
+    reverse: false,
+  },
 };
 
-const cells = [
-  { name: "TypeScript", row: 0, col: 0 },
-  { name: "JavaScript", row: 0, col: 1 },
-  { name: "HTML & CSS", row: 0, col: 2 },
-  { name: "Tailwind CSS", row: 0, col: 3 },
-  { name: "Node.js", row: 1, col: 0 },
-  { name: "PostgreSQL", row: 1, col: 3 },
-  { name: "MongoDB", row: 2, col: 0 },
-  { name: "Git & GitHub", row: 2, col: 3 },
-  { name: "VS Code", row: 3, col: 0 },
-  { name: "Linux / CLI", row: 3, col: 1 },
-  { name: "Docker", row: 3, col: 2 },
-  { deco: true, piece: "♙", row: 3, col: 3 },
-];
+const FALLBACK_ORBIT = {
+  radius: 30,
+  angles: [0],
+  labelAngle: 180,
+  dash: "1.4 2.6",
+  width: 0.22,
+  speed: 70,
+  reverse: false,
+};
 
-const getSkill = (name) => allSkills.find((s) => s.name === name);
-const reactSkill = allSkills.find((s) => /react/.test(s.name));
+const totalTools = skillCategories.reduce(
+  (sum, category) => sum + category.items.length,
+  0,
+);
 
-const isLight = (r, c) => (r + c) % 2 === 0;
+// Rounded so the SSR markup matches the client exactly (Math.cos can
+// differ in the last float digits between Node and the browser).
+const round = (value) => Math.round(value * 100) / 100;
+
+const toPoint = (angle, radius) => {
+  const radians = (angle * Math.PI) / 180;
+  return {
+    x: round(50 + radius * Math.cos(radians)),
+    y: round(50 + radius * Math.sin(radians)),
+  };
+};
+
+const distribute = (count, startAngle) =>
+  Array.from(
+    { length: count },
+    (_, i) => startAngle + (i * 360) / Math.max(count, 1),
+  );
+
+function getAngles(orbit, count) {
+  if (orbit.angles.length === count) return orbit.angles;
+  return distribute(count, orbit.angles[0] ?? 0);
+}
+
+function LevelPips({ level, className = "" }) {
+  return (
+    <span className={`flex items-center gap-1 ${className}`} aria-hidden="true">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <span
+          key={i}
+          className={`h-1 w-1 rounded-full md:h-1.5 md:w-1.5 ${
+            i < level ? "bg-[var(--color-accent)]" : "bg-ink/15"
+          }`}
+        />
+      ))}
+    </span>
+  );
+}
+
+function OrbitLegend() {
+  return (
+    <div className="mt-9 md:hidden flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+      {skillCategories.map((category) => (
+        <span
+          key={category.name}
+          className="flex items-center gap-1.5 font-hand text-sm text-ink/60"
+        >
+          <span className="text-[10px] text-[var(--color-accent)]">✦</span>
+          {category.name}
+          <span className="font-hand text-[10px] text-ink/40">
+            {category.items.length}
+          </span>
+        </span>
+      ))}
+    </div>
+  );
+}
 
 export default function Skills() {
-  const { t } = useTranslation();
+  const [active, setActive] = useState(null);
+
+  const select = (skill, category) =>
+    setActive({ name: skill.name, level: skill.level, category: category.name });
+
+  const activeCategory = active
+    ? skillCategories.find((category) => category.name === active.category)
+    : null;
+  const activeOrbit = activeCategory
+    ? (ORBITS[activeCategory.name] ?? FALLBACK_ORBIT)
+    : null;
+  const activeIndex = activeCategory
+    ? activeCategory.items.findIndex((item) => item.name === active.name)
+    : -1;
+  const activePoint =
+    activeCategory && activeOrbit && activeIndex >= 0
+      ? toPoint(
+          getAngles(activeOrbit, activeCategory.items.length)[activeIndex],
+          activeOrbit.radius,
+        )
+      : null;
 
   return (
     <section
       id="skills"
-      className="px-6 md:px-12 py-24 md:py-32 overflow-hidden"
+      className="relative px-6 md:px-12 py-24 md:py-32 overflow-hidden"
     >
-      <div className="relative group cursor-default mb-10 md:mb-14 text-center">
-        <h2 className="font-hand text-3xl md:text-4xl text-center leading-tight inline-block">
-          <span className="washi">
+      {/* ── heading ── */}
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-12 md:mb-16">
+        <div>
+          <p className="font-hand text-xs text-ink/45 mb-1">// the toolkit</p>
+          <h2 className="font-hand text-4xl md:text-5xl leading-none">
             <span className="sketch-underline">Skills</span>
-          </span>
-        </h2>
-
-        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none translate-y-1 group-hover:translate-y-0">
-          <div className="font-hand text-[10px] text-[var(--color-accent)] whitespace-nowrap bg-white px-3 py-1.5 sketch-border text-center">
-            {t("hero.seeWork")} →
-          </div>
+          </h2>
         </div>
+
+        <p className="font-hand text-sm text-ink-light leading-relaxed max-w-[250px] md:text-right">
+          Three orbits, one stack.
+          <br />
+          Hover a planet — the core reads it out{" "}
+          <span className="text-[var(--color-accent)]">↳</span>
+        </p>
       </div>
 
-      <div className="w-full max-w-[480px] mx-auto">
-        <div className="relative sketch-border overflow-hidden rounded-sm">
-          <div className="grid grid-cols-4">
-            {Array.from({ length: 16 }).map((_, i) => {
-              const r = Math.floor(i / 4);
-              const c = i % 4;
-              const cell = cells.find((x) => x.row === r && x.col === c);
-              const isKingCell = r >= 1 && r <= 2 && c >= 1 && c <= 2;
+      <div className="relative flex flex-col items-center">
+        {/* ── orbit board ── */}
+        <div className="relative aspect-square w-full max-w-[340px] sm:max-w-[420px] md:max-w-[540px] lg:max-w-[580px]">
+          {/* soft paper glow behind the board */}
+          <div
+            className="pointer-events-none absolute inset-0 rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle at center, rgba(212, 163, 115, 0.12), transparent 64%)",
+            }}
+            aria-hidden="true"
+          />
 
-              if (isKingCell && r === 1 && c === 1) {
+          {/* rings */}
+          <svg
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            viewBox="0 0 100 100"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <filter
+                id="skills-rough"
+                x="-10%"
+                y="-10%"
+                width="120%"
+                height="120%"
+              >
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency="0.9"
+                  numOctaves="2"
+                  seed="7"
+                  result="noise"
+                />
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="noise"
+                  scale="0.35"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </filter>
+            </defs>
+
+            <g filter="url(#skills-rough)">
+              {skillCategories.map((category, i) => {
+                const orbit = ORBITS[category.name] ?? FALLBACK_ORBIT;
+                const lit = active?.category === category.name;
+
                 return (
-                  <div
-                    key="king"
-                    className="col-span-2 row-span-2 relative flex flex-col items-center justify-center p-3 md:p-5"
-                    style={{ backgroundColor: "#f0e8d8" }}
-                  >
-                    <div className="relative flex flex-col items-center justify-center gap-1">
-                      <span className="text-lg md:text-2xl leading-none select-none text-ink/30">
-                        ♔
-                      </span>
-                      {reactSkill ? (
-                        <img
-                          src={reactSkill.icon}
-                          alt={reactSkill.name}
-                          title={reactSkill.name}
-                          className="w-10 h-10 md:w-14 md:h-14 object-contain grayscale"
-                        />
-                      ) : null}
-                      <span className="text-[9px] md:text-xs font-hand text-ink/50 mt-1">
-                        {reactSkill?.name}
-                      </span>
-                    </div>
-                  </div>
-                );
-              }
-
-              if (isKingCell) return null;
-
-              if (!cell) {
-                return (
-                  <div
-                    key={`empty-${r}-${c}`}
-                    className="aspect-square"
+                  <circle
+                    key={category.name}
+                    cx="50"
+                    cy="50"
+                    r={orbit.radius}
+                    pathLength="100"
+                    strokeDasharray={orbit.dash}
+                    strokeWidth={orbit.width}
+                    className="orbit-spin"
                     style={{
-                      backgroundColor: isLight(r, c)
-                        ? "var(--color-paper)"
-                        : "#f0e8d8",
+                      stroke: lit
+                        ? "var(--color-accent)"
+                        : "rgba(44, 44, 44, 0.3)",
+                      transition: "stroke 300ms ease",
+                      animationDuration: `${orbit.speed}s`,
+                      animationDirection: orbit.reverse ? "reverse" : "normal",
                     }}
                   />
                 );
-              }
+              })}
 
-              const skill = cell.name ? getSkill(cell.name) : null;
-              const piece = cell.piece || pieceBySkill[cell.name] || "♙";
+              {/* aim line from the core to the active planet */}
+              {activePoint ? (
+                <line
+                  x1="50"
+                  y1="50"
+                  x2={activePoint.x}
+                  y2={activePoint.y}
+                  stroke="var(--color-accent)"
+                  strokeWidth="0.24"
+                  strokeDasharray="0.5 1.6"
+                  strokeOpacity="0.5"
+                  className="aim-line"
+                />
+              ) : null}
+
+              {/* decorative innermost ring around the core */}
+              <circle
+                cx="50"
+                cy="50"
+                r="17.5"
+                pathLength="100"
+                stroke="rgba(212, 163, 115, 0.42)"
+                strokeWidth="0.22"
+                strokeDasharray="0.6 2.4"
+                className="orbit-spin"
+                style={{
+                  animationDuration: "44s",
+                  animationDirection: "reverse",
+                }}
+              />
+
+              {/* faint crosshair through the core */}
+              <line
+                x1="50"
+                y1="5"
+                x2="50"
+                y2="95"
+                stroke="rgba(44, 44, 44, 0.06)"
+                strokeWidth="0.18"
+                strokeDasharray="0.6 1.8"
+              />
+              <line
+                x1="5"
+                y1="50"
+                x2="95"
+                y2="50"
+                stroke="rgba(44, 44, 44, 0.06)"
+                strokeWidth="0.18"
+                strokeDasharray="0.6 1.8"
+              />
+
+              {/* outer tick ring */}
+              <circle
+                cx="50"
+                cy="50"
+                r="48"
+                pathLength="100"
+                stroke="rgba(44, 44, 44, 0.16)"
+                strokeWidth="0.16"
+                strokeDasharray="0.18 1.7"
+                className="orbit-spin"
+                style={{ animationDuration: "140s" }}
+              />
+            </g>
+          </svg>
+
+          {/* category nameplates that sit on the orbit lines */}
+          {skillCategories.map((category) => {
+            const orbit = ORBITS[category.name] ?? FALLBACK_ORBIT;
+            const point = toPoint(orbit.labelAngle, orbit.radius);
+
+            return (
+              <span
+                key={category.name}
+                className="pointer-events-none absolute hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1 whitespace-nowrap bg-[var(--color-paper)] px-1.5 font-hand text-xs text-ink/55 md:flex"
+                style={{ left: `${point.x}%`, top: `${point.y}%` }}
+              >
+                <span className="text-[9px] text-accent">✦</span>
+                {category.name}
+                <span className="text-[9px] text-ink/25">
+                  {category.items.length}
+                </span>
+              </span>
+            );
+          })}
+
+          {/* centre medallion */}
+          <div className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
+            <div
+              className="relative flex h-[84px] w-[84px] flex-col items-center justify-center rounded-full px-1.5 text-center sketch-circle transition-colors duration-300 md:h-[124px] md:w-[124px]"
+              style={{
+                backgroundColor: active
+                  ? "var(--color-accent-light)"
+                  : "var(--color-paper)",
+                boxShadow: "2px 3px 0 rgba(44, 44, 44, 0.05)",
+              }}
+            >
+              {active ? (
+                <div
+                  key={active.name}
+                  className="core-swap flex flex-col items-center gap-1"
+                >
+                  <span className="font-hand text-[8px] uppercase tracking-[0.16em] text-ink/50 md:text-[9px]">
+                    {active.category}
+                  </span>
+                  <span className="max-w-[66px] font-hand text-[11px] leading-[1.05] text-ink md:max-w-[98px] md:text-[15px]">
+                    {active.name}
+                  </span>
+                  <LevelPips level={active.level} className="mt-0.5" />
+                </div>
+              ) : (
+                <>
+                  <span className="font-hand text-2xl leading-none text-[var(--color-accent)] md:text-3xl">
+                    ✦
+                  </span>
+                  <span className="mt-1 font-hand text-sm leading-none text-ink/70 md:text-base">
+                    my stack
+                  </span>
+                  <span className="mt-1 font-hand text-[9px] tracking-wide text-ink/35 md:text-[10px]">
+                    {totalTools} tools
+                  </span>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* planets */}
+          {skillCategories.map((category) => {
+            const orbit = ORBITS[category.name] ?? FALLBACK_ORBIT;
+            const angles = getAngles(orbit, category.items.length);
+
+            return category.items.map((skill, index) => {
+              const point = toPoint(angles[index], orbit.radius);
+              const isActive = active?.name === skill.name;
 
               return (
-                <div
-                  key={cell.name || `deco-${r}-${c}`}
-                  className="aspect-square relative flex flex-col items-center justify-center p-2 md:p-3 transition-colors duration-300"
-                  style={{
-                    backgroundColor: isLight(r, c)
-                      ? "var(--color-paper)"
-                      : "#f0e8d8",
-                  }}
+                <button
+                  key={`${category.name}-${skill.name}`}
+                  type="button"
+                  onMouseEnter={() => select(skill, category)}
+                  onMouseLeave={() => setActive(null)}
+                  onFocus={() => select(skill, category)}
+                  onBlur={() => setActive(null)}
+                  onClick={() => select(skill, category)}
+                  aria-label={`${skill.name} — level ${skill.level} of 5 — ${category.name}`}
+                  className="group absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                  style={{ left: `${point.x}%`, top: `${point.y}%` }}
                 >
-                  {skill ? (
-                    <div className="flex flex-col items-center justify-center gap-0.5">
-                      <img
-                        src={skill.icon}
-                        alt={skill.name}
-                        title={skill.name}
-                        className="w-6 h-6 md:w-8 md:h-8 object-contain grayscale pointer-events-auto relative z-10"
+                  <span
+                    className={`relative flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-paper)] sketch-circle transition-all duration-300 md:h-12 md:w-12 ${
+                      isActive
+                        ? "-translate-y-1 shadow-[2px_5px_14px_rgba(44,44,44,0.14)]"
+                        : "shadow-[1px_2px_0_rgba(44,44,44,0.06)] group-hover:-translate-y-0.5 group-focus-visible:-translate-y-1"
+                    }`}
+                  >
+                    {/* comfort-level arc */}
+                    <svg
+                      className="pointer-events-none absolute -inset-[5px] h-[calc(100%+10px)] w-[calc(100%+10px)] -rotate-90"
+                      viewBox="0 0 100 100"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="45"
+                        stroke="rgba(44, 44, 44, 0.12)"
+                        strokeWidth="3"
                       />
-                      <span className="text-[8px] md:text-[10px] font-hand text-ink/50 mt-0.5 truncate max-w-full">
-                        {skill.name}
-                      </span>
-                    </div>
-                  ) : (
-                    <span className="text-base md:text-xl select-none text-ink/20">
-                      {piece}
-                    </span>
-                  )}
-                  <span className="absolute bottom-1 right-1.5 text-[8px] md:text-[10px] select-none text-ink/15">
-                    {piece}
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="45"
+                        pathLength="100"
+                        stroke="var(--color-accent)"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        strokeDasharray={`${skill.level * 20} 100`}
+                        style={{
+                          opacity: isActive ? 1 : 0.8,
+                          transition: "opacity 300ms ease",
+                        }}
+                      />
+                    </svg>
+
+                    <img
+                      src={skill.icon}
+                      alt=""
+                      loading="lazy"
+                      draggable="false"
+                      className={`pointer-events-none h-6 w-6 select-none object-contain transition-all duration-300 md:h-7 md:w-7 ${
+                        isActive
+                          ? "scale-105 opacity-100 grayscale-0"
+                          : "opacity-90 grayscale group-hover:grayscale-[0.4]"
+                      }`}
+                    />
+
+                    {/* tiny live dot on the active planet */}
+                    <span
+                      className={`pointer-events-none absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] transition-all duration-300 ${
+                        isActive ? "scale-100 opacity-100" : "scale-0 opacity-0"
+                      }`}
+                      aria-hidden="true"
+                    />
                   </span>
-                </div>
+                </button>
               );
-            })}
-          </div>
+            });
+          })}
+        </div>
+
+        <OrbitLegend />
+
+        {/* ── legend / key ── */}
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center">
+          <span className="flex items-center gap-2 font-hand text-xs text-ink/55">
+            <svg
+              width="26"
+              height="8"
+              viewBox="0 0 26 8"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle
+                cx="5"
+                cy="4"
+                r="3.4"
+                stroke="rgba(44, 44, 44, 0.22)"
+                strokeWidth="1.4"
+              />
+              <path
+                d="M5 0.6a3.4 3.4 0 0 1 3.4 3.4"
+                stroke="var(--color-accent)"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+              />
+            </svg>
+            arc = comfort level
+          </span>
+          <span className="font-hand text-xs text-ink/25">✦</span>
+          <span className="font-hand text-xs text-ink/50">
+            hover or tap a planet
+          </span>
         </div>
       </div>
     </section>

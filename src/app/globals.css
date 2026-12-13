@@ -40,6 +40,7 @@ body::before {
   inset: 0;
   z-index: 9997;
   pointer-events: none;
+  user-select: none;
   opacity: 0.35;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
@@ -79,6 +80,20 @@ body::before {
   inset: -3px;
   border: 1px solid rgba(0,0,0,0.08);
   border-radius: 6px;
+  pointer-events: none;
+}
+
+/* Round variant — for badges, medallions and orbit nodes. */
+.sketch-circle {
+  position: relative;
+  border-radius: 9999px;
+}
+.sketch-circle::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 9999px;
   pointer-events: none;
 }
 
@@ -218,6 +233,57 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .scroll-hint,
   .scroll-wheel {
+    animation: none;
+  }
+}
+
+/* ── Skills orbit ─────────────────────────────────────────── */
+
+/* Dashed orbit rings drift around the board. */
+@keyframes orbit-spin {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.orbit-spin {
+  animation: orbit-spin 60s linear infinite;
+}
+
+/* Content swap inside the centre medallion. */
+@keyframes core-swap {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.core-swap {
+  animation: core-swap 0.26s ease-out;
+}
+
+/* Dashed aim line from the core to the planet being read. */
+@keyframes aim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.aim-line {
+  animation: aim-in 0.28s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-spin,
+  .core-swap,
+  .aim-line {
     animation: none;
   }
 }

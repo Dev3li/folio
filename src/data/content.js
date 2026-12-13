@@ -212,33 +212,64 @@ export const journey = [
   },
 ];
 
+
 export const services = [
   {
-    title: 'Web Applications',
-    icon: '◈',
-    desc: 'Full-stack web apps built with React, Next.js, and Node.js — from concept to deployment.'
+    number: "01",
+    title: "Web Development",
+    subtitle: "From idea to production",
+    icon: "◈",
+    desc: "Building modern, responsive web applications using React and Next.js, with a focus on performance, maintainability, and real-world usability.",
+    tags: ["React", "Next.js", "TypeScript"],
+    accent: "sage",
   },
   {
-    title: 'Dashboards & Analytics',
-    icon: '▣',
-    desc: 'Data-rich dashboards with real-time visualizations, interactive charts, and exportable reports.'
+    number: "02",
+    title: "Backend & APIs",
+    subtitle: "The logic behind the product",
+    icon: "⌘",
+    desc: "Developing REST APIs, database structures, authentication flows, and server-side functionality using Node.js and modern backend tools.",
+    tags: ["Node.js", "PostgreSQL", "Supabase"],
+    accent: "terracotta",
   },
   {
-    title: 'Interactive Experiences',
-    icon: '✦',
-    desc: 'Polished interfaces with smooth hover states, clear layouts, and accessible interactions.'
+    number: "03",
+    title: "UI Engineering",
+    subtitle: "Thoughtful interfaces, built right",
+    icon: "✳",
+    desc: "Turning designs into polished, responsive interfaces with reusable components, consistent styling, and accessible interactions.",
+    tags: ["Tailwind CSS", "Responsive UI", "Design Systems"],
+    accent: "blue",
   },
   {
-    title: 'Design Systems',
-    icon: '◇',
-    desc: 'Reusable component libraries, styled with Tailwind and documented for team consistency.'
+    number: "04",
+    title: "AI Code Review",
+    subtitle: "AI writes. I review and refine.",
+    icon: "⌁",
+    desc: "Reviewing AI-generated code, identifying bugs and security issues, correcting mistakes, and improving its structure before it becomes part of a real product.",
+    tags: ["Code Review", "Debugging", "AI-assisted Development"],
+    accent: "lavender",
   },
   {
-    title: 'APIs & Backends',
-    icon: '⚡',
-    desc: 'RESTful APIs, database modeling, authentication flows, and server-side logic with Node.js.'
+    number: "05",
+    title: "Code Quality & Refactoring",
+    subtitle: "Beyond code that simply works",
+    icon: "⟲",
+    desc: "Refactoring messy code, improving component architecture, reducing unnecessary complexity, and making projects easier to maintain and extend.",
+    tags: ["Clean Code", "Architecture", "Refactoring"],
+    accent: "yellow",
+  },
+  {
+    number: "06",
+    title: "Dashboards & Management Systems",
+    subtitle: "Making complex data useful",
+    icon: "▦",
+    desc: "Building practical dashboards and management systems with data tables, filtering, permissions, and workflows tailored to business needs.",
+    tags: ["TanStack Table", "RBAC", "Data Management"],
+    accent: "sage",
   },
 ];
+
 
 export const socials = [
   { label: 'GitHub', url: 'https://github.com' },

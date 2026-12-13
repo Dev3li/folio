@@ -25,7 +25,7 @@ export default function Navbar() {
           AA
         </a>
         {isHome && (
-          <div className="hidden md:flex items-center gap-1 font-hand text-sm">
+          <div className="flex items-center gap-1 font-hand text-sm">
             <button
               onClick={() => setShowComingSoon(true)}
               className="btn-hand px-3 py-1.5 font-hand text-sm text-ink ml-2 no-underline"
