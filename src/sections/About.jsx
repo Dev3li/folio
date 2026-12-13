@@ -1,4 +1,6 @@
-import { aboutContent } from "@/data/content";
+"use client";
+
+import { useTranslation } from "react-i18next";
 
 function H({ children }) {
   return (
@@ -13,6 +15,9 @@ function H({ children }) {
 }
 
 export default function About() {
+  const { t } = useTranslation();
+  const aboutContent = t("about", { returnObjects: true });
+
   return (
     <section
       id="about"
@@ -31,17 +36,17 @@ export default function About() {
       />
 
       {/* notebook margin line */}
-      <div className="hidden md:block absolute left-8 top-0 bottom-0 w-px bg-ink/15" />
-      <div className="hidden md:block absolute left-[34px] top-0 bottom-0 w-px bg-accent/8" />
+      <div className="hidden md:block absolute start-8 top-0 bottom-0 w-px bg-ink/15" />
+      <div className="hidden md:block absolute start-[34px] top-0 bottom-0 w-px bg-accent/8" />
 
       <div className="relative z-10 max-w-5xl mx-auto">
         {/* ── heading ── */}
         <div className="relative mb-12 md:mb-16">
-          <p className="font-hand text-xs text-ink/70 mb-1 md:ml-1">
+          <p className="font-hand text-xs text-ink/70 mb-1 md:ms-1">
             {aboutContent.eyebrow}
           </p>
           <div className="relative overflow-hidden inline-block">
-            <h2 className="font-hand text-4xl me-5 md:text-5xl text-ink relative">
+            <h2 className="font-hand text-4xl mb-2 me-5 md:text-5xl text-ink relative">
               {aboutContent.title}
             </h2>
           </div>
@@ -74,31 +79,7 @@ export default function About() {
           </div>
 
           {/* right — stats */}
-          <div className="md:w-[42%]">
-            {/* <div className="grid grid-cols-2 gap-4 md:gap-5">
-              {stats.map((s, i) => (
-                <div
-                  key={s.label}
-                  className="stat-card relative p-4 md:p-5 rounded-lg text-center transition-all duration-300"
-                  style={{
-                    background: "var(--color-paper)",
-                    boxShadow: "2px 2px 10px rgba(0,0,0,0.04)",
-                    transform: `rotate(${i % 2 === 0 ? "0.8deg" : "-0.6deg"})`,
-                  }}
-                >
-                  <span className="block font-hand text-2xl md:text-3xl text-[var(--color-accent)] leading-none mb-1">
-                    {s.value}
-                  </span>
-                  <span className="block font-hand text-[11px] md:text-xs text-ink-light/80">
-                    {s.label}
-                  </span>
-                  <span className="absolute top-2 right-2.5 text-[8px] opacity-20 select-none">
-                    {s.icon}
-                  </span>
-                </div>
-              ))}
-            </div> */}
-          </div>
+          <div className="md:w-[42%]"></div>
         </div>
 
         {/* ── timeline ── */}
@@ -111,17 +92,13 @@ export default function About() {
         className="absolute inset-0 pointer-events-none overflow-hidden"
         aria-hidden="true"
       >
-        {/* folded corner (top right) */}
-        <div
-          className="hidden md:block absolute top-0 right-0 w-16 h-16"
-          style={{
-            background: `linear-gradient(225deg, var(--color-paper) 50%, rgba(44,44,44,0.04) 50%)`,
-          }}
-        />
+        {/* folded corner — sits at the logical end (top-right in LTR,
+            top-left in RTL) and mirrors horizontally in RTL (.folded-corner) */}
+        <div className="folded-corner hidden md:block absolute top-0 inset-e-0 w-16 h-16" />
 
         {/* sticky note */}
         <div
-          className="hidden md:block absolute bottom-24 right-8 md:right-16 w-18 p-3 rotate-[4deg] opacity"
+          className="hidden md:block absolute bottom-24 end-8 md:end-16 w-18 p-3 rotate-[4deg] opacity"
           style={{
             backgroundColor: "#FFF8DC",
             borderRadius: "2px",

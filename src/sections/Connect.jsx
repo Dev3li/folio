@@ -1,8 +1,12 @@
 "use client";
 
-import { connectContent, socials } from "@/data/content";
+import { useTranslation } from "react-i18next";
 
 export default function Connect() {
+  const { t } = useTranslation();
+  const connectContent = t("connect", { returnObjects: true });
+  const socials = connectContent.socials;
+
   return (
     <section
       id="connect"
@@ -68,7 +72,7 @@ export default function Connect() {
                 className="btn-hand group inline-flex items-center gap-4 px-7 py-4 font-hand text-xl text-ink transition-all duration-300 hover:-translate-y-1"
               >
                 <span>{connectContent.cta.label}</span>
-                <span className="arrow transition-transform duration-300 group-hover:translate-x-1">
+                <span className="arrow dir-arrow transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
               </a>
@@ -84,7 +88,7 @@ export default function Connect() {
                 <p className="font-hand text-sm text-ink-light">
                   {connectContent.closing}
                 </p>
-                <p className="mt-1 font-hand text-2xl text-[var(--color-accent)]">
+                <p className="hero-name mt-1  text-2xl text-[var(--color-accent)]">
                   {connectContent.signature}
                 </p>
               </div>
@@ -106,7 +110,7 @@ export default function Connect() {
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
               {socials.map((social) => (
                 <a
-                  key={social.label}
+                  key={social.id}
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"

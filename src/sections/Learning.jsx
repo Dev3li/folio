@@ -1,8 +1,13 @@
-import { journey, journeyContent } from "@/data/content";
+"use client";
 
-const isLast = (i) => i === journey.length - 1;
+import { useTranslation } from "react-i18next";
 
 export default function Learning() {
+  const { t } = useTranslation();
+  const journeyContent = t("journey", { returnObjects: true });
+  const journey = journeyContent.items;
+  const isLast = (i) => i === journey.length - 1;
+
   return (
     <section id="journey" className="px-6 md:px-12 py-24 md:py-32">
       <h2 className="font-hand text-4xl md:text-5xl mb-10">
@@ -12,13 +17,13 @@ export default function Learning() {
       </h2>
 
       <div className="relative max-w-2xl">
-        <div className="absolute left-[18px] top-3 bottom-3 w-[2px] bg-ink/15" />
+        <div className="absolute start-[18px] top-3 bottom-3 w-[2px] bg-ink/15" />
 
         <div className="space-y-10">
           {journey.map((item, i) => (
-            <div key={item.title} className="relative pl-14">
+            <div key={item.title} className="relative ps-14">
               <div
-                className={`absolute left-[9px] top-1 w-[20px] h-[20px] rounded-full bg-[var(--color-paper)] flex items-center justify-center text-[10px] border-2 ${
+                className={`absolute start-[9px] top-1 w-[20px] h-[20px] rounded-full bg-[var(--color-paper)] flex items-center justify-center text-[10px] border-2 ${
                   isLast(i) ? "border-[var(--color-accent)]" : "border-ink/20"
                 }`}
               >

@@ -2,42 +2,26 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { useTranslation } from "react-i18next";
 
-const botReplies = [
-  "That's interesting! Tell me more.",
-  "I see what you mean. Great point!",
-  "I've been working on something similar lately.",
-  "Thanks for sharing that with me.",
-  "That's a great question! Let me think...",
-  "I really enjoy building things with React.",
-  "Have you tried using Tailwind CSS? It's amazing.",
-  "I'd love to collaborate on a project sometime.",
-];
-
-const initialMessages = [
-  {
-    id: 1,
-    from: "bot",
-    text: "Hey there! Welcome to the chat.",
-    time: new Date(),
-    seen: true,
-  },
-  {
-    id: 2,
-    from: "bot",
-    text: "Feel free to say anything — I reply with fake messages for now.",
-    time: new Date(),
-    seen: true,
-  },
-];
-
-function timeStr(d) {
-  return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+function timeStr(d, language) {
+  return d.toLocaleTimeString(language, { hour: "2-digit", minute: "2-digit" });
 }
 
 export default function Chat() {
+  const { t, i18n } = useTranslation();
+  const botReplies = t("chat.botReplies", { returnObjects: true });
+  const getInitialMessages = () =>
+    t("chat.initialMessages", { returnObjects: true }).map((text, index) => ({
+      id: index + 1,
+      from: "bot",
+      text,
+      time: new Date(),
+      seen: true,
+    }));
+
   const [loggedIn, setLoggedIn] = useState(false);
-  const [messages, setMessages] = useState(initialMessages);
+  const [messages, setMessages] = useState(getInitialMessages);
   const [input, setInput] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
@@ -102,13 +86,13 @@ export default function Chat() {
   };
 
   const login = () => {
-    const name = prompt("Enter your name:") || "Guest";
+    const name = prompt(t("chat.enterName")) || t("chat.guest");
     setUserName(name);
     setLoggedIn(true);
     const welcome = {
       id: Date.now(),
       from: "bot",
-      text: `Welcome, ${name}! 👋`,
+      text: t("chat.welcome", { name }),
       time: new Date(),
       seen: true,
     };
@@ -133,8 +117,8 @@ export default function Chat() {
   };
 
   const deleteChat = () => {
-    if (window.confirm("Delete all messages?")) {
-      setMessages(initialMessages);
+    if (window.confirm(t("chat.deleteConfirm"))) {
+      setMessages(getInitialMessages());
       setEditingId(null);
     }
     setMenuOpen(false);
@@ -150,12 +134,12 @@ export default function Chat() {
           </div>
           <div className="flex-1 min-w-0">
             <p className="font-hand text-lg text-ink truncate">
-              {loggedIn ? userName : "Guest"}
+              {loggedIn ? userName : t("chat.guest")}
             </p>
             <p
               className={`font-hand text-xs ${loggedIn ? "text-green-600" : "text-ink-light"}`}
             >
-              {loggedIn ? "Online" : "Not logged in"}
+              {loggedIn ? t("chat.online") : t("chat.notLoggedIn")}
             </p>
           </div>
           <button
@@ -170,21 +154,21 @@ export default function Chat() {
           {menuOpen && (
             <div
               ref={menuRef}
-              className="absolute top-full right-4 w-52 bg-[var(--color-paper)] sketch-border shadow-lg z-20 py-2"
+              className="absolute top-full end-4 w-52 bg-[var(--color-paper)] sketch-border shadow-lg z-20 py-2"
             >
               <Link
                 href="/"
                 onClick={() => setMenuOpen(false)}
                 className="block px-5 py-2.5 font-hand text-base text-ink-light hover:text-ink hover:bg-[var(--color-accent-light)] no-underline transition-colors"
               >
-                ← Portfolio
+                <span className="dir-arrow">←</span> {t("chat.portfolio")}
               </Link>
               {loggedIn ? (
                 <button
                   onClick={logout}
-                  className="w-full text-left px-5 py-2.5 font-hand text-base text-ink-light hover:text-ink hover:bg-[var(--color-accent-light)] transition-colors"
+                  className="w-full text-start px-5 py-2.5 font-hand text-base text-ink-light hover:text-ink hover:bg-[var(--color-accent-light)] transition-colors"
                 >
-                  Logout
+                  {t("chat.logout")}
                 </button>
               ) : (
                 <button
@@ -192,24 +176,24 @@ export default function Chat() {
                     login();
                     setMenuOpen(false);
                   }}
-                  className="w-full text-left px-5 py-2.5 font-hand text-base text-ink-light hover:text-ink hover:bg-[var(--color-accent-light)] transition-colors"
+                  className="w-full text-start px-5 py-2.5 font-hand text-base text-ink-light hover:text-ink hover:bg-[var(--color-accent-light)] transition-colors"
                 >
-                  Login
+                  {t("chat.login")}
                 </button>
               )}
               <div className="h-[1px] bg-ink/8 mx-4 my-1" />
               <button
                 onClick={deleteChat}
-                className="w-full text-left px-5 py-2.5 font-hand text-base text-red-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                className="w-full text-start px-5 py-2.5 font-hand text-base text-red-400 hover:text-red-600 hover:bg-red-50 transition-colors"
               >
-                Delete chat
+                {t("chat.deleteChat")}
               </button>
               <div className="px-5 pt-3 pb-1">
                 <p className="font-hand text-[10px] text-ink-light">
-                  Chat v1.0
+                  {t("chat.version")}
                 </p>
                 <p className="font-hand text-[10px] text-ink-light">
-                  Built with React
+                  {t("chat.builtWith")}
                 </p>
               </div>
             </div>
@@ -222,16 +206,16 @@ export default function Chat() {
             <div className="flex items-center justify-center h-full">
               <div className="text-center max-w-sm">
                 <p className="font-hand text-2xl text-ink mb-2">
-                  You&apos;re not logged in
+                  {t("chat.notLoggedTitle")}
                 </p>
                 <p className="font-hand text-sm text-ink-light mb-6">
-                  Login to start chatting and see the full experience.
+                  {t("chat.notLoggedBody")}
                 </p>
                 <button
                   onClick={login}
                   className="btn-hand px-8 py-3 font-hand text-lg text-ink"
                 >
-                  Login
+                  {t("chat.login")}
                 </button>
               </div>
             </div>
@@ -248,7 +232,7 @@ export default function Chat() {
                 >
                   {/* name */}
                   <span className="font-hand text-[11px] text-ink-light mb-1 px-1">
-                    {msg.from === "me" ? userName || "You" : "Bot"}
+                    {msg.from === "me" ? userName || t("chat.you") : t("chat.bot")}
                   </span>
 
                   {/* bubble */}
@@ -260,7 +244,7 @@ export default function Chat() {
                           : "bg-white"
                       }`}
                     >
-                      <p className="font-hand text-sm leading-relaxed text-ink pr-5">
+                      <p className="font-hand text-sm leading-relaxed text-ink pe-5">
                         {msg.text}
                       </p>
                     </div>
@@ -271,7 +255,7 @@ export default function Chat() {
                         onClick={() =>
                           setActionMsgId(actionMsgId === msg.id ? null : msg.id)
                         }
-                        className="absolute top-2 right-2 w-5 h-5 flex items-center justify-center text-ink-light hover:text-ink opacity-0 group-hover:opacity-100 transition-opacity text-xs leading-none"
+                        className="absolute top-2 end-2 w-5 h-5 flex items-center justify-center text-ink-light hover:text-ink opacity-0 group-hover:opacity-100 transition-opacity text-xs leading-none"
                       >
                         ⋯
                       </button>
@@ -281,19 +265,19 @@ export default function Chat() {
                     {actionMsgId === msg.id && (
                       <div
                         ref={actionRef}
-                        className="absolute top-8 right-0 w-28 bg-[var(--color-paper)] sketch-border shadow-lg z-20 py-1"
+                        className="absolute top-8 end-0 w-28 bg-[var(--color-paper)] sketch-border shadow-lg z-20 py-1"
                       >
                         <button
                           onClick={() => startEdit(msg)}
-                          className="w-full text-left px-4 py-2 font-hand text-sm text-ink-light hover:text-ink hover:bg-[var(--color-accent-light)] transition-colors"
+                          className="w-full text-start px-4 py-2 font-hand text-sm text-ink-light hover:text-ink hover:bg-[var(--color-accent-light)] transition-colors"
                         >
-                          Edit
+                          {t("chat.edit")}
                         </button>
                         <button
                           onClick={() => deleteMsg(msg.id)}
-                          className="w-full text-left px-4 py-2 font-hand text-sm text-red-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                          className="w-full text-start px-4 py-2 font-hand text-sm text-red-400 hover:text-red-600 hover:bg-red-50 transition-colors"
                         >
-                          Delete
+                          {t("chat.delete")}
                         </button>
                       </div>
                     )}
@@ -302,11 +286,11 @@ export default function Chat() {
                   {/* footer: time + seen + edited */}
                   <div className="flex items-center gap-1.5 mt-1 px-1">
                     <span className="font-hand text-[10px] text-ink-light">
-                      {msg.time ? timeStr(msg.time) : ""}
+                      {msg.time ? timeStr(msg.time, i18n.language) : ""}
                     </span>
                     {msg.edited && (
                       <span className="font-hand text-[10px] text-ink-light">
-                        edited
+                        {t("chat.edited")}
                       </span>
                     )}
                     {msg.from === "me" && (
@@ -329,7 +313,7 @@ export default function Chat() {
             {editingId && (
               <div className="flex items-center gap-2 mb-3">
                 <span className="font-hand text-xs text-[var(--color-accent)]">
-                  Editing message
+                  {t("chat.editing")}
                 </span>
                 <button
                   onClick={() => {
@@ -338,7 +322,7 @@ export default function Chat() {
                   }}
                   className="font-hand text-xs text-ink-light hover:text-ink transition-colors"
                 >
-                  Cancel
+                  {t("chat.cancel")}
                 </button>
               </div>
             )}
@@ -348,7 +332,7 @@ export default function Chat() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && send()}
                 placeholder={
-                  editingId ? "Edit your message..." : "Type a message..."
+                  editingId ? t("chat.editPlaceholder") : t("chat.typePlaceholder")
                 }
                 className="flex-1 px-4 py-3 sketch-border bg-white font-hand text-sm text-ink placeholder:text-ink-light/40 outline-none"
               />
@@ -357,11 +341,12 @@ export default function Chat() {
                 className="btn-hand px-5 py-3 font-hand text-base text-ink shrink-0 flex items-center gap-2"
               >
                 {editingId ? (
-                  "Save"
+                  t("chat.save")
                 ) : (
                   <>
-                    Send
+                    {t("chat.send")}
                     <svg
+                      className="dir-arrow"
                       width="16"
                       height="16"
                       viewBox="0 0 16 16"

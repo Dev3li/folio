@@ -1,24 +1,39 @@
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
+import i18next from "i18next";
 
-// The original Vite project imported react-i18next in Skills.jsx but never
-// installed or configured it, so `npm run build` failed on a missing module.
-// This is the smallest setup that keeps that component working: one string,
-// used for the "See my work" tooltip under the Skills heading.
-i18n.use(initReactI18next).init({
-  lng: 'en',
-  fallbackLng: 'en',
-  initImmediate: false,
-  interpolation: { escapeValue: false },
-  resources: {
-    en: {
-      translation: {
-        hero: {
-          seeWork: 'See my work',
-        },
-      },
-    },
-  },
-});
+import ar from "@/locales/ar.json";
+import en from "@/locales/en.json";
 
-export default i18n;
+export const LANGUAGES = ["en", "ar"];
+export const DEFAULT_LANGUAGE = "en";
+
+export const resources = {
+  en: { translation: en },
+  ar: { translation: ar },
+};
+
+export function normalizeLanguage(language) {
+  return LANGUAGES.includes(language) ? language : DEFAULT_LANGUAGE;
+}
+
+export function directionOf(language) {
+  return normalizeLanguage(language) === "ar" ? "rtl" : "ltr";
+}
+
+/**
+ * Every request gets its own i18next instance so the language read from the
+ * cookie on the server matches the one the client hydrates with.
+ */
+export function createI18n(language = DEFAULT_LANGUAGE) {
+  const instance = i18next.createInstance();
+
+  instance.init({
+    lng: normalizeLanguage(language),
+    fallbackLng: DEFAULT_LANGUAGE,
+    supportedLngs: LANGUAGES,
+    resources,
+    interpolation: { escapeValue: false },
+    initAsync: false,
+  });
+
+  return instance;
+}

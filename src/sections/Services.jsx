@@ -1,4 +1,6 @@
-import { services, servicesContent } from "@/data/content";
+"use client";
+
+import { useTranslation } from "react-i18next";
 
 const accentColors = {
   sage: {
@@ -60,7 +62,7 @@ function ServiceItem({ service }) {
           </h3>
         </div>
 
-        <p className="mt-1 pl-8 font-hand text-xs text-ink-light md:text-sm">
+        <p className="mt-1 ps-8 font-hand text-xs text-ink-light md:text-sm">
           {service.subtitle}
         </p>
       </div>
@@ -86,7 +88,7 @@ function ServiceItem({ service }) {
       {/* Hover marker */}
       <span
         className={`
-          absolute right-3 top-1/2 h-1.5 w-1.5
+          absolute end-3 top-1/2 h-1.5 w-1.5
           -translate-y-1/2 rounded-full opacity-0
           transition-opacity duration-300
           group-hover:opacity-100 ${colors.dot}
@@ -97,6 +99,10 @@ function ServiceItem({ service }) {
 }
 
 export default function Services() {
+  const { t } = useTranslation();
+  const servicesContent = t("services", { returnObjects: true });
+  const services = servicesContent.items;
+
   return (
     <section id="services" className="px-6 py-24 md:px-12 md:py-32">
       <div className="mx-auto max-w-5xl">

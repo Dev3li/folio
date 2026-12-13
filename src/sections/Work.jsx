@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
-import { projects, workContent } from "@/data/content";
+import { useTranslation } from "react-i18next";
 import SketchImage from "@/components/SketchImage";
 
 function ProjectEntry({ project, index }) {
+  const { t } = useTranslation();
+  const labels = t("work.labels", { returnObjects: true });
   const isReversed = index % 2 !== 0;
   const number = String(index + 1).padStart(2, "0");
 
@@ -35,17 +39,17 @@ function ProjectEntry({ project, index }) {
           {/* Image footer */}
           <div className="flex items-center justify-between px-2 pb-1 pt-3">
             <span className="font-hand text-xs text-ink-light">
-              {workContent.labels.project} / {number}
+              {labels.project} / {number}
             </span>
 
             <span className="font-hand text-xs text-[var(--color-accent)]">
-              {workContent.labels.imageNote}
+              {labels.imageNote}
             </span>
           </div>
         </div>
 
         {/* Decorative corner */}
-        <span className="absolute -bottom-3 -right-3 -z-10 h-20 w-20 border-b border-r border-[#D4A373]/40" />
+        <span className="absolute -bottom-3 -end-3 -z-10 h-20 w-20 border-b border-e border-[#D4A373]/40" />
       </div>
 
       {/* Project information */}
@@ -58,7 +62,7 @@ function ProjectEntry({ project, index }) {
           <span className="h-px w-10 bg-[#D4A373]/50" />
 
           <span className="font-hand text-sm text-ink-light">
-            {workContent.labels.featured}
+            {labels.featured}
           </span>
         </div>
 
@@ -84,8 +88,8 @@ function ProjectEntry({ project, index }) {
 
         {/* Explore link */}
         <div className="mt-8 inline-flex w-fit items-center gap-3 border-b border-[var(--color-accent)]/50 pb-1 font-hand text-base text-[var(--color-accent)] transition-all duration-300 group-hover:gap-5">
-          <span>{workContent.labels.explore}</span>
-          <span className="text-lg transition-transform duration-300 group-hover:translate-x-1">
+          <span>{labels.explore}</span>
+          <span className="dir-arrow text-lg transition-transform duration-300 group-hover:translate-x-1">
             →
           </span>
         </div>
@@ -95,6 +99,10 @@ function ProjectEntry({ project, index }) {
 }
 
 export default function Work() {
+  const { t } = useTranslation();
+  const workContent = t("work", { returnObjects: true });
+  const projects = workContent.projects;
+
   return (
     <section id="work" className="overflow-hidden px-6 py-24 md:px-12 md:py-32">
       <div className="mx-auto max-w-6xl">
@@ -151,7 +159,7 @@ export default function Work() {
               rel="noopener noreferrer"
               className="btn-ghost inline-flex items-center gap-2 font-hand text-[var(--color-accent)]"
             >
-              {workContent.githubCta.label} <span className="arrow">→</span>
+              {workContent.githubCta.label} <span className="arrow dir-arrow">→</span>
             </a>
           </div>
         </div>

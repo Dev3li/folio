@@ -1,6 +1,10 @@
-import { heroContent } from "@/data/content";
+"use client";
+
+import { useTranslation } from "react-i18next";
 
 export default function Hero() {
+  const { t } = useTranslation();
+  const heroContent = t("hero", { returnObjects: true });
   return (
     <section
       id="home"
@@ -27,7 +31,7 @@ export default function Hero() {
             </p>
 
             <div className="relative overflow-hidden mb-4 md:mb-5">
-              <h1 className="font-hand text-[clamp(3.2rem,14vw,5.8rem)] mb-4 leading-[0.9] text-ink relative">
+              <h1 className="hero-name font-hand text-[clamp(3.2rem,14vw,5.8rem)] mt-1 mb-4 leading-[0.9] text-ink relative">
                 {heroContent.name}
               </h1>
             </div>
@@ -36,7 +40,7 @@ export default function Hero() {
               {heroContent.role}
             </p>
 
-            <p className="font-sans text-sm md:text-base text-ink-light/60 h-[1.4em] mb-10 md:mb-10">
+            <p className="font-sans  text-sm md:text-base text-ink-light/60 h-[1.4em] mb-10 md:mb-10">
               {heroContent.description}
             </p>
 
@@ -108,7 +112,7 @@ export default function Hero() {
                 <span className="w-1.5 h-1.5 rounded-full bg-ink/20" />
                 <span className="w-1.5 h-1.5 rounded-full bg-ink/15" />
                 <span className="w-1.5 h-1.5 rounded-full bg-ink/10" />
-                <div className="ml-auto w-20 h-2 rounded-[2px] bg-ink/6" />
+                <div className="ms-auto w-20 h-2 rounded-[2px] bg-ink/6" />
               </div>
               <div className="h-24 bg-ink/4" />
             </div>

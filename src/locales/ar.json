@@ -1,0 +1,416 @@
+{
+  "meta": {
+    "title": "علي أيمن — مطوّر Full-Stack",
+    "description": "الملف الشخصي لعلي أيمن، مطوّر Full-Stack يبني المنتجات من البداية إلى النهاية."
+  },
+  "nav": {
+    "logo": "AA",
+    "askAi": "اسأل الذكاء الاصطناعي",
+    "whatsapp": "https://wa.me/+201013795711",
+    "languageToggle": "English",
+    "languageToggleLabel": "Switch to English"
+  },
+  "dialog": {
+    "title": "قريبًا ✨",
+    "message": "ميزة المحادثة قيد التطوير حاليًا. ترقّبها!",
+    "ok": "حسنًا",
+    "whatsapp": "تواصل عبر WhatsApp"
+  },
+  "hero": {
+    "eyebrow": "مرحبًا، أنا",
+    "name": "علي أيمن",
+    "role": "مطوّر Full-Stack",
+    "description": "من واجهات دقيقة في تفاصيلها إلى أنظمة خلفية متينة، أبني المنتجات من البداية إلى النهاية.",
+    "techs": ["Next.js", "Node.js", "Supabase", "TypeScript"],
+    "primaryCta": { "label": "عرض المشاريع", "href": "#work" },
+    "resumeCta": { "label": "تحميل السيرة الذاتية", "href": "" },
+    "scrollCta": { "label": "مرّر للاستكشاف", "href": "#about" },
+    "ornament": {
+      "stickyNote": ["مصنوع يدويًا", "بعناية ✦"],
+      "annotation": "تصميم · برمجة · إبداع"
+    }
+  },
+  "about": {
+    "eyebrow": "// منذ 2022",
+    "title": "نبذة عني",
+    "bio": [
+      { "text": "أنا مطوّر " },
+      { "text": "Full-Stack", "highlight": true },
+      { "text": " أستمتع بتحويل الأفكار إلى " },
+      { "text": "منتجات", "highlight": true },
+      { "text": " رقمية عملية ومتقنة الصنع. أهتم بكتابة كود نظيف وقابل للصيانة، و" },
+      { "text": "بناء", "highlight": true },
+      { "text": " تجارب استخدام بديهية، وحلّ المشكلات عبر " },
+      { "text": "هندسة", "highlight": true },
+      { "text": " مدروسة. أتعلّم بسرعة وأتكيّف مع التقنيات و" },
+      { "text": "التحديات", "highlight": true },
+      { "text": " الجديدة. أُقدّر التواصل الواضح والتعاون و" },
+      { "text": "فهم", "highlight": true },
+      { "text": " الصورة الأكبر وراء كل مشروع. أ" },
+      { "text": "ؤمن", "highlight": true },
+      { "text": " بأن البرمجيات الرائعة لا تقتصر على جعل " },
+      { "text": "الأشياء", "highlight": true },
+      { "text": " تعمل — بل على جعلها تعمل بشكل جيد، " },
+      { "text": "لكلٍّ", "highlight": true },
+      { "text": " من المستخدمين والأشخاص الذين يبنونها." }
+    ],
+    "stickyNote": ["أفكار ←", "كود ←", "منتج"]
+  },
+  "skills": {
+    "eyebrow": "// صندوق الأدوات",
+    "title": "المهارات",
+    "intro": {
+      "line1": "ثلاثة مدارات، مجموعة تقنيات واحدة.",
+      "line2": "مرّر فوق كوكب — يقرأه المركز"
+    },
+    "coreTitle": "تقنياتي",
+    "toolsLabel": "أدوات",
+    "legend": {
+      "arc": "القوس = مستوى الإتقان",
+      "hint": "مرّر أو اضغط على كوكب"
+    },
+    "categories": [
+      {
+        "id": "frontend",
+        "name": "الواجهة الأمامية",
+        "items": [
+          { "name": "React / Next.js", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+          { "name": "TypeScript", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
+          { "name": "JavaScript", "level": 5, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
+          { "name": "HTML & CSS", "level": 5, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
+          { "name": "Tailwind CSS", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" }
+        ]
+      },
+      {
+        "id": "backend",
+        "name": "الواجهة الخلفية",
+        "items": [
+          { "name": "Node.js", "level": 3, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
+          { "name": "PostgreSQL", "level": 3, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
+          { "name": "MongoDB", "level": 2, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" }
+        ]
+      },
+      {
+        "id": "controls",
+        "name": "أدوات التحكم",
+        "items": [
+          { "name": "Git & GitHub", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
+          { "name": "VS Code", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" },
+          { "name": "Linux / CLI", "level": 3, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" },
+          { "name": "Docker", "level": 2, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" }
+        ]
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "ما يمكنني مساعدتك به",
+    "title": "ما أقدّمه",
+    "intro": "أحوّل الأفكار إلى منتجات رقمية عملية، سطرًا مدروسًا من الكود في كل مرة.",
+    "sheet": {
+      "note": "نبذة صغيرة عن عملي",
+      "stamp": "الخدمات / 2026",
+      "footer": "مصنوع بفضول وعناية.",
+      "signature": "علي أيمن"
+    },
+    "items": [
+      {
+        "number": "01",
+        "title": "تطوير الويب",
+        "subtitle": "من الفكرة إلى الإنتاج",
+        "icon": "◈",
+        "desc": "بناء تطبيقات ويب حديثة ومتجاوبة باستخدام React وNext.js، مع التركيز على الأداء وقابلية الصيانة وقابلية الاستخدام الواقعية.",
+        "tags": ["React", "Next.js", "TypeScript"],
+        "accent": "sage"
+      },
+      {
+        "number": "02",
+        "title": "الواجهات الخلفية وواجهات API",
+        "subtitle": "المنطق الذي يقوم عليه المنتج",
+        "icon": "⌘",
+        "desc": "تطوير واجهات REST API وهياكل قواعد البيانات وتدفقات المصادقة ووظائف الخادم باستخدام Node.js وأدوات الواجهات الخلفية الحديثة.",
+        "tags": ["Node.js", "PostgreSQL", "Supabase"],
+        "accent": "terracotta"
+      },
+      {
+        "number": "03",
+        "title": "هندسة واجهات المستخدم",
+        "subtitle": "واجهات مدروسة، مبنية بإتقان",
+        "icon": "✳",
+        "desc": "تحويل التصاميم إلى واجهات متجاوبة ومصقولة بمكوّنات قابلة لإعادة الاستخدام وتنسيق متّسق وتفاعلات سهلة الوصول.",
+        "tags": ["Tailwind CSS", "واجهة متجاوبة", "أنظمة التصميم"],
+        "accent": "blue"
+      },
+      {
+        "number": "04",
+        "title": "مراجعة كود الذكاء الاصطناعي",
+        "subtitle": "الذكاء الاصطناعي يكتب، وأنا أراجع وأحسّن.",
+        "icon": "⌁",
+        "desc": "مراجعة الكود المولّد بالذكاء الاصطناعي، واكتشاف الأخطاء والمشكلات الأمنية، وتصحيحها، وتحسين بنيته قبل أن يصبح جزءًا من منتج حقيقي.",
+        "tags": ["مراجعة الكود", "تصحيح الأخطاء", "تطوير بمساعدة الذكاء الاصطناعي"],
+        "accent": "lavender"
+      },
+      {
+        "number": "05",
+        "title": "جودة الكود وإعادة الهيكلة",
+        "subtitle": "أبعد من مجرد كود يعمل",
+        "icon": "⟲",
+        "desc": "إعادة هيكلة الكود غير المنظّم، وتحسين معمارية المكوّنات، وتقليل التعقيد غير الضروري، وجعل المشاريع أسهل في الصيانة والتوسّع.",
+        "tags": ["كود نظيف", "معمارية", "إعادة الهيكلة"],
+        "accent": "yellow"
+      },
+      {
+        "number": "06",
+        "title": "لوحات التحكم وأنظمة الإدارة",
+        "subtitle": "جعل البيانات المعقّدة مفيدة",
+        "icon": "▦",
+        "desc": "بناء لوحات تحكم عملية وأنظمة إدارة تضم جداول بيانات وتصفية وصلاحيات وسير عمل مصمّمة حسب احتياجات العمل.",
+        "tags": ["TanStack Table", "RBAC", "إدارة البيانات"],
+        "accent": "sage"
+      }
+    ]
+  },
+  "work": {
+    "eyebrow": "مختارات من أعمالي",
+    "title": "مشاريع مختارة",
+    "intro": "مجموعة من الأشياء التي بنيتها، والمشكلات التي حلّتها، والأفكار التي حوّلتها إلى واقع.",
+    "labels": {
+      "project": "مشروع",
+      "imageNote": "أعمال مختارة",
+      "featured": "مشروع مميّز",
+      "explore": "استكشف المشروع"
+    },
+    "footerNote": "كل مشروع هو خطوة أخرى إلى الأمام.",
+    "githubCta": { "label": "المزيد على GitHub", "href": "https://github.com" },
+    "projects": [
+      {
+        "slug": "nova-commerce",
+        "title": "Nova Commerce",
+        "desc": "لوحة تحكم نظيفة للتجارة الإلكترونية مع تحليلات فورية وإدارة للمخزون.",
+        "longDesc": "لوحة تحكم متكاملة للتجارة الإلكترونية صُمّمت للمتاجر الإلكترونية الحديثة. توفّر Nova Commerce تحليلات فورية وتتبّعًا للمخزون وإدارة للطلبات وواجهة نظيفة تمكّن أصحاب المتاجر من إدارة أعمالهم بكفاءة.",
+        "thumbnail": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
+        ],
+        "demo": "https://demo.novacommerce.dev",
+        "github": "https://github.com",
+        "tags": ["React", "Node.js", "PostgreSQL", "Redis"],
+        "features": [
+          "تحليلات مبيعات فورية برسوم بيانية تفاعلية",
+          "إدارة المخزون مع تنبيهات انخفاض الكمية",
+          "تتبّع الطلبات ومسار تنفيذها",
+          "إدارة العملاء مع سجلّ عمليات الشراء",
+          "تحكم في الوصول قائم على الأدوار لأعضاء الفريق"
+        ],
+        "year": "2025",
+        "role": "مطوّر واجهات أمامية رئيسي"
+      },
+      {
+        "slug": "pulse-dashboard",
+        "title": "Pulse Dashboard",
+        "desc": "لوحة تحليلات مع رسوم بيانية تفاعلية ومكوّنات لتصوير البيانات.",
+        "longDesc": "لوحة تحليلات فورية صُمّمت للفرق التي تعتمد على البيانات. تحوّل Pulse Dashboard المقاييس الخام إلى تصورات تفاعلية جميلة تساعد الفرق على اتخاذ قرارات مدروسة بسرعة.",
+        "thumbnail": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop"
+        ],
+        "demo": "https://demo.pulsedashboard.dev",
+        "github": "https://github.com",
+        "tags": ["React", "D3.js", "Tailwind", "WebSocket"],
+        "features": [
+          "تخطيطات لوحة تحكم قابلة للتخصيص مع السحب والإفلات",
+          "بثّ بيانات فوري عبر WebSockets",
+          "رسوم بيانية تفاعلية مع التكبير والتحريك والتصفية",
+          "تصدير التقارير بصيغ PDF وCSV",
+          "تعاون بين أعضاء الفريق عبر عروض وملاحظات مشتركة"
+        ],
+        "year": "2025",
+        "role": "مطوّر Full-Stack"
+      },
+      {
+        "slug": "studio-atlas",
+        "title": "Studio Atlas",
+        "desc": "منصة ملفات أعمال للاستوديوهات الإبداعية مع تركيز على الخطوط والحركة.",
+        "longDesc": "منصة ملفات أعمال صُمّمت للاستوديوهات والوكالات الإبداعية. تجمع Studio Atlas بين طباعة مذهلة وحركة سلسة لعرض الأعمال الإبداعية بأفضل صورة ممكنة.",
+        "thumbnail": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
+        ],
+        "demo": "https://demo.studioatlas.dev",
+        "github": "https://github.com",
+        "tags": ["Next.js", "Framer Motion", "MDX", "Vercel"],
+        "features": [
+          "منشئ صفحات ديناميكي بكتل محتوى MDX",
+          "انتقالات صفحات سلسة وحركات مرتبطة بالتمرير",
+          "نظام طباعة متجاوب بخطوط متغيّرة",
+          "تحسين محركات البحث المدمج وإنشاء Open Graph",
+          "الوضع الفاتح والداكن مع كشف تفضيل النظام"
+        ],
+        "year": "2024",
+        "role": "مطوّر واجهات أمامية"
+      },
+      {
+        "slug": "mindflow-ai",
+        "title": "Mindflow AI",
+        "desc": "تطبيق تدوين ملاحظات مدعوم بالذكاء الاصطناعي مع دعم Markdown وبحث ذكي.",
+        "longDesc": "تطبيق حديث لتدوين الملاحظات يستفيد من الذكاء الاصطناعي لتعزيز الإنتاجية. يقدّم Mindflow AI بحثًا ذكيًا ووسمًا تلقائيًا وتلخيصًا للمحتوى وتحريرًا سلسًا بـ Markdown في واجهة نظيفة خالية من التشتيت.",
+        "thumbnail": "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop",
+        "images": [
+          "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
+        ],
+        "demo": "https://demo.mindflowai.dev",
+        "github": "https://github.com",
+        "tags": ["React", "OpenAI", "Supabase", "TipTap"],
+        "features": [
+          "تلخيص للمحتوى واستخراج للنقاط الرئيسية مدعوم بالذكاء الاصطناعي",
+          "بحث ذكي باستعلامات باللغة الطبيعية",
+          "تعاون فوري مع تعليقات واقتراحات",
+          "محرر Markdown غني مع معاينة مباشرة",
+          "وسم وتصنيف تلقائي باستخدام تعلّم الآلة"
+        ],
+        "year": "2024",
+        "role": "مطوّر واجهات أمامية"
+      }
+    ]
+  },
+  "journey": {
+    "title": "مسيرتي",
+    "currentLabel": "الحالي",
+    "items": [
+      {
+        "date": "مارس 2021",
+        "title": "HTML & CSS",
+        "desc": "بنيت أول صفحات ويب من الصفر. تعلّمت التخطيط وflexbox وgrid والتصميم المتجاوب.",
+        "icon": "⋆"
+      },
+      {
+        "date": "سبتمبر 2021",
+        "title": "JavaScript",
+        "desc": "تعلّمت التفكير بالكود — المتغيّرات والدوال والتلاعب بـ DOM وأنماط async وES6+.",
+        "icon": "⚡"
+      },
+      {
+        "date": "يونيو 2022",
+        "title": "React",
+        "desc": "أخيرًا اتضحت واجهات المستخدم القائمة على المكوّنات. أتقنت الـ hooks وإدارة الحالة ومنظومة React.",
+        "icon": "◆"
+      },
+      {
+        "date": "يناير 2023",
+        "title": "TypeScript",
+        "desc": "أضفت سلامة الأنواع إلى JavaScript. اكتشفت الأخطاء قبل حدوثها وكتبت كودًا بثقة أكبر.",
+        "icon": "⊡"
+      },
+      {
+        "date": "أغسطس 2023",
+        "title": "Next.js",
+        "desc": "استكشفت React متكاملًا مع SSR والتوليد الساكن ومسارات API والتوجيه القائم على الملفات.",
+        "icon": "▣"
+      },
+      {
+        "date": "مارس 2024",
+        "title": "Node.js وقواعد البيانات",
+        "desc": "بنيت واجهات خلفية بـ Express، وربطتها بـ PostgreSQL وMongoDB، وتعلّمت تصميم REST API.",
+        "icon": "◈"
+      },
+      {
+        "date": "أكتوبر 2024",
+        "title": "Tailwind والتصميم",
+        "desc": "أحببت CSS القائم على الأدوات المساعدة. استخدمت Figma لتصميم وتسليم واجهات مصقولة بسرعة أكبر.",
+        "icon": "◇"
+      },
+      {
+        "date": "يونيو 2025",
+        "title": "حركة الواجهات",
+        "desc": "أضفت الحياة إلى الواجهات عبر انتقالات CSS والـ keyframes والظهور المرتبط بالتمرير.",
+        "icon": "✦"
+      }
+    ]
+  },
+  "connect": {
+    "eyebrow": "المحادثة القادمة تبدأ من هنا",
+    "title": "لنتحدث",
+    "note": "ملاحظة صغيرة مني",
+    "message": "سؤال، فكرة، أم مجرد تحية؟",
+    "body": "لا تحتاج إلى موجز مشروع أو سبب كبير للتواصل. سواء احتجت مساعدة في شيء، أو لديك سؤال، أو تريد مناقشة فكرة، أو مجرد الحديث عن التقنية — صندوق بريدي مفتوح.",
+    "signoff": "لا ضغط ولا رسميات. فقط أرسل لي رسالة. سيسعدني أن أسمع منك.",
+    "cta": { "label": "قل مرحبًا", "href": "https://wa.me/201013795711" },
+    "ctaNote": "عادةً على بُعد رسالة واحدة.",
+    "closing": "أتطلّع لسماعك.",
+    "signature": "علي أيمن",
+    "socialsLabel": "أو تجدني على الويب",
+    "socials": [
+      { "id": "github", "label": "GitHub", "url": "https://github.com" },
+      { "id": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com" },
+      { "id": "twitter", "label": "Twitter", "url": "https://twitter.com" },
+      { "id": "email", "label": "البريد الإلكتروني", "url": "mailto:hello@aliayman.dev" }
+    ]
+  },
+  "footer": {
+    "name": "علي أيمن.",
+    "credit": "صُنع بعناية."
+  },
+  "projectDetail": {
+    "notFound": "المشروع غير موجود",
+    "backHome": "العودة للرئيسية",
+    "back": "رجوع",
+    "liveDemo": "العرض المباشر",
+    "viewSource": "عرض الكود",
+    "features": "المميزات",
+    "gallery": "معرض الصور",
+    "screenshotAlt": "لقطة شاشة"
+  },
+  "chat": {
+    "botReplies": [
+      "هذا مثير للاهتمام! أخبرني المزيد.",
+      "أفهم ما تقصده. نقطة رائعة!",
+      "كنت أعمل على شيء مشابه مؤخرًا.",
+      "شكرًا لمشاركتك ذلك معي.",
+      "سؤال رائع! دعني أفكّر...",
+      "أستمتع حقًا ببناء الأشياء باستخدام React.",
+      "هل جرّبت استخدام Tailwind CSS؟ إنه رائع.",
+      "أودّ التعاون في مشروع ما في يوم من الأيام."
+    ],
+    "initialMessages": [
+      "مرحبًا! أهلًا بك في المحادثة.",
+      "قل ما تشاء — أردّ حاليًا برسائل تجريبية."
+    ],
+    "guest": "زائر",
+    "you": "أنت",
+    "bot": "البوت",
+    "online": "متصل",
+    "notLoggedIn": "غير مسجّل الدخول",
+    "portfolio": "الملف الشخصي",
+    "logout": "تسجيل الخروج",
+    "login": "تسجيل الدخول",
+    "deleteChat": "حذف المحادثة",
+    "version": "المحادثة v1.0",
+    "builtWith": "مبني بـ React",
+    "notLoggedTitle": "أنت غير مسجّل الدخول",
+    "notLoggedBody": "سجّل الدخول لبدء المحادثة وتجربة كل شيء.",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "edited": "معدّلة",
+    "editing": "جارٍ تعديل الرسالة",
+    "cancel": "إلغاء",
+    "editPlaceholder": "عدّل رسالتك...",
+    "typePlaceholder": "اكتب رسالة...",
+    "save": "حفظ",
+    "send": "إرسال",
+    "enterName": "أدخل اسمك:",
+    "welcome": "مرحبًا، {{name}}! 👋",
+    "deleteConfirm": "حذف كل الرسائل؟"
+  },
+  "a11y": {
+    "scrollToTop": "العودة إلى الأعلى",
+    "skillLevel": "{{name}} — المستوى {{level}} من 5 — {{category}}",
+    "screenshot": "{{title}} — لقطة شاشة {{index}}"
+  }
+}

@@ -3,10 +3,12 @@
 import { useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { projectDetailContent, projects } from "@/data/content";
+import { useTranslation } from "react-i18next";
 import SketchImage from "@/components/SketchImage";
 
 export default function ProjectDetail() {
+  const { t } = useTranslation();
+  const projects = t("work.projects", { returnObjects: true });
   const { slug } = useParams();
   const project = projects.find((p) => p.slug === slug);
 
@@ -18,13 +20,13 @@ export default function ProjectDetail() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center px-6">
         <h1 className="font-hand text-4xl mb-4">
-          {projectDetailContent.notFound}
+          {t("projectDetail.notFound")}
         </h1>
         <Link
           href="/"
           className="btn-ghost font-hand text-lg text-[var(--color-accent)]"
         >
-          ← {projectDetailContent.backHome}
+          <span className="dir-arrow">←</span> {t("projectDetail.backHome")}
         </Link>
       </div>
     );
@@ -37,7 +39,7 @@ export default function ProjectDetail() {
           href="/"
           className="inline-flex items-center gap-2 font-hand text-lg text-ink-light hover:text-ink transition-colors mb-8"
         >
-          ← {projectDetailContent.back}
+          <span className="dir-arrow">←</span> {t("projectDetail.back")}
         </Link>
 
         <div className="mb-8">
@@ -80,8 +82,8 @@ export default function ProjectDetail() {
               rel="noopener noreferrer"
               className="btn-hand px-6 py-3 font-hand text-lg text-ink"
             >
-              {projectDetailContent.liveDemo}{" "}
-              <span className="arrow">→</span>
+              {t("projectDetail.liveDemo")}{" "}
+              <span className="arrow dir-arrow">→</span>
             </a>
             <a
               href={project.github}
@@ -89,13 +91,13 @@ export default function ProjectDetail() {
               rel="noopener noreferrer"
               className="btn-ghost px-3 py-2 font-hand text-lg text-ink-light hover:text-ink"
             >
-              {projectDetailContent.viewSource}
+              {t("projectDetail.viewSource")}
             </a>
           </div>
 
           <h2 className="font-hand text-3xl mb-6">
             <span className="sketch-underline">
-              {projectDetailContent.features}
+              {t("projectDetail.features")}
             </span>
           </h2>
 
@@ -111,7 +113,7 @@ export default function ProjectDetail() {
             <>
               <h2 className="font-hand text-3xl mb-6">
                 <span className="sketch-underline">
-                  {projectDetailContent.gallery}
+                  {t("projectDetail.gallery")}
                 </span>
               </h2>
               <div className="grid md:grid-cols-2 gap-4 mb-12">
@@ -119,7 +121,7 @@ export default function ProjectDetail() {
                   <div key={i} className="sketch-border overflow-hidden">
                     <SketchImage
                       src={img}
-                      alt={`${project.title} ${projectDetailContent.screenshotAlt} ${i + 2}`}
+                      alt={t("a11y.screenshot", { title: project.title, index: i + 2 })}
                       className="w-full h-48 object-cover"
                     />
                   </div>

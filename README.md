@@ -26,13 +26,13 @@ npm start
 npx vercel
 ```
 
-## تعديل المحتوى
+## تعديل المحتوى واللغات (i18next)
 
-كل النصوص والمشاريع والمهارات في `src/data/content.js`. ما فيش أي محتوى متكرر في الكومبوننتس.
+كل النصوص والمشاريع والمهارات في ملفات الترجمة `src/locales/en.json` و `src/locales/ar.json`، والكومبوننتس بتجيب النصوص بـ `useTranslation` من `react-i18next`. الترجمة العربية بتحافظ على المصطلحات البرمجية (React, Next.js, TypeScript, API…) زي ما هي.
 
-- `profile` — الاسم والوصف ولينك الـ CV.
-- `projects` — المشاريع، وكل مشروع ليه صفحة على `/project/<slug>`.
-- `journey` و `services` و `socials` — القسم بتاع كل واحد فيهم.
+- `hero` / `about` / `skills` / `services` / `work` / `journey` / `connect` / `footer` — محتوى كل قسم، و `work.projects` ليها صفحة على `/project/<slug>`.
+- `chat` — نصوص صفحة المحادثة، و `nav` / `dialog` / `meta` / `a11y` — النافبار والحوار والميتاداتا ونصوص إمكانية الوصول.
+- زر اللغة في النافبار بيبدّل بين الإنجليزية والعربية، وبيحفظ الاختيار في كوكي `lang` عشان السيرفر يرسم الصفحة بنفس اللغة والاتجاه (`dir="ltr"` للإنجليزية و `dir="rtl"` للعربية) من أول تحميل. الإعداد في `src/lib/i18n.js` والـ provider في `src/components/I18nProvider.jsx`.
 
 ## اللي اتغيّر
 

@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { skillCategories, skillsContent } from "@/data/content";
+import { useTranslation } from "react-i18next";
 
 /* ── layout ──────────────────────────────────────────────────
    Every category gets its own orbit. Angles are hand-picked so
    icons on different rings never sit on the same spoke.        */
 const ORBITS = {
-  "Front-End": {
+  frontend: {
     radius: 43,
     angles: [0, 72, 144, 216, 288],
     labelAngle: 180,
@@ -16,7 +16,7 @@ const ORBITS = {
     speed: 90,
     reverse: false,
   },
-  Controls: {
+  controls: {
     radius: 34.5,
     angles: [30, 102, 168, 246],
     labelAngle: 330,
@@ -25,7 +25,7 @@ const ORBITS = {
     speed: 72,
     reverse: true,
   },
-  "Back-End": {
+  backend: {
     radius: 26,
     angles: [61, 201, 309],
     labelAngle: 270,
@@ -45,11 +45,6 @@ const FALLBACK_ORBIT = {
   speed: 70,
   reverse: false,
 };
-
-const totalTools = skillCategories.reduce(
-  (sum, category) => sum + category.items.length,
-  0,
-);
 
 // Rounded so the SSR markup matches the client exactly (Math.cos can
 // differ in the last float digits between Node and the browser).
@@ -89,12 +84,12 @@ function LevelPips({ level, className = "" }) {
   );
 }
 
-function OrbitLegend() {
+function OrbitLegend({ categories }) {
   return (
     <div className="mt-9 md:hidden flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-      {skillCategories.map((category) => (
+      {categories.map((category) => (
         <span
-          key={category.name}
+          key={category.id}
           className="flex items-center gap-1.5 font-hand text-sm text-ink/60"
         >
           <span className="text-[10px] text-[var(--color-accent)]">✦</span>
@@ -109,16 +104,28 @@ function OrbitLegend() {
 }
 
 export default function Skills() {
+  const { t } = useTranslation();
+  const skillsContent = t("skills", { returnObjects: true });
+  const skillCategories = skillsContent.categories;
+  const totalTools = skillCategories.reduce(
+    (sum, category) => sum + category.items.length,
+    0,
+  );
   const [active, setActive] = useState(null);
 
   const select = (skill, category) =>
-    setActive({ name: skill.name, level: skill.level, category: category.name });
+    setActive({
+      name: skill.name,
+      level: skill.level,
+      category: category.name,
+      categoryId: category.id,
+    });
 
   const activeCategory = active
-    ? skillCategories.find((category) => category.name === active.category)
+    ? skillCategories.find((category) => category.id === active.categoryId)
     : null;
   const activeOrbit = activeCategory
-    ? (ORBITS[activeCategory.name] ?? FALLBACK_ORBIT)
+    ? (ORBITS[activeCategory.id] ?? FALLBACK_ORBIT)
     : null;
   const activeIndex = activeCategory
     ? activeCategory.items.findIndex((item) => item.name === active.name)
@@ -147,7 +154,7 @@ export default function Skills() {
           </h2>
         </div>
 
-        <p className="font-hand text-sm text-ink-light leading-relaxed max-w-[250px] md:text-right">
+        <p className="font-hand text-sm text-ink-light leading-relaxed max-w-[250px] md:text-end">
           {skillsContent.intro.line1}
           <br />
           {skillsContent.intro.line2}{" "}
@@ -202,12 +209,12 @@ export default function Skills() {
 
             <g filter="url(#skills-rough)">
               {skillCategories.map((category, i) => {
-                const orbit = ORBITS[category.name] ?? FALLBACK_ORBIT;
-                const lit = active?.category === category.name;
+                const orbit = ORBITS[category.id] ?? FALLBACK_ORBIT;
+                const lit = active?.categoryId === category.id;
 
                 return (
                   <circle
-                    key={category.name}
+                    key={category.id}
                     cx="50"
                     cy="50"
                     r={orbit.radius}
@@ -295,12 +302,12 @@ export default function Skills() {
 
           {/* category nameplates that sit on the orbit lines */}
           {skillCategories.map((category) => {
-            const orbit = ORBITS[category.name] ?? FALLBACK_ORBIT;
+            const orbit = ORBITS[category.id] ?? FALLBACK_ORBIT;
             const point = toPoint(orbit.labelAngle, orbit.radius);
 
             return (
               <span
-                key={category.name}
+                key={category.id}
                 className="pointer-events-none absolute hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1 whitespace-nowrap bg-[var(--color-paper)] px-1.5 font-hand text-xs text-ink/55 md:flex"
                 style={{ left: `${point.x}%`, top: `${point.y}%` }}
               >
@@ -330,7 +337,7 @@ export default function Skills() {
                   className="core-swap flex flex-col items-center gap-1"
                 >
                   <span className="font-hand text-[8px] uppercase tracking-[0.16em] text-ink/50 md:text-[9px]">
-                    {active.category}
+                    {activeCategory?.name ?? active.category}
                   </span>
                   <span className="max-w-[66px] font-hand text-[11px] leading-[1.05] text-ink md:max-w-[98px] md:text-[15px]">
                     {active.name}
@@ -355,7 +362,7 @@ export default function Skills() {
 
           {/* planets */}
           {skillCategories.map((category) => {
-            const orbit = ORBITS[category.name] ?? FALLBACK_ORBIT;
+            const orbit = ORBITS[category.id] ?? FALLBACK_ORBIT;
             const angles = getAngles(orbit, category.items.length);
 
             return category.items.map((skill, index) => {
@@ -364,14 +371,14 @@ export default function Skills() {
 
               return (
                 <button
-                  key={`${category.name}-${skill.name}`}
+                  key={`${category.id}-${skill.name}`}
                   type="button"
                   onMouseEnter={() => select(skill, category)}
                   onMouseLeave={() => setActive(null)}
                   onFocus={() => select(skill, category)}
                   onBlur={() => setActive(null)}
                   onClick={() => select(skill, category)}
-                  aria-label={`${skill.name} — level ${skill.level} of 5 — ${category.name}`}
+                  aria-label={t("a11y.skillLevel", { name: skill.name, level: skill.level, category: category.name })}
                   className="group absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                   style={{ left: `${point.x}%`, top: `${point.y}%` }}
                 >
@@ -438,7 +445,7 @@ export default function Skills() {
           })}
         </div>
 
-        <OrbitLegend />
+        <OrbitLegend categories={skillCategories} />
 
         {/* ── legend / key ── */}
         <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center">

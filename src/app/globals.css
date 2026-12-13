@@ -1,7 +1,11 @@
 @import "tailwindcss";
 
 /* Fonts are imported from app/layout.jsx instead of here:
-   @fontsource-variable/caveat and @fontsource-variable/plus-jakarta-sans */
+   @fontsource-variable/caveat, @fontsource-variable/plus-jakarta-sans,
+   @fontsource-variable/cairo, and next/font/google (Aref Ruqaa +
+   Marhey, exposed as --font-aref-ruqaa / --font-marhey and used for the
+   Arabic hero name only). A remote CSS @import for Google Fonts is
+   dropped by the build, so next/font is used instead. */
 
 @theme {
   --font-hand: "Caveat Variable", cursive;
@@ -22,6 +26,25 @@ input, textarea {
 }
 a, button, [tabindex] {
   cursor: pointer !important;
+}
+
+/* Arabic (RTL) falls back to Cairo: Caveat and Plus Jakarta Sans have no Arabic glyphs. */
+html[dir="rtl"] body {
+  font-family: "Cairo Variable", var(--font-sans);
+}
+html[dir="rtl"] .font-hand {
+  font-family: "Cairo Variable", "Caveat Variable", cursive;
+}
+/* Hero name in Arabic tries Marhey first (Aref Ruqaa kept as fallback);
+   tall Arabic glyphs need more line-height than Caveat's 0.9. */
+html[dir="rtl"] .hero-name {
+  font-family: var(--font-marhey), var(--font-aref-ruqaa), "Cairo Variable", cursive;
+  line-height: 1.3;
+}
+
+/* Letter-spacing disconnects joined Arabic script. */
+html[dir="rtl"] [class*="tracking-"] {
+  letter-spacing: normal;
 }
 
 body {
@@ -103,13 +126,13 @@ body::before {
 }
 .sketch-dots li {
   position: relative;
-  padding-left: 1.5em;
+  padding-inline-start: 1.5em;
   margin-bottom: 0.5em;
 }
 .sketch-dots li::before {
   content: '○';
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   color: var(--color-accent);
   font-family: var(--font-hand);
   font-size: 1.1em;
@@ -164,6 +187,27 @@ body::before {
 }
 .btn-hand:hover .arrow {
   transform: translateX(4px);
+}
+[dir="rtl"] .btn-hand:hover .arrow {
+  transform: translateX(-4px);
+}
+
+/* Directional arrows (→) mirror in RTL. */
+.dir-arrow {
+  display: inline-block;
+}
+[dir="rtl"] .dir-arrow {
+  transform: scaleX(-1);
+}
+
+/* Folded page corner (About). The element sits at the logical end
+   (right in LTR, left in RTL via end-0); in RTL the gradient angle is
+   mirrored horizontally (225deg -> 135deg). */
+.folded-corner {
+  background: linear-gradient(225deg, var(--color-paper) 50%, rgba(44, 44, 44, 0.04) 50%);
+}
+[dir="rtl"] .folded-corner {
+  background: linear-gradient(135deg, var(--color-paper) 50%, rgba(44, 44, 44, 0.04) 50%);
 }
 
 /* .btn-ghost {
