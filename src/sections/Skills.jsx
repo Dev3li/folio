@@ -18,7 +18,7 @@ const ORBITS = {
   },
   Controls: {
     radius: 34.5,
-    angles: [30, 102, 174, 246],
+    angles: [30, 102, 168, 246],
     labelAngle: 330,
     dash: "3.2 2.4",
     width: 0.28,
@@ -27,7 +27,7 @@ const ORBITS = {
   },
   "Back-End": {
     radius: 26,
-    angles: [57, 201, 309],
+    angles: [61, 201, 309],
     labelAngle: 270,
     dash: "0.45 1.5",
     width: 0.45,
@@ -155,7 +155,7 @@ export default function Skills() {
 
       <div className="relative flex flex-col items-center">
         {/* ── orbit board ── */}
-        <div className="relative aspect-square w-full max-w-[340px] sm:max-w-[420px] md:max-w-[540px] lg:max-w-[580px]">
+        <div className="relative aspect-square w-full max-w-[360px] sm:max-w-[420px] md:max-w-[540px] lg:max-w-[580px]">
           {/* soft paper glow behind the board */}
           <div
             className="pointer-events-none absolute inset-0 rounded-full"
@@ -374,7 +374,7 @@ export default function Skills() {
                   style={{ left: `${point.x}%`, top: `${point.y}%` }}
                 >
                   <span
-                    className={`relative flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-paper)] sketch-circle transition-all duration-300 md:h-12 md:w-12 ${
+                    className={`relative flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-paper)] sketch-circle transition-all duration-300 sm:h-10 sm:w-10 md:h-12 md:w-12 ${
                       isActive
                         ? "-translate-y-1 shadow-[2px_5px_14px_rgba(44,44,44,0.14)]"
                         : "shadow-[1px_2px_0_rgba(44,44,44,0.06)] group-hover:-translate-y-0.5 group-focus-visible:-translate-y-1"
@@ -382,7 +382,7 @@ export default function Skills() {
                   >
                     {/* comfort-level arc */}
                     <svg
-                      className="pointer-events-none absolute -inset-[5px] h-[calc(100%+10px)] w-[calc(100%+10px)] -rotate-90"
+                      className="pointer-events-none absolute -inset-[4px] h-[calc(100%+8px)] w-[calc(100%+8px)] -rotate-90 md:-inset-[5px] md:h-[calc(100%+10px)] md:w-[calc(100%+10px)]"
                       viewBox="0 0 100 100"
                       fill="none"
                       aria-hidden="true"
@@ -415,7 +415,7 @@ export default function Skills() {
                       alt=""
                       loading="lazy"
                       draggable="false"
-                      className={`pointer-events-none h-6 w-6 select-none object-contain transition-all duration-300 md:h-7 md:w-7 ${
+                      className={`pointer-events-none h-4.5 w-4.5 select-none object-contain transition-all duration-300 sm:h-6 sm:w-6 md:h-7 md:w-7 ${
                         isActive
                           ? "scale-105 opacity-100 grayscale-0"
                           : "opacity-90 grayscale group-hover:grayscale-[0.4]"
