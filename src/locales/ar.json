@@ -16,6 +16,10 @@
     "ok": "حسنًا",
     "whatsapp": "تواصل عبر WhatsApp"
   },
+  "toast": {
+    "resumeUnavailable": "تحميل السيرة الذاتية (CV) غير متاح الآن.",
+    "dismiss": "إغلاق"
+  },
   "hero": {
     "eyebrow": "مرحبًا، أنا",
     "name": "علي أيمن",
@@ -74,31 +78,59 @@
         "id": "frontend",
         "name": "الواجهة الأمامية",
         "items": [
-          { "name": "React / Next.js", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+          { "name": "React", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+          { "name": "Next.js", "level": 3, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
           { "name": "TypeScript", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
           { "name": "JavaScript", "level": 5, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
-          { "name": "HTML & CSS", "level": 5, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
+          { "name": "HTML5", "level": 5, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
+          { "name": "CSS3", "level": 5, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
           { "name": "Tailwind CSS", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" }
         ]
       },
       {
         "id": "backend",
-        "name": "الواجهة الخلفية",
+        "name": "الواجهة الخلفية والبيانات",
         "items": [
           { "name": "Node.js", "level": 3, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
+          { "name": "Supabase", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" },
           { "name": "PostgreSQL", "level": 3, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
           { "name": "MongoDB", "level": 2, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" }
         ]
       },
       {
-        "id": "controls",
-        "name": "أدوات التحكم",
+        "id": "tools",
+        "name": "الأدوات وسير العمل",
         "items": [
-          { "name": "Git & GitHub", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
-          { "name": "VS Code", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" },
+          { "name": "Git", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
+          { "name": "GitHub", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
           { "name": "Linux / CLI", "level": 3, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" },
           { "name": "Docker", "level": 2, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" }
         ]
+      }
+    ]
+  },
+  "ecosystem": {
+    "title": "المنظومة التقنية",
+    "categories": [
+      {
+        "id": "react-ecosystem",
+        "name": "منظومة React",
+        "items": ["React Router", "TanStack Query", "TanStack Table", "Zustand"]
+      },
+      {
+        "id": "forms-validation",
+        "name": "النماذج والتحقق",
+        "items": ["React Hook Form", "Zod"]
+      },
+      {
+        "id": "backend-concepts",
+        "name": "مفاهيم الواجهة الخلفية",
+        "items": ["REST APIs", "المصادقة", "التخويل", "RBAC"]
+      },
+      {
+        "id": "database",
+        "name": "قاعدة البيانات",
+        "items": ["SQL", "PostgreSQL", "Row Level Security (RLS)"]
       }
     ]
   },

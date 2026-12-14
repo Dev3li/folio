@@ -2,49 +2,22 @@
 
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import Ecosystem from "./Ecosystem";
 
 /* ── layout ──────────────────────────────────────────────────
-   Every category gets its own orbit. Angles are hand-picked so
-   icons on different rings never sit on the same spoke.        */
-const ORBITS = {
-  frontend: {
-    radius: 43,
-    angles: [0, 72, 144, 216, 288],
-    labelAngle: 180,
-    dash: "1.4 2.6",
-    width: 0.3,
-    speed: 90,
-    reverse: false,
-  },
-  controls: {
-    radius: 34.5,
-    angles: [30, 102, 168, 246],
-    labelAngle: 330,
-    dash: "3.2 2.4",
-    width: 0.28,
-    speed: 72,
-    reverse: true,
-  },
-  backend: {
-    radius: 26,
-    angles: [61, 201, 309],
-    labelAngle: 270,
-    dash: "0.45 1.5",
-    width: 0.45,
-    speed: 55,
-    reverse: false,
-  },
-};
-
-const FALLBACK_ORBIT = {
-  radius: 30,
-  angles: [0],
-  labelAngle: 180,
-  dash: "1.4 2.6",
-  width: 0.22,
-  speed: 70,
-  reverse: false,
-};
+   Orbits are generated dynamically from the categories/items in
+   the locale files (en.json / ar.json): every category gets its
+   own ring, radii are spread evenly between the outer and inner
+   bounds, and planets are distributed evenly around their ring
+   with a per-ring start angle so icons on different rings never
+   sit on the same spoke. Adding a skill — or a whole new
+   category — in the locale files is enough to display it; no
+   code change is needed here.                                  */
+const ORBIT_STYLES = [
+  { dash: "1.4 2.6", width: 0.3, speed: 90 },
+  { dash: "0.45 1.5", width: 0.45, speed: 55 },
+  { dash: "3.2 2.4", width: 0.28, speed: 72 },
+];
 
 // Rounded so the SSR markup matches the client exactly (Math.cos can
 // differ in the last float digits between Node and the browser).
@@ -64,19 +37,111 @@ const distribute = (count, startAngle) =>
     (_, i) => startAngle + (i * 360) / Math.max(count, 1),
   );
 
-function getAngles(orbit, count) {
-  if (orbit.angles.length === count) return orbit.angles;
-  return distribute(count, orbit.angles[0] ?? 0);
+const clampLevel = (level) =>
+  Math.min(5, Math.max(0, Number(level) || 0));
+
+function getOrbit(
+  categoryIndex,
+  categoryCount,
+  itemCount,
+  placedPoints = [],
+  previousRingAngles = [],
+) {
+  const spread = categoryCount <= 1 ? 0.5 : categoryIndex / (categoryCount - 1);
+  const style = ORBIT_STYLES[categoryIndex % ORBIT_STYLES.length];
+  const radius = round(43 - spread * 17);
+  const labelAngle = (180 + categoryIndex * 115) % 360;
+  const preferredStart = (categoryIndex * 47) % 360;
+
+  let angles = distribute(itemCount, preferredStart);
+
+  if (itemCount > 0 && placedPoints.length > 0) {
+    // Rotate this ring to the start angle that keeps its planets as far
+    // as possible from planets already placed on other rings (and from
+    // this ring's own nameplate), so any item/category count stays
+    // readable instead of overlapping on a shared spoke.
+    const labelPoint = toPoint(labelAngle, radius);
+    let best = null;
+
+    for (let start = 0; start < 360; start += 1) {
+      const candidateAngles = distribute(itemCount, start);
+      let minDistance = Infinity;
+
+      for (const angle of candidateAngles) {
+        const point = toPoint(angle, radius);
+        for (const placed of [...placedPoints, labelPoint]) {
+          minDistance = Math.min(
+            minDistance,
+            Math.hypot(point.x - placed.x, point.y - placed.y),
+          );
+        }
+      }
+
+      const preferredDistance = Math.min(
+        Math.abs(start - preferredStart),
+        360 - Math.abs(start - preferredStart),
+      );
+
+      if (
+        !best ||
+        minDistance > best.minDistance + 1e-9 ||
+        (Math.abs(minDistance - best.minDistance) < 1e-9 &&
+          preferredDistance < best.preferredDistance)
+      ) {
+        best = { angles: candidateAngles, minDistance, preferredDistance };
+      }
+    }
+
+    angles = best.angles;
+  }
+
+  // Clock-hand stagger: if a planet ended up almost on the same spoke
+  // as a planet on the neighbouring (previous) ring, nudge just that
+  // planet a few degrees (2° steps, at most 14°) until it points at
+  // least 14° away from its closest neighbour — like clock hands
+  // reading different times instead of lining up.
+  if (previousRingAngles.length > 0) {
+    const angularGap = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+    const nearestGap = (angle) =>
+      Math.min(...previousRingAngles.map((other) => angularGap(angle, other)));
+
+    angles = angles.map((angle) => {
+      let current = angle;
+
+      for (let step = 0; step < 7; step += 1) {
+        const gap = nearestGap(current);
+        if (gap >= 14) break;
+
+        const clockwise = nearestGap(current + 2);
+        const counterClockwise = nearestGap(current - 2);
+        if (Math.max(clockwise, counterClockwise) <= gap) break;
+
+        current += clockwise >= counterClockwise ? 2 : -2;
+      }
+
+      return current;
+    });
+  }
+
+  return {
+    radius,
+    angles,
+    labelAngle,
+    ...style,
+    reverse: categoryIndex % 2 === 1,
+  };
 }
 
 function LevelPips({ level, className = "" }) {
+  const clampedLevel = clampLevel(level);
+
   return (
     <span className={`flex items-center gap-1 ${className}`} aria-hidden="true">
       {Array.from({ length: 5 }).map((_, i) => (
         <span
           key={i}
           className={`h-1 w-1 rounded-full md:h-1.5 md:w-1.5 ${
-            i < level ? "bg-[var(--color-accent)]" : "bg-ink/15"
+            i < clampedLevel ? "bg-[var(--color-accent)]" : "bg-ink/15"
           }`}
         />
       ))}
@@ -106,7 +171,32 @@ function OrbitLegend({ categories }) {
 export default function Skills() {
   const { t } = useTranslation();
   const skillsContent = t("skills", { returnObjects: true });
-  const skillCategories = skillsContent.categories;
+  const rawCategories = Array.isArray(skillsContent.categories)
+    ? skillsContent.categories
+    : [];
+  const skillCategories = rawCategories.map((category) => ({
+    ...category,
+    items: Array.isArray(category.items) ? category.items : [],
+  }));
+  const categoryOrbits = [];
+  const placedPoints = [];
+  let previousRingAngles = [];
+  skillCategories.forEach((category, index) => {
+    const orbit = getOrbit(
+      index,
+      skillCategories.length,
+      category.items.length,
+      placedPoints,
+      previousRingAngles,
+    );
+    categoryOrbits.push(orbit);
+    orbit.angles.forEach((angle) =>
+      placedPoints.push(toPoint(angle, orbit.radius)),
+    );
+    previousRingAngles = orbit.angles.map(
+      (angle) => ((angle % 360) + 360) % 360,
+    );
+  });
   const totalTools = skillCategories.reduce(
     (sum, category) => sum + category.items.length,
     0,
@@ -116,26 +206,24 @@ export default function Skills() {
   const select = (skill, category) =>
     setActive({
       name: skill.name,
-      level: skill.level,
+      level: clampLevel(skill.level),
       category: category.name,
       categoryId: category.id,
     });
 
-  const activeCategory = active
-    ? skillCategories.find((category) => category.id === active.categoryId)
-    : null;
-  const activeOrbit = activeCategory
-    ? (ORBITS[activeCategory.id] ?? FALLBACK_ORBIT)
-    : null;
+  const activeCategoryIndex = active
+    ? skillCategories.findIndex((category) => category.id === active.categoryId)
+    : -1;
+  const activeCategory =
+    activeCategoryIndex >= 0 ? skillCategories[activeCategoryIndex] : null;
+  const activeOrbit =
+    activeCategoryIndex >= 0 ? categoryOrbits[activeCategoryIndex] : null;
   const activeIndex = activeCategory
     ? activeCategory.items.findIndex((item) => item.name === active.name)
     : -1;
   const activePoint =
     activeCategory && activeOrbit && activeIndex >= 0
-      ? toPoint(
-          getAngles(activeOrbit, activeCategory.items.length)[activeIndex],
-          activeOrbit.radius,
-        )
+      ? toPoint(activeOrbit.angles[activeIndex], activeOrbit.radius)
       : null;
 
   return (
@@ -209,7 +297,7 @@ export default function Skills() {
 
             <g filter="url(#skills-rough)">
               {skillCategories.map((category, i) => {
-                const orbit = ORBITS[category.id] ?? FALLBACK_ORBIT;
+                const orbit = categoryOrbits[i];
                 const lit = active?.categoryId === category.id;
 
                 return (
@@ -301,8 +389,8 @@ export default function Skills() {
           </svg>
 
           {/* category nameplates that sit on the orbit lines */}
-          {skillCategories.map((category) => {
-            const orbit = ORBITS[category.id] ?? FALLBACK_ORBIT;
+          {skillCategories.map((category, categoryIndex) => {
+            const orbit = categoryOrbits[categoryIndex];
             const point = toPoint(orbit.labelAngle, orbit.radius);
 
             return (
@@ -361,13 +449,14 @@ export default function Skills() {
           </div>
 
           {/* planets */}
-          {skillCategories.map((category) => {
-            const orbit = ORBITS[category.id] ?? FALLBACK_ORBIT;
-            const angles = getAngles(orbit, category.items.length);
+          {skillCategories.map((category, categoryIndex) => {
+            const orbit = categoryOrbits[categoryIndex];
+            const angles = orbit.angles;
 
             return category.items.map((skill, index) => {
               const point = toPoint(angles[index], orbit.radius);
               const isActive = active?.name === skill.name;
+              const level = clampLevel(skill.level);
 
               return (
                 <button
@@ -378,7 +467,7 @@ export default function Skills() {
                   onFocus={() => select(skill, category)}
                   onBlur={() => setActive(null)}
                   onClick={() => select(skill, category)}
-                  aria-label={t("a11y.skillLevel", { name: skill.name, level: skill.level, category: category.name })}
+                  aria-label={t("a11y.skillLevel", { name: skill.name, level, category: category.name })}
                   className="group absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full p-1 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                   style={{ left: `${point.x}%`, top: `${point.y}%` }}
                 >
@@ -411,7 +500,7 @@ export default function Skills() {
                         stroke="var(--color-accent)"
                         strokeWidth="3"
                         strokeLinecap="round"
-                        strokeDasharray={`${skill.level * 20} 100`}
+                        strokeDasharray={`${level * 20} 100`}
                         style={{
                           opacity: isActive ? 1 : 0.8,
                           transition: "opacity 300ms ease",
@@ -478,6 +567,9 @@ export default function Skills() {
             {skillsContent.legend.hint}
           </span>
         </div>
+
+        {/* ── ecosystem subsection (own component + data, part of Skills) ── */}
+        <Ecosystem />
       </div>
     </section>
   );

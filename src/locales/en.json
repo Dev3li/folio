@@ -16,6 +16,10 @@
     "ok": "OK",
     "whatsapp": "Connect via WhatsApp"
   },
+  "toast": {
+    "resumeUnavailable": "CV download is not available right now.",
+    "dismiss": "Dismiss"
+  },
   "hero": {
     "eyebrow": "Hello, I'm",
     "name": "Ali Ayman",
@@ -36,13 +40,19 @@
     "bio": [
       { "text": "I'm a " },
       { "text": "Full-Stack", "highlight": true },
-      { "text": " Developer who enjoys turning ideas into practical, well-crafted digital " },
+      {
+        "text": " Developer who enjoys turning ideas into practical, well-crafted digital "
+      },
       { "text": "products", "highlight": true },
       { "text": ". I care about writing clean, maintainable code, " },
       { "text": "building", "highlight": true },
-      { "text": " intuitive user experiences, and solving problems with thoughtful " },
+      {
+        "text": " intuitive user experiences, and solving problems with thoughtful "
+      },
       { "text": "engineering", "highlight": true },
-      { "text": ". I'm a fast learner who adapts quickly to new technologies and " },
+      {
+        "text": ". I'm a fast learner who adapts quickly to new technologies and "
+      },
       { "text": "challenges", "highlight": true },
       { "text": ". I value clear communication, collaboration, and " },
       { "text": "understanding", "highlight": true },
@@ -69,36 +79,125 @@
       "arc": "arc = comfort level",
       "hint": "hover or tap a planet"
     },
+
     "categories": [
       {
         "id": "frontend",
         "name": "Front-End",
         "items": [
-          { "name": "React / Next.js", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-          { "name": "TypeScript", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
-          { "name": "JavaScript", "level": 5, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
-          { "name": "HTML & CSS", "level": 5, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
-          { "name": "Tailwind CSS", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" }
+          {
+            "name": "React",
+            "level": 4,
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+          },
+          {
+            "name": "Next.js",
+            "level": 3,
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg"
+          },
+          {
+            "name": "TypeScript",
+            "level": 4,
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
+          },
+          {
+            "name": "JavaScript",
+            "level": 5,
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+          },
+          {
+            "name": "HTML5",
+            "level": 5,
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+          },
+          {
+            "name": "CSS3",
+            "level": 5,
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+          },
+          {
+            "name": "Tailwind CSS",
+            "level": 4,
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"
+          }
         ]
       },
       {
         "id": "backend",
-        "name": "Back-End",
+        "name": "Back-End & Data",
         "items": [
-          { "name": "Node.js", "level": 3, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
-          { "name": "PostgreSQL", "level": 3, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
-          { "name": "MongoDB", "level": 2, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" }
+          {
+            "name": "Node.js",
+            "level": 3,
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
+          },
+          {
+            "name": "Supabase",
+            "level": 4,
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg"
+          },
+          {
+            "name": "PostgreSQL",
+            "level": 3,
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
+          },
+          {
+            "name": "MongoDB",
+            "level": 2,
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"
+          }
         ]
       },
       {
-        "id": "controls",
-        "name": "Controls",
+        "id": "tools",
+        "name": "Tools & Workflow",
         "items": [
-          { "name": "Git & GitHub", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
-          { "name": "VS Code", "level": 4, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" },
-          { "name": "Linux / CLI", "level": 3, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" },
-          { "name": "Docker", "level": 2, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" }
+          {
+            "name": "Git",
+            "level": 4,
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
+          },
+          {
+            "name": "GitHub",
+            "level": 4,
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+          },
+          {
+            "name": "Linux / CLI",
+            "level": 3,
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg"
+          },
+          {
+            "name": "Docker",
+            "level": 2,
+            "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"
+          }
         ]
+      }
+    ]
+  },
+  "ecosystem": {
+    "title": "Tech Ecosystem",
+    "categories": [
+      {
+        "id": "react-ecosystem",
+        "name": "React Ecosystem",
+        "items": ["React Router", "TanStack Query", "TanStack Table", "Zustand"]
+      },
+      {
+        "id": "forms-validation",
+        "name": "Forms & Validation",
+        "items": ["React Hook Form", "Zod"]
+      },
+      {
+        "id": "backend-concepts",
+        "name": "Backend Concepts",
+        "items": ["REST APIs", "Authentication", "Authorization", "RBAC"]
+      },
+      {
+        "id": "database",
+        "name": "Database",
+        "items": ["SQL", "PostgreSQL", "Row Level Security (RLS)"]
       }
     ]
   },
@@ -180,327 +279,327 @@
       "explore": "Explore project"
     },
     "footerNote": "Every project is another step forward.",
-    "githubCta": { "label": "More on GitHub", "href": "https://github.com/Dev3li?tab=repositories" },
+    "githubCta": {
+      "label": "More on GitHub",
+      "href": "https://github.com/Dev3li?tab=repositories"
+    },
     "projects": [
-{
-  "slug": "ahl-elkhair-app",
-  "title": "Ahl Elkhair App",
-  "desc": "A full-stack charity management platform connecting contributors, supporters, and administrators through a secure, role-based system for managing charitable contributions and community support.",
-
-  "longDesc": "Ahl Elkhair is a full-stack charitable management platform built to organize and simplify community support activities. It provides a centralized environment where users can manage contributions, support people in need, and coordinate charitable operations through a structured role-based system. The platform features Google OAuth authentication, user profile management, account activation workflows, and permission-based access control. Administrators can manage users, review activation requests, and oversee platform activities, while authorized supporters can manage contributions, register people in need, and access relevant supporter information. Built with React, TypeScript, and Supabase, the application combines a responsive Arabic RTL interface with PostgreSQL database security, Row Level Security (RLS), and controlled database operations to ensure data privacy and reliable access management.",
-
-  "thumbnail": "/images/projects/ahl-elkhair/home_1.webp",
-  "images": [
-    "/images/projects/ahl-elkhair/home_1.webp",
-    "/images/projects/ahl-elkhair/profile.webp",
-    "/images/projects/ahl-elkhair/activation_Request.webp",
-    "/images/projects/ahl-elkhair/suporting.webp",
-    "/images/projects/ahl-elkhair/suporting_adding.webp",
-    "/images/projects/ahl-elkhair/needy.webp",
-    "/images/projects/ahl-elkhair/Arabic-screen-shot-mobile-.webp"
-  ],
-
-  "demo": "",
-  "github": "https://github.com/Dev3li/Ahl-Elkhair-App",
-
-  "projectType": "Full-Stack Web Application",
-
-  "tags": [
-    "React",
-    "TypeScript",
-    "Vite",
-    "React Router",
-    "Supabase",
-    "PostgreSQL",
-    "Tailwind CSS",
-    "shadcn/ui",
-    "TanStack Query",
-    "TanStack Table",
-    "React Hook Form",
-    "Zod",
-    "zustand"
-  ],
-
-  "features": [
-    "Google OAuth authentication using Supabase Auth",
-    "Secure authentication session management",
-    "User profile management with name, phone number, and avatar",
-    "Role-Based Access Control (RBAC) with different user roles and permissions",
-    "Account activation system for restricted accounts",
-    "Activation requests with optional proof document uploads",
-    "Administrative dashboard for reviewing and managing activation requests",
-    "Activation approval and rejection workflows with administrative notes",
-    "Contribution management with role-based CRUD permissions",
-    "Registering and managing people in need",
-    "Supporter registration and management",
-    "Controlled database search and access to relevant records",
-    "Centralized user and account status management",
-    "Secure profile updates through controlled database functions",
-    "Arabic-first interface with full RTL support",
-    "Responsive layouts for desktop, tablet, and mobile devices"
-  ],
-
-  "authentication": {
-    "provider": "Supabase Auth",
-    "methods": ["Google OAuth"],
-    "features": [
-      "Google account sign-in",
-      "OAuth callback handling",
-      "Authentication session management",
-      "User profile initialization",
-      "Account status verification",
-      "Secure sign-out"
-    ]
-  },
-
-  "authorization": {
-    "strategy": "Role-Based Access Control (RBAC)",
-    "roles": [
       {
-        "id": "admin",
-        "name": "Administrator",
-        "description": "Has full administrative access to manage users, account activation, platform data, and administrative operations."
+        "slug": "ahl-elkhair-app",
+        "title": "Ahl Elkhair App",
+        "desc": "A full-stack charity management platform connecting contributors, supporters, and administrators through a secure, role-based system for managing charitable contributions and community support.",
+
+        "longDesc": "Ahl Elkhair is a full-stack charitable management platform built to organize and simplify community support activities. It provides a centralized environment where users can manage contributions, support people in need, and coordinate charitable operations through a structured role-based system. The platform features Google OAuth authentication, user profile management, account activation workflows, and permission-based access control. Administrators can manage users, review activation requests, and oversee platform activities, while authorized supporters can manage contributions, register people in need, and access relevant supporter information. Built with React, TypeScript, and Supabase, the application combines a responsive Arabic RTL interface with PostgreSQL database security, Row Level Security (RLS), and controlled database operations to ensure data privacy and reliable access management.",
+
+        "thumbnail": "/images/projects/ahl-elkhair/home_1.webp",
+        "images": [
+          "/images/projects/ahl-elkhair/home_1.webp",
+          "/images/projects/ahl-elkhair/profile.webp",
+          "/images/projects/ahl-elkhair/activation_Request.webp",
+          "/images/projects/ahl-elkhair/suporting.webp",
+          "/images/projects/ahl-elkhair/suporting_adding.webp",
+          "/images/projects/ahl-elkhair/needy.webp",
+          "/images/projects/ahl-elkhair/Arabic-screen-shot-mobile-.webp"
+        ],
+
+        "demo": "",
+        "github": "https://github.com/Dev3li/Ahl-Elkhair-App",
+
+        "projectType": "Full-Stack Web Application",
+
+        "tags": [
+          "React",
+          "TypeScript",
+          "Vite",
+          "React Router",
+          "Supabase",
+          "PostgreSQL",
+          "Tailwind CSS",
+          "shadcn/ui",
+          "TanStack Query",
+          "TanStack Table",
+          "React Hook Form",
+          "Zod",
+          "zustand"
+        ],
+
+        "features": [
+          "Google OAuth authentication using Supabase Auth",
+          "Secure authentication session management",
+          "User profile management with name, phone number, and avatar",
+          "Role-Based Access Control (RBAC) with different user roles and permissions",
+          "Account activation system for restricted accounts",
+          "Activation requests with optional proof document uploads",
+          "Administrative dashboard for reviewing and managing activation requests",
+          "Activation approval and rejection workflows with administrative notes",
+          "Contribution management with role-based CRUD permissions",
+          "Registering and managing people in need",
+          "Supporter registration and management",
+          "Controlled database search and access to relevant records",
+          "Centralized user and account status management",
+          "Secure profile updates through controlled database functions",
+          "Arabic-first interface with full RTL support",
+          "Responsive layouts for desktop, tablet, and mobile devices"
+        ],
+
+        "authentication": {
+          "provider": "Supabase Auth",
+          "methods": ["Google OAuth"],
+          "features": [
+            "Google account sign-in",
+            "OAuth callback handling",
+            "Authentication session management",
+            "User profile initialization",
+            "Account status verification",
+            "Secure sign-out"
+          ]
+        },
+
+        "authorization": {
+          "strategy": "Role-Based Access Control (RBAC)",
+          "roles": [
+            {
+              "id": "admin",
+              "name": "Administrator",
+              "description": "Has full administrative access to manage users, account activation, platform data, and administrative operations."
+            },
+            {
+              "id": "manager",
+              "name": "Manager",
+              "description": "A management role for coordinating charitable operations and accessing management capabilities according to assigned permissions."
+            },
+            {
+              "id": "supporter",
+              "name": "Supporter",
+              "description": "An authorized user who can manage contributions, register people in need, manage supporter records, and perform permitted searches."
+            },
+            {
+              "id": "contributor",
+              "name": "Contributor",
+              "description": "The default role assigned to newly created profiles, with access governed by account status and assigned permissions."
+            }
+          ],
+          "permissions": [
+            "Role-based feature and route access",
+            "Account activation status verification",
+            "Restricted access for inactive accounts",
+            "Administrative-only activation management",
+            "Controlled contribution management",
+            "Database-level permission enforcement"
+          ]
+        },
+
+        "accountActivation": {
+          "description": "A controlled onboarding workflow that allows users to request account activation before accessing restricted platform features.",
+          "features": [
+            "Activation requests with name and phone number",
+            "Optional supporting evidence uploads",
+            "Support for up to three uploaded images",
+            "Administrative request review",
+            "Activation approval and automatic account activation",
+            "Request rejection with an administrative note",
+            "24-hour waiting period before submitting a new request after rejection",
+            "Activation status and completion feedback"
+          ]
+        },
+
+        "security": {
+          "database": "PostgreSQL",
+          "backend": "Supabase",
+          "features": [
+            "PostgreSQL Row Level Security (RLS)",
+            "Database-level authorization policies",
+            "Controlled database operations using RPC functions",
+            "Protected user role and activation status fields",
+            "Secure profile updates through dedicated database functions",
+            "Restricted access to sensitive user information",
+            "Server-side enforcement of data access permissions"
+          ]
+        },
+
+        "architecture": {
+          "frontend": [
+            "Feature-based project organization",
+            "React Router Data Mode",
+            "Reusable components and custom hooks",
+            "Centralized authentication state",
+            "Context-based shared application state",
+            "Server state and caching management"
+          ],
+          "backend": [
+            "Supabase Authentication",
+            "PostgreSQL relational database",
+            "Row Level Security policies",
+            "Database functions and RPC",
+            "Supabase Storage for profile images and uploaded evidence"
+          ]
+        },
+
+        "highlights": [
+          {
+            "title": "Authentication & User Management",
+            "description": "Google OAuth integration, profile initialization, session handling, and account status management."
+          },
+          {
+            "title": "Role-Based Access Control",
+            "description": "A multi-role permission system that separates administrative, management, and supporter capabilities."
+          },
+          {
+            "title": "Account Activation Workflow",
+            "description": "A structured approval process with evidence uploads, administrative review, rejection notes, and activation status tracking."
+          },
+          {
+            "title": "Database Security",
+            "description": "PostgreSQL RLS policies and controlled database functions to enforce access permissions beyond the frontend."
+          },
+          {
+            "title": "Charitable Operations",
+            "description": "Organized management of contributions, people in need, and supporter records."
+          },
+          {
+            "title": "Arabic User Experience",
+            "description": "An accessible, responsive interface designed around Arabic content and RTL layouts."
+          }
+        ],
+
+        "year": "2026",
+        "role": "Full-Stack Developer, full project oversight"
       },
+
       {
-        "id": "manager",
-        "name": "Manager",
-        "description": "A management role for coordinating charitable operations and accessing management capabilities according to assigned permissions."
-      },
-      {
-        "id": "supporter",
-        "name": "Supporter",
-        "description": "An authorized user who can manage contributions, register people in need, manage supporter records, and perform permitted searches."
-      },
-      {
-        "id": "contributor",
-        "name": "Contributor",
-        "description": "The default role assigned to newly created profiles, with access governed by account status and assigned permissions."
+        "slug": "thanaweya-amma-results",
+        "title": "Thanaweya Amma Results",
+        "desc": "A full-stack web application for checking Egyptian General Secondary Education results using seat numbers. It provides a fast and seamless search experience through a responsive Arabic interface, backed by a PostgreSQL database and a dedicated API for retrieving results.",
+
+        "longDesc": "Thanaweya Amma Results is a full-stack web application designed to simplify the process of checking Egyptian General Secondary Education results. Students can easily retrieve their results by entering their seat numbers through a simple and intuitive search interface. The project relies on a PostgreSQL database hosted on Neon to store student information and examination results, with a backend API built using Express.js to handle requests and retrieve data. Prisma ORM is used to interact with the database and organize queries, while Rate Limiting is implemented to prevent excessive requests and Zod is used for input validation. The frontend is built with React 19, Vite, and TypeScript, alongside Tailwind CSS v4 and shadcn/ui to create a modern interface that supports Arabic and Right-to-Left (RTL) layouts. The application also features Light and Dark modes, as well as smooth CSS animations to enhance the user experience. The frontend is deployed on Vercel, while the Backend API is hosted on Railway, with Vercel Analytics integrated to monitor application performance and usage.",
+
+        "thumbnail": "/images/projects/natiga/natiga.webp",
+        "images": [
+          "/images/projects/natiga/natiga.webp",
+          "/images/projects/natiga/natiga2.webp"
+        ],
+
+        "demo": "https://natigtakth3.vercel.app/",
+        "github": "https://github.com/Dev3li/natiga",
+
+        "projectType": "Full-Stack Web Application",
+
+        "tags": [
+          "React 19",
+          "TypeScript",
+          "Vite",
+          "Tailwind CSS v4",
+          "shadcn/ui",
+          "Express.js",
+          "Prisma",
+          "PostgreSQL",
+          "Neon",
+          "Zod",
+          "Vercel Analytics",
+          "Railway",
+          "Vercel"
+        ],
+
+        "features": [
+          "Search for Egyptian General Secondary Education results using seat numbers",
+          "Simple and user-friendly search interface",
+          "Integration with a PostgreSQL database to retrieve student information and examination results",
+          "Backend API for handling search requests and accessing database records",
+          "Prisma ORM for structured database operations",
+          "Rate Limiting to prevent excessive API requests",
+          "Input validation using Zod",
+          "Fully Arabic interface with Right-to-Left (RTL) support",
+          "Light and Dark mode support",
+          "Smooth transitions and animations using CSS Animations",
+          "Responsive design for different screen sizes and devices",
+          "Ability to report result-related issues through the application interface",
+          "Application performance and usage monitoring through Vercel Analytics"
+        ],
+
+        "authentication": {
+          "provider": "Authentication is not available in this project",
+          "methods": [],
+          "features": [
+            "No user registration or login functionality",
+            "No user session management system"
+          ]
+        },
+
+        "authorization": {
+          "strategy": "Role-based access control is not available in this project",
+          "roles": [],
+          "permissions": [
+            "No RBAC system for managing user roles",
+            "No different user permission levels within the application"
+          ]
+        },
+
+        "security": {
+          "database": "PostgreSQL (Neon)",
+          "backend": "Express.js",
+          "features": [
+            "Rate Limiting to restrict excessive API requests",
+            "Input validation using Zod",
+            "Prisma ORM for structured and reliable database interactions",
+            "API endpoints for accessing examination results",
+            "No documented information about Row Level Security (RLS)",
+            "No documented user access control or permission management system"
+          ]
+        },
+
+        "architecture": {
+          "frontend": [
+            "React 19 for building the user interface",
+            "Vite for development and production builds",
+            "TypeScript for structured and type-safe code",
+            "Tailwind CSS v4 for styling",
+            "shadcn/ui for reusable UI components",
+            "CSS Animations for smooth transitions and visual effects",
+            "Light and Dark mode support",
+            "Arabic interface with RTL support",
+            "Frontend deployment using Vercel"
+          ],
+          "backend": [
+            "Express.js for building the Backend API",
+            "Prisma ORM for database interactions",
+            "PostgreSQL for storing student information and examination results",
+            "Neon for database hosting",
+            "Zod for input validation",
+            "Rate Limiting for controlling request frequency",
+            "Backend API deployment using Railway"
+          ]
+        },
+
+        "highlights": [
+          {
+            "title": "Results Search",
+            "description": "A direct search system that allows students to check their Egyptian General Secondary Education results using their seat numbers through a simple and intuitive interface."
+          },
+          {
+            "title": "Database Management",
+            "description": "PostgreSQL hosted on Neon is used to store student information and examination results, with Prisma ORM handling database operations."
+          },
+          {
+            "title": "Backend API",
+            "description": "An API built with Express.js to handle search requests, communicate with the database, and retrieve examination results."
+          },
+          {
+            "title": "Validation and Protection",
+            "description": "Zod is used to validate input data, while Rate Limiting helps prevent excessive and repeated API requests."
+          },
+          {
+            "title": "User Experience",
+            "description": "A responsive Arabic interface with RTL support, Light and Dark modes, and smooth CSS animations for an enhanced user experience."
+          },
+          {
+            "title": "Deployment and Analytics",
+            "description": "The frontend is deployed on Vercel and the Backend API on Railway, with Vercel Analytics integrated to monitor application performance and usage."
+          }
+        ],
+
+        "year": "2026",
+        "role": "Full-Stack Developer, Full Project Ownership and Development"
       }
-    ],
-    "permissions": [
-      "Role-based feature and route access",
-      "Account activation status verification",
-      "Restricted access for inactive accounts",
-      "Administrative-only activation management",
-      "Controlled contribution management",
-      "Database-level permission enforcement"
-    ]
-  },
-
-  "accountActivation": {
-    "description": "A controlled onboarding workflow that allows users to request account activation before accessing restricted platform features.",
-    "features": [
-      "Activation requests with name and phone number",
-      "Optional supporting evidence uploads",
-      "Support for up to three uploaded images",
-      "Administrative request review",
-      "Activation approval and automatic account activation",
-      "Request rejection with an administrative note",
-      "24-hour waiting period before submitting a new request after rejection",
-      "Activation status and completion feedback"
-    ]
-  },
-
-  "security": {
-    "database": "PostgreSQL",
-    "backend": "Supabase",
-    "features": [
-      "PostgreSQL Row Level Security (RLS)",
-      "Database-level authorization policies",
-      "Controlled database operations using RPC functions",
-      "Protected user role and activation status fields",
-      "Secure profile updates through dedicated database functions",
-      "Restricted access to sensitive user information",
-      "Server-side enforcement of data access permissions"
-    ]
-  },
-
-  "architecture": {
-    "frontend": [
-      "Feature-based project organization",
-      "React Router Data Mode",
-      "Reusable components and custom hooks",
-      "Centralized authentication state",
-      "Context-based shared application state",
-      "Server state and caching management"
-    ],
-    "backend": [
-      "Supabase Authentication",
-      "PostgreSQL relational database",
-      "Row Level Security policies",
-      "Database functions and RPC",
-      "Supabase Storage for profile images and uploaded evidence"
-    ]
-  },
-
-  "highlights": [
-    {
-      "title": "Authentication & User Management",
-      "description": "Google OAuth integration, profile initialization, session handling, and account status management."
-    },
-    {
-      "title": "Role-Based Access Control",
-      "description": "A multi-role permission system that separates administrative, management, and supporter capabilities."
-    },
-    {
-      "title": "Account Activation Workflow",
-      "description": "A structured approval process with evidence uploads, administrative review, rejection notes, and activation status tracking."
-    },
-    {
-      "title": "Database Security",
-      "description": "PostgreSQL RLS policies and controlled database functions to enforce access permissions beyond the frontend."
-    },
-    {
-      "title": "Charitable Operations",
-      "description": "Organized management of contributions, people in need, and supporter records."
-    },
-    {
-      "title": "Arabic User Experience",
-      "description": "An accessible, responsive interface designed around Arabic content and RTL layouts."
-    }
-  ],
-
-  "year": "2026",
-  "role": "Full-Stack Developer, full project oversight"
-},
-
-{
-  "slug": "thanaweya-amma-results",
-  "title": "Thanaweya Amma Results",
-  "desc": "A full-stack web application for checking Egyptian General Secondary Education results using seat numbers. It provides a fast and seamless search experience through a responsive Arabic interface, backed by a PostgreSQL database and a dedicated API for retrieving results.",
-
-  "longDesc": "Thanaweya Amma Results is a full-stack web application designed to simplify the process of checking Egyptian General Secondary Education results. Students can easily retrieve their results by entering their seat numbers through a simple and intuitive search interface. The project relies on a PostgreSQL database hosted on Neon to store student information and examination results, with a backend API built using Express.js to handle requests and retrieve data. Prisma ORM is used to interact with the database and organize queries, while Rate Limiting is implemented to prevent excessive requests and Zod is used for input validation. The frontend is built with React 19, Vite, and TypeScript, alongside Tailwind CSS v4 and shadcn/ui to create a modern interface that supports Arabic and Right-to-Left (RTL) layouts. The application also features Light and Dark modes, as well as smooth CSS animations to enhance the user experience. The frontend is deployed on Vercel, while the Backend API is hosted on Railway, with Vercel Analytics integrated to monitor application performance and usage.",
-
-  "thumbnail": "/images/projects/natiga/natiga.webp",
-  "images": [
-    "/images/projects/natiga/natiga.webp",
-    "/images/projects/natiga/natiga2.webp"
-  ],
-
-  "demo": "https://natigtakth3.vercel.app/",
-  "github": "https://github.com/Dev3li/natiga",
-
-  "projectType": "Full-Stack Web Application",
-
-  "tags": [
-    "React 19",
-    "TypeScript",
-    "Vite",
-    "Tailwind CSS v4",
-    "shadcn/ui",
-    "Express.js",
-    "Prisma",
-    "PostgreSQL",
-    "Neon",
-    "Zod",
-    "Vercel Analytics",
-    "Railway",
-    "Vercel"
-  ],
-
-  "features": [
-    "Search for Egyptian General Secondary Education results using seat numbers",
-    "Simple and user-friendly search interface",
-    "Integration with a PostgreSQL database to retrieve student information and examination results",
-    "Backend API for handling search requests and accessing database records",
-    "Prisma ORM for structured database operations",
-    "Rate Limiting to prevent excessive API requests",
-    "Input validation using Zod",
-    "Fully Arabic interface with Right-to-Left (RTL) support",
-    "Light and Dark mode support",
-    "Smooth transitions and animations using CSS Animations",
-    "Responsive design for different screen sizes and devices",
-    "Ability to report result-related issues through the application interface",
-    "Application performance and usage monitoring through Vercel Analytics"
-  ],
-
-  "authentication": {
-    "provider": "Authentication is not available in this project",
-    "methods": [],
-    "features": [
-      "No user registration or login functionality",
-      "No user session management system"
-    ]
-  },
-
-  "authorization": {
-    "strategy": "Role-based access control is not available in this project",
-    "roles": [],
-    "permissions": [
-      "No RBAC system for managing user roles",
-      "No different user permission levels within the application"
-    ]
-  },
-
-  "security": {
-    "database": "PostgreSQL (Neon)",
-    "backend": "Express.js",
-    "features": [
-      "Rate Limiting to restrict excessive API requests",
-      "Input validation using Zod",
-      "Prisma ORM for structured and reliable database interactions",
-      "API endpoints for accessing examination results",
-      "No documented information about Row Level Security (RLS)",
-      "No documented user access control or permission management system"
-    ]
-  },
-
-  "architecture": {
-    "frontend": [
-      "React 19 for building the user interface",
-      "Vite for development and production builds",
-      "TypeScript for structured and type-safe code",
-      "Tailwind CSS v4 for styling",
-      "shadcn/ui for reusable UI components",
-      "CSS Animations for smooth transitions and visual effects",
-      "Light and Dark mode support",
-      "Arabic interface with RTL support",
-      "Frontend deployment using Vercel"
-    ],
-    "backend": [
-      "Express.js for building the Backend API",
-      "Prisma ORM for database interactions",
-      "PostgreSQL for storing student information and examination results",
-      "Neon for database hosting",
-      "Zod for input validation",
-      "Rate Limiting for controlling request frequency",
-      "Backend API deployment using Railway"
-    ]
-  },
-
-  "highlights": [
-    {
-      "title": "Results Search",
-      "description": "A direct search system that allows students to check their Egyptian General Secondary Education results using their seat numbers through a simple and intuitive interface."
-    },
-    {
-      "title": "Database Management",
-      "description": "PostgreSQL hosted on Neon is used to store student information and examination results, with Prisma ORM handling database operations."
-    },
-    {
-      "title": "Backend API",
-      "description": "An API built with Express.js to handle search requests, communicate with the database, and retrieve examination results."
-    },
-    {
-      "title": "Validation and Protection",
-      "description": "Zod is used to validate input data, while Rate Limiting helps prevent excessive and repeated API requests."
-    },
-    {
-      "title": "User Experience",
-      "description": "A responsive Arabic interface with RTL support, Light and Dark modes, and smooth CSS animations for an enhanced user experience."
-    },
-    {
-      "title": "Deployment and Analytics",
-      "description": "The frontend is deployed on Vercel and the Backend API on Railway, with Vercel Analytics integrated to monitor application performance and usage."
-    }
-  ],
-
-  "year": "2026",
-  "role": "Full-Stack Developer, Full Project Ownership and Development"
-}
-
-
-
     ]
   },
   "journey": {
@@ -571,9 +670,21 @@
     "socialsLabel": "Or find me around the web",
     "socials": [
       { "id": "github", "label": "GitHub", "url": "https://github.com/Dev3li" },
-      { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/ali-ayman-359262409/" },
-      { "id": "facebook", "label": "Facebook", "url": "https://www.facebook.com/Alidev.code/" },
-      { "id": "email", "label": "Email", "url": "mailto:aliayman.code@gmail.com" }
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/ali-ayman-359262409/"
+      },
+      {
+        "id": "facebook",
+        "label": "Facebook",
+        "url": "https://www.facebook.com/Alidev.code/"
+      },
+      {
+        "id": "email",
+        "label": "Email",
+        "url": "mailto:aliayman.code@gmail.com"
+      }
     ]
   },
   "footer": {
