@@ -180,104 +180,191 @@
       "explore": "Explore project"
     },
     "footerNote": "Every project is another step forward.",
-    "githubCta": { "label": "More on GitHub", "href": "https://github.com" },
+    "githubCta": { "label": "More on GitHub", "href": "https://github.com/Dev3li?tab=repositories" },
     "projects": [
+{
+  "slug": "ahl-elkhair-app",
+  "title": "Ahl Elkhair App",
+  "desc": "A full-stack charity management platform connecting contributors, supporters, and administrators through a secure, role-based system for managing charitable contributions and community support.",
+
+  "longDesc": "Ahl Elkhair is a full-stack charitable management platform built to organize and simplify community support activities. It provides a centralized environment where users can manage contributions, support people in need, and coordinate charitable operations through a structured role-based system. The platform features Google OAuth authentication, user profile management, account activation workflows, and permission-based access control. Administrators can manage users, review activation requests, and oversee platform activities, while authorized supporters can manage contributions, register people in need, and access relevant supporter information. Built with React, TypeScript, and Supabase, the application combines a responsive Arabic RTL interface with PostgreSQL database security, Row Level Security (RLS), and controlled database operations to ensure data privacy and reliable access management.",
+
+  "thumbnail": "/images/projects/ahl-elkhair/home_1.webp",
+  "images": [
+    "/images/projects/ahl-elkhair/home_1.webp",
+    "/images/projects/ahl-elkhair/profile.webp",
+    "/images/projects/ahl-elkhair/activation_Request.webp",
+    "/images/projects/ahl-elkhair/suporting.webp",
+    "/images/projects/ahl-elkhair/suporting_adding.webp",
+    "/images/projects/ahl-elkhair/needy.webp",
+    "/images/projects/ahl-elkhair/Arabic-screen-shot-mobile-.webp"
+  ],
+
+  "demo": "https://ahl-elkhair-app.vercel.app/",
+  "github": "https://github.com/Dev3li/Ahl-Elkhair-App",
+
+  "projectType": "Full-Stack Web Application",
+
+  "tags": [
+    "React",
+    "TypeScript",
+    "Vite",
+    "React Router",
+    "Supabase",
+    "PostgreSQL",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "TanStack Query",
+    "TanStack Table",
+    "React Hook Form",
+    "Zod",
+    "zustand"
+  ],
+
+  "features": [
+    "Google OAuth authentication using Supabase Auth",
+    "Secure authentication session management",
+    "User profile management with name, phone number, and avatar",
+    "Role-Based Access Control (RBAC) with different user roles and permissions",
+    "Account activation system for restricted accounts",
+    "Activation requests with optional proof document uploads",
+    "Administrative dashboard for reviewing and managing activation requests",
+    "Activation approval and rejection workflows with administrative notes",
+    "Contribution management with role-based CRUD permissions",
+    "Registering and managing people in need",
+    "Supporter registration and management",
+    "Controlled database search and access to relevant records",
+    "Centralized user and account status management",
+    "Secure profile updates through controlled database functions",
+    "Arabic-first interface with full RTL support",
+    "Responsive layouts for desktop, tablet, and mobile devices"
+  ],
+
+  "authentication": {
+    "provider": "Supabase Auth",
+    "methods": ["Google OAuth"],
+    "features": [
+      "Google account sign-in",
+      "OAuth callback handling",
+      "Authentication session management",
+      "User profile initialization",
+      "Account status verification",
+      "Secure sign-out"
+    ]
+  },
+
+  "authorization": {
+    "strategy": "Role-Based Access Control (RBAC)",
+    "roles": [
       {
-        "slug": "nova-commerce",
-        "title": "Nova Commerce",
-        "desc": "A clean e-commerce dashboard with real-time analytics and inventory management.",
-        "longDesc": "A full-featured e-commerce dashboard built for modern online stores. Nova Commerce provides real-time analytics, inventory tracking, order management, and a clean interface for store owners to manage their business operations efficiently.",
-        "thumbnail": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
-        "images": [
-          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
-        ],
-        "demo": "https://demo.novacommerce.dev",
-        "github": "https://github.com",
-        "tags": ["React", "Node.js", "PostgreSQL", "Redis"],
-        "features": [
-          "Real-time sales analytics with interactive charts",
-          "Inventory management with low-stock alerts",
-          "Order tracking and fulfillment pipeline",
-          "Customer management with purchase history",
-          "Role-based access control for team members"
-        ],
-        "year": "2025",
-        "role": "Lead Front-End Developer"
+        "id": "admin",
+        "name": "Administrator",
+        "description": "Has full administrative access to manage users, account activation, platform data, and administrative operations."
       },
       {
-        "slug": "pulse-dashboard",
-        "title": "Pulse Dashboard",
-        "desc": "Analytics dashboard with interactive charts and data visualization components.",
-        "longDesc": "A real-time analytics dashboard designed for data-driven teams. Pulse Dashboard transforms raw metrics into beautiful, interactive visualizations that help teams make informed decisions quickly.",
-        "thumbnail": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
-        "images": [
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop"
-        ],
-        "demo": "https://demo.pulsedashboard.dev",
-        "github": "https://github.com",
-        "tags": ["React", "D3.js", "Tailwind", "WebSocket"],
-        "features": [
-          "Customizable dashboard layouts with drag-and-drop",
-          "Real-time data streaming via WebSockets",
-          "Interactive charts with zoom, pan, and filtering",
-          "Export reports to PDF and CSV formats",
-          "Team collaboration with shared views and annotations"
-        ],
-        "year": "2025",
-        "role": "Full-Stack Developer"
+        "id": "manager",
+        "name": "Manager",
+        "description": "A management role for coordinating charitable operations and accessing management capabilities according to assigned permissions."
       },
       {
-        "slug": "studio-atlas",
-        "title": "Studio Atlas",
-        "desc": "A portfolio platform for creative studios with a focus on typography and motion.",
-        "longDesc": "A portfolio platform designed for creative studios and agencies. Studio Atlas combines stunning typography with smooth motion to showcase creative work in the best possible light.",
-        "thumbnail": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop",
-        "images": [
-          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
-        ],
-        "demo": "https://demo.studioatlas.dev",
-        "github": "https://github.com",
-        "tags": ["Next.js", "Framer Motion", "MDX", "Vercel"],
-        "features": [
-          "Dynamic page builder with MDX content blocks",
-          "Smooth page transitions and scroll-based animations",
-          "Responsive typography system with variable fonts",
-          "Built-in SEO optimization and Open Graph generation",
-          "Light and dark mode with system preference detection"
-        ],
-        "year": "2024",
-        "role": "Front-End Developer"
+        "id": "supporter",
+        "name": "Supporter",
+        "description": "An authorized user who can manage contributions, register people in need, manage supporter records, and perform permitted searches."
       },
       {
-        "slug": "mindflow-ai",
-        "title": "Mindflow AI",
-        "desc": "AI-powered note-taking app with markdown support and smart search.",
-        "longDesc": "A modern note-taking application that leverages AI to enhance productivity. Mindflow AI offers smart search, auto-tagging, content summarization, and seamless markdown editing in a clean, distraction-free interface.",
-        "thumbnail": "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop",
-        "images": [
-          "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
-        ],
-        "demo": "https://demo.mindflowai.dev",
-        "github": "https://github.com",
-        "tags": ["React", "OpenAI", "Supabase", "TipTap"],
-        "features": [
-          "AI-powered content summarization and key points extraction",
-          "Smart search with natural language queries",
-          "Real-time collaboration with comments and suggestions",
-          "Rich markdown editor with live preview",
-          "Automatic tagging and categorization using machine learning"
-        ],
-        "year": "2024",
-        "role": "Front-End Developer"
+        "id": "contributor",
+        "name": "Contributor",
+        "description": "The default role assigned to newly created profiles, with access governed by account status and assigned permissions."
       }
+    ],
+    "permissions": [
+      "Role-based feature and route access",
+      "Account activation status verification",
+      "Restricted access for inactive accounts",
+      "Administrative-only activation management",
+      "Controlled contribution management",
+      "Database-level permission enforcement"
+    ]
+  },
+
+  "accountActivation": {
+    "description": "A controlled onboarding workflow that allows users to request account activation before accessing restricted platform features.",
+    "features": [
+      "Activation requests with name and phone number",
+      "Optional supporting evidence uploads",
+      "Support for up to three uploaded images",
+      "Administrative request review",
+      "Activation approval and automatic account activation",
+      "Request rejection with an administrative note",
+      "24-hour waiting period before submitting a new request after rejection",
+      "Activation status and completion feedback"
+    ]
+  },
+
+  "security": {
+    "database": "PostgreSQL",
+    "backend": "Supabase",
+    "features": [
+      "PostgreSQL Row Level Security (RLS)",
+      "Database-level authorization policies",
+      "Controlled database operations using RPC functions",
+      "Protected user role and activation status fields",
+      "Secure profile updates through dedicated database functions",
+      "Restricted access to sensitive user information",
+      "Server-side enforcement of data access permissions"
+    ]
+  },
+
+  "architecture": {
+    "frontend": [
+      "Feature-based project organization",
+      "React Router Data Mode",
+      "Reusable components and custom hooks",
+      "Centralized authentication state",
+      "Context-based shared application state",
+      "Server state and caching management"
+    ],
+    "backend": [
+      "Supabase Authentication",
+      "PostgreSQL relational database",
+      "Row Level Security policies",
+      "Database functions and RPC",
+      "Supabase Storage for profile images and uploaded evidence"
+    ]
+  },
+
+  "highlights": [
+    {
+      "title": "Authentication & User Management",
+      "description": "Google OAuth integration, profile initialization, session handling, and account status management."
+    },
+    {
+      "title": "Role-Based Access Control",
+      "description": "A multi-role permission system that separates administrative, management, and supporter capabilities."
+    },
+    {
+      "title": "Account Activation Workflow",
+      "description": "A structured approval process with evidence uploads, administrative review, rejection notes, and activation status tracking."
+    },
+    {
+      "title": "Database Security",
+      "description": "PostgreSQL RLS policies and controlled database functions to enforce access permissions beyond the frontend."
+    },
+    {
+      "title": "Charitable Operations",
+      "description": "Organized management of contributions, people in need, and supporter records."
+    },
+    {
+      "title": "Arabic User Experience",
+      "description": "An accessible, responsive interface designed around Arabic content and RTL layouts."
+    }
+  ],
+
+  "year": "2026",
+  "role": "Full-Stack Developer, full project oversight"
+}
+
+
     ]
   },
   "journey": {
@@ -364,8 +451,38 @@
     "liveDemo": "Live Demo",
     "viewSource": "View Source",
     "features": "Features",
-    "gallery": "Gallery",
-    "screenshotAlt": "screenshot"
+    "gallery": "Project Gallery",
+    "screenshotAlt": "screenshot",
+    "myRole": "My Role",
+    "overview": "Overview",
+    "overviewSubtitle": "A closer look at the project and its purpose.",
+    "techStack": "Technology Stack",
+    "techStackSubtitle": "Tools and technologies used to build this project.",
+    "highlights": "Key Highlights",
+    "highlightsSubtitle": "The main engineering and product aspects of this project.",
+    "featuresSubtitle": "What users can do with this application.",
+    "authentication": "Authentication",
+    "authenticationSubtitle": "How users securely access their accounts.",
+    "provider": "Authentication Provider",
+    "methods": "Login Methods",
+    "authenticationFeatures": "Authentication Flow",
+    "authorization": "Authorization & RBAC",
+    "authorizationSubtitle": "A role-based permission system that controls access to application features and data.",
+    "permissions": "Permission Management",
+    "accountActivation": "Account Activation",
+    "accountActivationSubtitle": "A structured onboarding and approval workflow for user accounts.",
+    "activationWorkflow": "Activation Workflow",
+    "security": "Security & Data Protection",
+    "securitySubtitle": "Security is enforced at the database level, not just in the user interface.",
+    "database": "Database",
+    "backend": "Backend",
+    "securityPractices": "Security Practices",
+    "architecture": "Architecture",
+    "architectureSubtitle": "An overview of the technologies and architectural building blocks.",
+    "frontend": "Frontend",
+    "gallerySubtitle": "A visual look at the application.",
+    "endTitle": "Interested in this project?",
+    "endSubtitle": "Explore the live project or source code."
   },
   "chat": {
     "botReplies": [

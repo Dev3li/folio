@@ -29,7 +29,9 @@ function ProjectEntry({ project, index }) {
             <SketchImage
               src={project.thumbnail}
               alt={project.title}
-              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              wrapperClassName="h-full w-full"
+              sizes="(max-width: 768px) 100vw, 576px"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
 
             {/* Image overlay */}

@@ -1,10 +1,26 @@
-export default function SketchImage({ src, alt, className, wrapperClassName }) {
+import Image from "next/image";
+
+export default function SketchImage({
+  src,
+  alt,
+  className,
+  wrapperClassName,
+  sizes = "(max-width: 768px) 100vw, 1152px",
+  preload = false,
+  fetchPriority,
+}) {
+  if (!src) return null;
+
   return (
-    <div className={wrapperClassName}>
-      <img
+    <div className={`relative ${wrapperClassName || ""}`}>
+      <Image
         src={src}
         alt={alt}
-        className={`${className || ''} grayscale hover:grayscale-[50%] transition-all duration-300`}
+        fill
+        sizes={sizes}
+        preload={preload}
+        {...(fetchPriority ? { fetchPriority } : {})}
+        className={`${className || ""} grayscale hover:grayscale-[50%] transition-all duration-300`}
       />
     </div>
   );
