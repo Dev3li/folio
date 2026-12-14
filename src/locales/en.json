@@ -200,7 +200,7 @@
     "/images/projects/ahl-elkhair/Arabic-screen-shot-mobile-.webp"
   ],
 
-  "demo": "https://ahl-elkhair-app.vercel.app/",
+  "demo": "",
   "github": "https://github.com/Dev3li/Ahl-Elkhair-App",
 
   "projectType": "Full-Stack Web Application",
@@ -362,7 +362,143 @@
 
   "year": "2026",
   "role": "Full-Stack Developer, full project oversight"
+},
+
+{
+  "slug": "thanaweya-amma-results",
+  "title": "Thanaweya Amma Results",
+  "desc": "A full-stack web application for checking Egyptian General Secondary Education results using seat numbers. It provides a fast and seamless search experience through a responsive Arabic interface, backed by a PostgreSQL database and a dedicated API for retrieving results.",
+
+  "longDesc": "Thanaweya Amma Results is a full-stack web application designed to simplify the process of checking Egyptian General Secondary Education results. Students can easily retrieve their results by entering their seat numbers through a simple and intuitive search interface. The project relies on a PostgreSQL database hosted on Neon to store student information and examination results, with a backend API built using Express.js to handle requests and retrieve data. Prisma ORM is used to interact with the database and organize queries, while Rate Limiting is implemented to prevent excessive requests and Zod is used for input validation. The frontend is built with React 19, Vite, and TypeScript, alongside Tailwind CSS v4 and shadcn/ui to create a modern interface that supports Arabic and Right-to-Left (RTL) layouts. The application also features Light and Dark modes, as well as smooth CSS animations to enhance the user experience. The frontend is deployed on Vercel, while the Backend API is hosted on Railway, with Vercel Analytics integrated to monitor application performance and usage.",
+
+  "thumbnail": "/images/projects/natiga/natiga.webp",
+  "images": [
+    "/images/projects/natiga/natiga.webp",
+    "/images/projects/natiga/natiga2.webp"
+  ],
+
+  "demo": "https://natigtakth3.vercel.app/",
+  "github": "https://github.com/Dev3li/natiga",
+
+  "projectType": "Full-Stack Web Application",
+
+  "tags": [
+    "React 19",
+    "TypeScript",
+    "Vite",
+    "Tailwind CSS v4",
+    "shadcn/ui",
+    "Express.js",
+    "Prisma",
+    "PostgreSQL",
+    "Neon",
+    "Zod",
+    "Vercel Analytics",
+    "Railway",
+    "Vercel"
+  ],
+
+  "features": [
+    "Search for Egyptian General Secondary Education results using seat numbers",
+    "Simple and user-friendly search interface",
+    "Integration with a PostgreSQL database to retrieve student information and examination results",
+    "Backend API for handling search requests and accessing database records",
+    "Prisma ORM for structured database operations",
+    "Rate Limiting to prevent excessive API requests",
+    "Input validation using Zod",
+    "Fully Arabic interface with Right-to-Left (RTL) support",
+    "Light and Dark mode support",
+    "Smooth transitions and animations using CSS Animations",
+    "Responsive design for different screen sizes and devices",
+    "Ability to report result-related issues through the application interface",
+    "Application performance and usage monitoring through Vercel Analytics"
+  ],
+
+  "authentication": {
+    "provider": "Authentication is not available in this project",
+    "methods": [],
+    "features": [
+      "No user registration or login functionality",
+      "No user session management system"
+    ]
+  },
+
+  "authorization": {
+    "strategy": "Role-based access control is not available in this project",
+    "roles": [],
+    "permissions": [
+      "No RBAC system for managing user roles",
+      "No different user permission levels within the application"
+    ]
+  },
+
+  "security": {
+    "database": "PostgreSQL (Neon)",
+    "backend": "Express.js",
+    "features": [
+      "Rate Limiting to restrict excessive API requests",
+      "Input validation using Zod",
+      "Prisma ORM for structured and reliable database interactions",
+      "API endpoints for accessing examination results",
+      "No documented information about Row Level Security (RLS)",
+      "No documented user access control or permission management system"
+    ]
+  },
+
+  "architecture": {
+    "frontend": [
+      "React 19 for building the user interface",
+      "Vite for development and production builds",
+      "TypeScript for structured and type-safe code",
+      "Tailwind CSS v4 for styling",
+      "shadcn/ui for reusable UI components",
+      "CSS Animations for smooth transitions and visual effects",
+      "Light and Dark mode support",
+      "Arabic interface with RTL support",
+      "Frontend deployment using Vercel"
+    ],
+    "backend": [
+      "Express.js for building the Backend API",
+      "Prisma ORM for database interactions",
+      "PostgreSQL for storing student information and examination results",
+      "Neon for database hosting",
+      "Zod for input validation",
+      "Rate Limiting for controlling request frequency",
+      "Backend API deployment using Railway"
+    ]
+  },
+
+  "highlights": [
+    {
+      "title": "Results Search",
+      "description": "A direct search system that allows students to check their Egyptian General Secondary Education results using their seat numbers through a simple and intuitive interface."
+    },
+    {
+      "title": "Database Management",
+      "description": "PostgreSQL hosted on Neon is used to store student information and examination results, with Prisma ORM handling database operations."
+    },
+    {
+      "title": "Backend API",
+      "description": "An API built with Express.js to handle search requests, communicate with the database, and retrieve examination results."
+    },
+    {
+      "title": "Validation and Protection",
+      "description": "Zod is used to validate input data, while Rate Limiting helps prevent excessive and repeated API requests."
+    },
+    {
+      "title": "User Experience",
+      "description": "A responsive Arabic interface with RTL support, Light and Dark modes, and smooth CSS animations for an enhanced user experience."
+    },
+    {
+      "title": "Deployment and Analytics",
+      "description": "The frontend is deployed on Vercel and the Backend API on Railway, with Vercel Analytics integrated to monitor application performance and usage."
+    }
+  ],
+
+  "year": "2026",
+  "role": "Full-Stack Developer, Full Project Ownership and Development"
 }
+
 
 
     ]
