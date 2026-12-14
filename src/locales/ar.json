@@ -493,7 +493,11 @@
     "frontend": "الواجهة الأمامية",
     "gallerySubtitle": "نظرة بصرية على التطبيق.",
     "endTitle": "مهتم بهذا المشروع؟",
-    "endSubtitle": "استكشف المشروع الحي أو اطّلع على الكود المصدري."
+    "endSubtitle": "استكشف المشروع الحي أو اطّلع على الكود المصدري.",
+    "enlargeImage": "تكبير الصورة",
+    "previousImage": "الصورة السابقة",
+    "nextImage": "الصورة التالية",
+    "closeImageViewer": "إغلاق عارض الصور"
   },
   "chat": {
     "botReplies": [

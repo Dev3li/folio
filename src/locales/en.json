@@ -482,7 +482,11 @@
     "frontend": "Frontend",
     "gallerySubtitle": "A visual look at the application.",
     "endTitle": "Interested in this project?",
-    "endSubtitle": "Explore the live project or source code."
+    "endSubtitle": "Explore the live project or source code.",
+    "enlargeImage": "Enlarge image",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "closeImageViewer": "Close image viewer"
   },
   "chat": {
     "botReplies": [

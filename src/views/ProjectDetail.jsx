@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import SketchImage from "@/components/SketchImage";
 
@@ -55,6 +56,83 @@ function ItemList({ items = [], className = "" }) {
   );
 }
 
+function ImageLightbox({
+  images,
+  index,
+  alt,
+  onClose,
+  onPrevious,
+  onNext,
+  previousLabel,
+  nextLabel,
+  closeLabel,
+}) {
+  const hasMultiple = images.length > 1;
+
+  return (
+    <div
+      className="fixed inset-0 z-[200] bg-ink/95"
+      role="dialog"
+      aria-modal="true"
+      aria-label={closeLabel}
+      onClick={onClose}
+    >
+      <div
+        className="relative h-full w-full"
+        onClick={(event) => event.stopPropagation()}
+      >
+        {/* Opened image intentionally has no grayscale/filter classes,
+            so it is shown in its original colors (unlike SketchImage). */}
+        <Image
+          src={images[index]}
+          alt={alt}
+          fill
+          sizes="100vw"
+          preload
+          fetchPriority="high"
+          className="object-contain"
+        />
+
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={closeLabel}
+          className="absolute end-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-ink font-hand text-xl text-paper shadow-lg transition hover:scale-105"
+        >
+          ✕
+        </button>
+
+        {hasMultiple && (
+          <>
+            <button
+              type="button"
+              onClick={onPrevious}
+              aria-label={previousLabel}
+              className="absolute start-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink font-hand text-2xl text-paper shadow-lg transition hover:scale-105 md:start-6"
+            >
+              <span className="dir-arrow">←</span>
+            </button>
+            <button
+              type="button"
+              onClick={onNext}
+              aria-label={nextLabel}
+              className="absolute end-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink font-hand text-2xl text-paper shadow-lg transition hover:scale-105 md:end-6"
+            >
+              <span className="dir-arrow">→</span>
+            </button>
+            <div
+              className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 font-hand text-lg text-white"
+              dir="ltr"
+            >
+              {index + 1} / {images.length}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function ProjectDetail() {
   const { t } = useTranslation();
   const projects = t("work.projects", { returnObjects: true });
@@ -70,6 +148,59 @@ export default function ProjectDetail() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const heroImageSrc = project?.thumbnail || project?.images?.[0] || "";
+  const allImages = [
+    ...new Set([heroImageSrc, ...(project?.images || [])].filter(Boolean)),
+  ];
+  const lightboxCount = allImages.length;
+
+  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
+  const showPreviousImage = useCallback(() => {
+    setLightboxIndex((index) =>
+      index === null || lightboxCount < 2
+        ? index
+        : (index - 1 + lightboxCount) % lightboxCount,
+    );
+  }, [lightboxCount]);
+  const showNextImage = useCallback(() => {
+    setLightboxIndex((index) =>
+      index === null || lightboxCount < 2
+        ? index
+        : (index + 1) % lightboxCount,
+    );
+  }, [lightboxCount]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setLightboxIndex(null);
+        return;
+      }
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+
+      const isRtl = document.documentElement.dir === "rtl";
+      const forward = (event.key === "ArrowRight") !== isRtl;
+      setLightboxIndex((index) => {
+        if (index === null || lightboxCount < 2) return index;
+        return forward
+          ? (index + 1) % lightboxCount
+          : (index - 1 + lightboxCount) % lightboxCount;
+      });
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [lightboxIndex, lightboxCount]);
 
   if (!project) {
     return (
@@ -111,6 +242,14 @@ export default function ProjectDetail() {
   const heroImage = thumbnail || images[0];
 
   const hasGallery = images.length > 1;
+
+  const currentLightboxIndex =
+    lightboxIndex === null
+      ? null
+      : Math.min(
+          Math.max(lightboxIndex, 0),
+          Math.max(allImages.length - 1, 0),
+        );
 
   return (
     <article className="min-h-screen bg-[var(--color-paper)] pt-14">
@@ -183,15 +322,24 @@ export default function ProjectDetail() {
         {/* Main Screenshot */}
         {heroImage && (
           <div className="mb-20 sketch-border overflow-hidden">
-            <SketchImage
-              src={heroImage}
-              alt={title}
-              wrapperClassName="h-64 w-full md:h-[480px]"
-              sizes="(max-width: 768px) 100vw, 1152px"
-              preload
-              fetchPriority="high"
-              className="object-cover"
-            />
+            <button
+              type="button"
+              onClick={() =>
+                setLightboxIndex(Math.max(0, allImages.indexOf(heroImage)))
+              }
+              aria-label={label("enlargeImage", "Enlarge image")}
+              className="block w-full cursor-zoom-in"
+            >
+              <SketchImage
+                src={heroImage}
+                alt={title}
+                wrapperClassName="h-64 w-full md:h-[480px]"
+                sizes="(max-width: 768px) 100vw, 1152px"
+                preload
+                fetchPriority="high"
+                className="object-cover"
+              />
+            </button>
           </div>
         )}
 
@@ -466,16 +614,25 @@ export default function ProjectDetail() {
                   key={`${img}-${index}`}
                   className="sketch-border overflow-hidden"
                 >
-                  <SketchImage
-                    src={img}
-                    alt={t("a11y.screenshot", {
-                      title,
-                      index: index + 2,
-                    })}
-                    wrapperClassName="h-52 w-full md:h-72"
-                    sizes="(max-width: 768px) 100vw, 576px"
-                    className="object-cover"
-                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightboxIndex(Math.max(0, allImages.indexOf(img)))
+                    }
+                    aria-label={label("enlargeImage", "Enlarge image")}
+                    className="block w-full cursor-zoom-in"
+                  >
+                    <SketchImage
+                      src={img}
+                      alt={t("a11y.screenshot", {
+                        title,
+                        index: index + 2,
+                      })}
+                      wrapperClassName="h-52 w-full md:h-72"
+                      sizes="(max-width: 768px) 100vw, 576px"
+                      className="object-cover"
+                    />
+                  </button>
                 </div>
               ))}
             </div>
@@ -517,6 +674,23 @@ export default function ProjectDetail() {
           </div>
         </div>
       </div>
+
+      {currentLightboxIndex !== null && allImages[currentLightboxIndex] && (
+        <ImageLightbox
+          images={allImages}
+          index={currentLightboxIndex}
+          alt={t("a11y.screenshot", {
+            title,
+            index: currentLightboxIndex + 1,
+          })}
+          onClose={closeLightbox}
+          onPrevious={showPreviousImage}
+          onNext={showNextImage}
+          previousLabel={label("previousImage", "Previous image")}
+          nextLabel={label("nextImage", "Next image")}
+          closeLabel={label("closeImageViewer", "Close image viewer")}
+        />
+      )}
     </article>
   );
 }
