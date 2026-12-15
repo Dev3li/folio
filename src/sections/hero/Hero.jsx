@@ -1,18 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import Resume from "./components/Resume";
 
 export default function Hero() {
   const { t } = useTranslation();
   const heroContent = t("hero", { returnObjects: true });
-  const [resumeToastKey, setResumeToastKey] = useState(0);
 
-  useEffect(() => {
-    if (resumeToastKey === 0) return;
-    const timer = setTimeout(() => setResumeToastKey(0), 3500);
-    return () => clearTimeout(timer);
-  }, [resumeToastKey]);
   return (
     <section
       id="home"
@@ -72,19 +66,11 @@ export default function Hero() {
               >
                 {heroContent.primaryCta.label} <span className="arrow">→</span>
               </a>
-              <a
+              <Resume
+                t={t}
                 href={heroContent.resumeCta.href}
-                aria-disabled={!heroContent.resumeCta.href}
-                onClick={(event) => {
-                  if (!heroContent.resumeCta.href) {
-                    event.preventDefault();
-                    setResumeToastKey((key) => key + 1);
-                  }
-                }}
-                className="text-small font-hand text-md  text-ink-light hover:text-ink/70 transition-colors no-underline"
-              >
-                ↓ {heroContent.resumeCta.label}
-              </a>
+                label={heroContent.resumeCta.label}
+              />
             </div>
 
             {/* resume */}
@@ -187,14 +173,14 @@ export default function Hero() {
       <a
         href={heroContent.scrollCta.href}
         aria-label={heroContent.scrollCta.label}
-        className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 flex flex-col items-center gap-2 text-ink-light no-underline"
+        className="absolute bottom-5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-ink-light no-underline"
       >
         {/* mouse — desktop only */}
         <span
-          className="hidden md:flex h-7 w-[18px] items-start justify-center rounded-full border border-ink/30 pt-1.5"
+          className="hidden md:flex h-7 w-4.5 items-start justify-center rounded-full border border-ink/30 pt-1.5"
           aria-hidden="true"
         >
-          <span className="scroll-wheel block h-1.5 w-[2px] rounded-full bg-ink/40" />
+          <span className="scroll-wheel block h-1.5 w-0.5 rounded-full bg-ink/40" />
         </span>
 
         <span className="font-sans text-[9px] tracking-[0.3em] uppercase ">
@@ -209,30 +195,6 @@ export default function Hero() {
       </a>
 
       {/* Resume unavailable toast */}
-      {resumeToastKey > 0 && (
-        <div className="fixed bottom-6 left-1/2 z-[300] -translate-x-1/2">
-          <div
-            key={resumeToastKey}
-            role="status"
-            aria-live="polite"
-            className="aim-in flex items-center gap-3 whitespace-nowrap sketch-border bg-[var(--color-paper)] px-5 py-3 shadow-[3px_5px_14px_rgba(44,44,44,0.12)]"
-          >
-            <span className="font-hand text-lg text-ink">
-              {t("toast.resumeUnavailable", {
-                defaultValue: "CV download is not available right now.",
-              })}
-            </span>
-            <button
-              type="button"
-              aria-label={t("toast.dismiss", { defaultValue: "Dismiss" })}
-              onClick={() => setResumeToastKey(0)}
-              className="font-hand text-lg text-ink-light hover:text-ink"
-            >
-              ✕
-            </button>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

@@ -11,7 +11,7 @@ export default function Navbar() {
 
   const pathname = usePathname();
 
-  const isHome = pathname === "/";
+  const isHome = pathname === "/ar" || pathname === "/en";
   const whatsapp = t("nav.whatsapp");
   const nextLanguage = i18n.language === "ar" ? "en" : "ar";
 
