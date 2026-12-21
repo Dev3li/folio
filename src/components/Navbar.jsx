@@ -1,21 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname } from "next/navigation";
-import { useTranslation } from "react-i18next";
+import { usePathname, useRouter } from "next/navigation";
 import Dialog from "./Dialog";
 
-export default function Navbar() {
+export default function Navbar({ navContent,locale }) {
   const [showComingSoon, setShowComingSoon] = useState(false);
-  const { t, i18n } = useTranslation();
-
+  const router = useRouter();
   const pathname = usePathname();
 
   const isHome = pathname === "/ar" || pathname === "/en";
-  const whatsapp = t("nav.whatsapp");
-  const nextLanguage = i18n.language === "ar" ? "en" : "ar";
+  const whatsapp = navContent.whatsapp;
+  const nextLanguage = locale === "ar" ? "en" : "ar";
 
-  const toggleLanguage = () => i18n.changeLanguage(nextLanguage);
+  const toggleLanguage = () => {
+    const nextPath = pathname.replace(/^\/(ar|en)(?=\/|$)/, `/${nextLanguage}`);
+
+    router.push(nextPath);
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-paper/85 backdrop-blur-sm border-b border-ink/10">
@@ -24,19 +26,19 @@ export default function Navbar() {
           href={isHome ? "#home" : "/"}
           className="font-hand text-xl text-ink no-underline"
         >
-          {t("nav.logo")}
+          {navContent.logo}
         </a>
 
         <div className="flex items-center gap-1 font-hand text-sm">
           <button
             type="button"
             onClick={toggleLanguage}
-            aria-label={t("nav.languageToggleLabel")}
+            aria-label={navContent.languageToggleLabel}
             lang={nextLanguage}
             className="inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 font-hand text-sm text-ink-light transition-colors hover:text-ink"
           >
             <span aria-hidden="true">⇄</span>
-            {t("nav.languageToggle")}
+            {navContent.languageToggle}
           </button>
 
           {isHome && (
@@ -44,7 +46,7 @@ export default function Navbar() {
               onClick={() => setShowComingSoon(true)}
               className="btn-hand px-3 py-1.5 font-hand text-sm text-ink ms-2 no-underline"
             >
-              {t("nav.askAi")}
+              {navContent.askAi}
             </button>
           )}
         </div>

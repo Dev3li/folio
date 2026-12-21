@@ -1,10 +1,8 @@
-"use client";
-
-import { useTranslation } from "react-i18next";
+import { getTranslation } from "@/lib/i18n/server";
 import Resume from "./components/Resume";
 
-export default function Hero() {
-  const { t } = useTranslation();
+export default async function Hero({ locale }) {
+  const t = await getTranslation(locale);
   const heroContent = t("hero", { returnObjects: true });
 
   return (
@@ -67,9 +65,10 @@ export default function Hero() {
                 {heroContent.primaryCta.label} <span className="arrow">→</span>
               </a>
               <Resume
-                t={t}
                 href={heroContent.resumeCta.href}
                 label={heroContent.resumeCta.label}
+                unavailableMessage={t("toast.resumeUnavailable")}
+                dismissLabel={t("toast.dismiss")}
               />
             </div>
 

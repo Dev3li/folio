@@ -6,12 +6,12 @@ import "@/app/globals.css";
 import { Aref_Ruqaa, Marhey } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import CursorTrail from "@/components/CursorTrail";
-import I18nProvider from "@/components/I18nProvider";
 import Navbar from "@/components/Navbar";
-import { directionOf, LANGUAGES } from "@/lib/i18n";
+import { directionOf, LANGUAGES } from "@/lib/i18n/config";
 import ar from "@/locales/ar.json";
 import en from "@/locales/en.json";
 import { notFound } from "next/navigation";
+import { getTranslation } from "@/lib/i18n/server";
 
 const dictionaries = { en, ar };
 
@@ -54,6 +54,8 @@ export async function generateMetadata({ params }) {
 
 export default async function RootLayout({ children, params }) {
   const { locale } = await params;
+  const t = await getTranslation(locale)
+  const navContent = t('nav',{returnObjects: true})
 
   if (!LANGUAGES.includes(locale)) {
     notFound();
@@ -67,12 +69,10 @@ export default async function RootLayout({ children, params }) {
       suppressHydrationWarning
     >
       <body>
-        <I18nProvider initialLanguage={locale}>
-          <CursorTrail />
-          <Analytics />
-          <Navbar />
-          {children}
-        </I18nProvider>
+        <CursorTrail />
+        <Analytics />
+        <Navbar navContent={navContent} locale={locale} />
+        {children}
       </body>
     </html>
   );
