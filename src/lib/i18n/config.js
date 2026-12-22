@@ -3,7 +3,7 @@ import en from "@/locales/en.json";
 
 export const LANGUAGES = ["en", "ar"];
 export const DEFAULT_LANGUAGE = "ar";
-export const LANGUAGE_COOKIE = "lang";
+export { LANGUAGE_COOKIE } from "./cookie";
 
 export const resources = {
   en: { translation: en },

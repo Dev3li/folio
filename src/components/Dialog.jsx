@@ -1,21 +1,30 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 
 export default function Dialog({ open, onClose, whatsapp, dialogCommon }) {
 
-  if (!open) return null;
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
 
   return (
-    <div
-      className=" inset-0 z-100 h-screen flex items-center justify-center p-6"
-      onClick={onClose}
+    // showModal() puts the dialog in the top layer, so the navbar's
+    // backdrop-filter no longer affects its position.
+    <dialog
+      ref={dialogRef}
+      onClose={onClose}
+      // A click whose target is the dialog itself landed on the backdrop.
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+      aria-labelledby="coming-soon-title"
+      className="m-auto w-[calc(100%-3rem)] max-w-sm cursor-auto bg-transparent p-0 backdrop:bg-ink/20 backdrop:backdrop-blur-sm"
     >
-      <div className="absolute inset-0 bg-ink/20 backdrop-blur-sm" />
-      <div
-        className="relative bg-paper sketch-border rounded-sm p-8 max-w-sm w-full text-center shadow-xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <h3 className="font-hand text-2xl text-ink mb-3">
+      <div className="bg-paper sketch-border rounded-sm p-8 text-center shadow-xl">
+        <h3 id="coming-soon-title" className="font-hand text-2xl text-ink mb-3">
           {dialogCommon.title}
         </h3>
         <p className="font-body text-sm text-ink-light mb-6 leading-relaxed">
@@ -39,6 +48,6 @@ export default function Dialog({ open, onClose, whatsapp, dialogCommon }) {
           </a>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
