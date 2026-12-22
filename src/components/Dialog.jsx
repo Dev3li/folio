@@ -21,7 +21,7 @@ export default function Dialog({ open, onClose, whatsapp, dialogCommon }) {
       // A click whose target is the dialog itself landed on the backdrop.
       onClick={(e) => e.target === e.currentTarget && onClose()}
       aria-labelledby="coming-soon-title"
-      className="m-auto w-[calc(100%-3rem)] max-w-sm cursor-auto bg-transparent p-0 backdrop:bg-ink/20 backdrop:backdrop-blur-sm"
+      className="m-auto overflow-hidden w-[calc(100%-3rem)] max-w-sm cursor-auto bg-transparent p-0 backdrop:bg-ink/20 backdrop:backdrop-blur-sm"
     >
       <div className="bg-paper sketch-border rounded-sm p-8 text-center shadow-xl">
         <h3 id="coming-soon-title" className="font-hand text-2xl text-ink mb-3">
