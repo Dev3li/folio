@@ -604,60 +604,6 @@
       }
     ]
   },
-  "journey": {
-    "title": "My Path",
-    "currentLabel": "Current",
-    "items": [
-      {
-        "date": "Mar 2021",
-        "title": "HTML & CSS",
-        "desc": "Built my first web pages from scratch. Learned layout, flexbox, grid, and responsive design.",
-        "icon": "⋆"
-      },
-      {
-        "date": "Sep 2021",
-        "title": "JavaScript",
-        "desc": "Learned to think in code — variables, functions, DOM manipulation, async patterns, and ES6+.",
-        "icon": "⚡"
-      },
-      {
-        "date": "Jun 2022",
-        "title": "React",
-        "desc": "Component-based UI finally clicked. Mastered hooks, state management, and the React ecosystem.",
-        "icon": "◆"
-      },
-      {
-        "date": "Jan 2023",
-        "title": "TypeScript",
-        "desc": "Added type safety to JavaScript. Caught bugs before they happened and wrote more confident code.",
-        "icon": "⊡"
-      },
-      {
-        "date": "Aug 2023",
-        "title": "Next.js",
-        "desc": "Explored full-stack React with SSR, static generation, API routes, and file-based routing.",
-        "icon": "▣"
-      },
-      {
-        "date": "Mar 2024",
-        "title": "Node.js & Databases",
-        "desc": "Built backends with Express, connected to PostgreSQL and MongoDB, learned REST API design.",
-        "icon": "◈"
-      },
-      {
-        "date": "Oct 2024",
-        "title": "Tailwind & Design",
-        "desc": "Fell in love with utility-first CSS. Paired with Figma to design and ship polished UIs faster.",
-        "icon": "◇"
-      },
-      {
-        "date": "Jun 2025",
-        "title": "UI Motion",
-        "desc": "Brought interfaces to life with CSS transitions, keyframes, and scroll-based reveals.",
-        "icon": "✦"
-      }
-    ]
-  },
   "connect": {
     "eyebrow": "The next conversation starts here",
     "title": "Let's Talk",
