@@ -4,7 +4,7 @@ import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Dialog from "./Dialog";
 
-export default function Navbar({ navContent,locale }) {
+export default function Navbar({ navContent, locale, dialogCommon }) {
   const [showComingSoon, setShowComingSoon] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
@@ -56,6 +56,7 @@ export default function Navbar({ navContent,locale }) {
         open={showComingSoon}
         onClose={() => setShowComingSoon(false)}
         whatsapp={whatsapp}
+        dialogCommon={dialogCommon}
       />
     </nav>
   );

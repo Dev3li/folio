@@ -130,6 +130,7 @@ export default async function RootLayout({ children, params }) {
   const { locale } = await params;
   const t = await getTranslation(locale)
   const navContent = t('nav',{returnObjects: true})
+  const dialogCommon = t("dialog", { returnObjects: true });
 
   if (!LANGUAGES.includes(locale)) {
     notFound();
@@ -140,18 +141,21 @@ export default async function RootLayout({ children, params }) {
       lang={locale}
       dir={directionOf(locale)}
       className={
-        locale === "ar"
-          ? `${arefRuqaa.variable} ${marhey.variable}`
-          : undefined
+        locale === "ar" ? `${arefRuqaa.variable} ${marhey.variable}` : undefined
       }
       suppressHydrationWarning
     >
       <body>
         {/* Machine-readable summary for AI crawlers/assistants (llms.txt). */}
-        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt — AI summary of this site" />
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms.txt"
+          title="llms.txt — AI summary of this site"
+        />
         <CursorTrail />
         <Analytics />
-        <Navbar navContent={navContent} locale={locale} />
+        <Navbar navContent={navContent} locale={locale} dialogCommon={dialogCommon}/>
         {children}
       </body>
     </html>

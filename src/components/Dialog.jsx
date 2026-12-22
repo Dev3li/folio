@@ -1,9 +1,7 @@
 "use client";
 
-import { useTranslation } from "react-i18next";
 
-export default function Dialog({ open, onClose, whatsapp }) {
-  const { t } = useTranslation();
+export default function Dialog({ open, onClose, whatsapp, dialogCommon }) {
 
   if (!open) return null;
 
@@ -18,17 +16,17 @@ export default function Dialog({ open, onClose, whatsapp }) {
         onClick={(e) => e.stopPropagation()}
       >
         <h3 className="font-hand text-2xl text-ink mb-3">
-          {t("dialog.title")}
+          {dialogCommon.title}
         </h3>
         <p className="font-body text-sm text-ink-light mb-6 leading-relaxed">
-          {t("dialog.message")}
+          {dialogCommon.message}
         </p>
         <div className="flex flex-col gap-3">
           <button
             onClick={onClose}
             className="btn-ghost px-5 py-2 font-hand text-sm"
           >
-            {t("dialog.ok")}
+            {dialogCommon.ok}
           </button>
           <a
             href={whatsapp}
@@ -37,7 +35,7 @@ export default function Dialog({ open, onClose, whatsapp }) {
             onClick={onClose}
             className="btn-hand px-5 py-2 font-hand text-sm text-center no-underline"
           >
-            {t("dialog.whatsapp")}
+            {dialogCommon.whatsapp}
           </a>
         </div>
       </div>
