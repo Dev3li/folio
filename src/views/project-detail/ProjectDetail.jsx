@@ -1,5 +1,5 @@
 import { getTranslation } from "@/lib/i18n/server";
-import ProjectNotFound from "./components/ProjectNotFound";
+import { notFound } from "next/navigation";
 import ProjectHero from "./components/ProjectHero";
 import HeroImageSection from "./components/HeroImageSection";
 import OverviewSection from "./components/OverviewSection";
@@ -29,12 +29,8 @@ export default async function ProjectDetail({ slug, locale }) {
     t(`projectDetail.${key}`, { defaultValue: fallback });
 
   if (!project) {
-    return (
-      <ProjectNotFound
-        title={t("projectDetail.notFound")}
-        backHomeLabel={t("projectDetail.backHome")}
-      />
-    );
+    // Real 404 (not a soft-404 rendered with 200) for unknown slugs.
+    notFound();
   }
 
   const {

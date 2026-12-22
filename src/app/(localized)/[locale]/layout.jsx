@@ -8,6 +8,14 @@ import { Analytics } from "@vercel/analytics/next";
 import CursorTrail from "@/components/CursorTrail";
 import Navbar from "@/components/Navbar";
 import { directionOf, LANGUAGES } from "@/lib/i18n/config";
+import {
+  OPENGRAPH_LOCALES,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+  homeKeywords,
+  otherLocale,
+} from "@/lib/seo";
 import ar from "@/locales/ar.json";
 import en from "@/locales/en.json";
 import { notFound } from "next/navigation";
@@ -33,6 +41,12 @@ const marhey = Marhey({
 
 export const dynamicParams = false;
 
+// themeColor lives in viewport in Next 16 (deprecated inside metadata).
+// #FAF6F0 is --color-paper in globals.css.
+export const viewport = {
+  themeColor: "#FAF6F0",
+};
+
 export async function generateStaticParams() {
   return LANGUAGES.map((locale) => ({ locale }));
 }
@@ -42,10 +56,54 @@ export async function generateMetadata({ params }) {
   if (!LANGUAGES.includes(locale)) {
     notFound();
   }
-  const { meta } = dictionaries[locale];
+  const { meta, hero } = dictionaries[locale];
+  const authorName = hero?.name ?? SITE_NAME;
+  // Canonical/hreflang are intentionally NOT set here: every route defines
+  // its own below (home, project) so children never inherit the home URL.
   return {
-    title: meta.title,
+    metadataBase: new URL(SITE_URL),
+    applicationName: authorName,
+    title: {
+      default: meta.title,
+      template:
+        locale === "ar" ? "%s | علي أيمن" : `%s | ${SITE_NAME}`,
+    },
     description: meta.description,
+    keywords: homeKeywords(locale),
+    authors: [{ name: authorName, url: absoluteUrl(`/${locale}`) }],
+    creator: authorName,
+    publisher: authorName,
+    category: locale === "ar" ? "تقنية" : "Technology",
+    openGraph: {
+      type: "profile",
+      title: meta.title,
+      description: meta.description,
+      url: absoluteUrl(`/${locale}`),
+      siteName: SITE_NAME,
+      locale: OPENGRAPH_LOCALES[locale],
+      alternateLocale: [OPENGRAPH_LOCALES[otherLocale(locale)]],
+      profile: {
+        firstName: "Ali",
+        lastName: "Ayman",
+        username: "Dev3li",
+      },
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: meta.title,
+      description: meta.description,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     icons: {
       icon: [{ url: "/Component4.svg", type: "image/svg+xml" }],
     },
