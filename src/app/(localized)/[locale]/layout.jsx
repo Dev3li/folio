@@ -107,6 +107,10 @@ export async function generateMetadata({ params }) {
     icons: {
       icon: [{ url: "/Component4.svg", type: "image/svg+xml" }],
     },
+    // Google Search Console ownership verification (HTML tag method).
+    verification: {
+      google: "k4SmIoh9tOCO-XU1ht_YNrrr5ehxoEdCLDV5547mUgI",
+    },
   };
 }
 
