@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Dialog from "./Dialog";
+import { LANGUAGE_COOKIE } from "@/lib/i18n/cookie";
 
 export default function Navbar({ navContent, locale, dialogCommon }) {
   const [showComingSoon, setShowComingSoon] = useState(false);
@@ -15,6 +16,9 @@ export default function Navbar({ navContent, locale, dialogCommon }) {
 
   const toggleLanguage = () => {
     const nextPath = pathname.replace(/^\/(ar|en)(?=\/|$)/, `/${nextLanguage}`);
+
+    // Remember the choice so "/" redirects to it next time (1 year).
+    document.cookie = `${LANGUAGE_COOKIE}=${nextLanguage}; path=/; max-age=31536000; samesite=lax`;
 
     router.push(nextPath);
   };
