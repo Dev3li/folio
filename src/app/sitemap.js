@@ -1,3 +1,4 @@
+
 import { LANGUAGES } from "@/lib/i18n/config";
 import {
   absoluteUrl,
@@ -7,13 +8,12 @@ import {
   siteLastModified,
 } from "@/lib/seo";
 
-// Canonical, crawlable URLs only: localized homes + localized projects.
-// The root "/" is a redirect, and _chat is a private (non-routable) folder.
 export default function sitemap() {
   const homeLastModified = siteLastModified();
+
   const homeEntries = LANGUAGES.map((locale) => ({
     url: absoluteUrl(`/${locale}`),
-    lastModified: homeLastModified,
+    ...(homeLastModified && { lastModified: homeLastModified }),
     changeFrequency: "monthly",
     priority: 1,
     alternates: {
@@ -22,19 +22,24 @@ export default function sitemap() {
   }));
 
   const projectEntries = LANGUAGES.flatMap((locale) =>
-    getProjects(locale).map((project) => ({
-      url: absoluteUrl(`/${locale}/project/${project.slug}`),
-      lastModified: projectLastModified(project),
-      changeFrequency: "monthly",
-      priority: 0.8,
-      alternates: {
-        languages: languageAlternates(`/project/${project.slug}`),
-      },
-      images: (project.images?.length
+    getProjects(locale).map((project) => {
+      const lastModified = projectLastModified(project);
+
+      const images = project.images?.length
         ? project.images
-        : [project.thumbnail].filter(Boolean)
-      ).map((image) => absoluteUrl(image)),
-    })),
+        : [project.thumbnail].filter(Boolean);
+
+      return {
+        url: absoluteUrl(`/${locale}/project/${project.slug}`),
+        ...(lastModified && { lastModified }),
+        changeFrequency: "monthly",
+        priority: 0.8,
+        alternates: {
+          languages: languageAlternates(`/project/${project.slug}`),
+        },
+        images: images.map((image) => absoluteUrl(image)),
+      };
+    }),
   );
 
   return [...homeEntries, ...projectEntries];

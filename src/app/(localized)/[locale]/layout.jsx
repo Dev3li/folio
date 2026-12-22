@@ -9,6 +9,7 @@ import CursorTrail from "@/components/CursorTrail";
 import Navbar from "@/components/Navbar";
 import { directionOf, LANGUAGES } from "@/lib/i18n/config";
 import {
+  HOME_OG_IMAGE,
   OPENGRAPH_LOCALES,
   SITE_NAME,
   SITE_URL,
@@ -26,17 +27,24 @@ const dictionaries = { en, ar };
 // Aref Ruqaa and Marhey are loaded for the hero name only (in Arabic),
 // self-hosted at build time because an external CSS @import gets dropped
 // by the build pipeline. Marhey (variable 300..700) is tried first on the
-// hero name; Aref Ruqaa stays loaded as its fallback.
+// hero name; Aref Ruqaa stays loaded as its fallback. Their variables are
+// applied to <html> only on the Arabic locale (see RootLayout), and
+// preload is off: next/font would otherwise preload these files on English
+// pages too, where no element ever uses them. With preload off the browser
+// fetches them only when the Arabic hero actually renders. The arabic
+// subset alone is enough because the Arabic hero name has no Latin glyphs.
 const arefRuqaa = Aref_Ruqaa({
-  subsets: ["arabic", "latin"],
+  subsets: ["arabic"],
   weight: ["400", "700"],
   variable: "--font-aref-ruqaa",
   display: "swap",
+  preload: false,
 });
 const marhey = Marhey({
-  subsets: ["arabic", "latin"],
+  subsets: ["arabic"],
   variable: "--font-marhey",
   display: "swap",
+  preload: false,
 });
 
 export const dynamicParams = false;
@@ -87,11 +95,15 @@ export async function generateMetadata({ params }) {
         lastName: "Ayman",
         username: "Dev3li",
       },
+      // Default social image (static, prerendered asset). Routes with their
+      // own image (projects) override this entirely.
+      images: [HOME_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: meta.title,
       description: meta.description,
+      images: [HOME_OG_IMAGE.url],
     },
     robots: {
       index: true,
@@ -127,10 +139,16 @@ export default async function RootLayout({ children, params }) {
     <html
       lang={locale}
       dir={directionOf(locale)}
-      className={`${arefRuqaa.variable} ${marhey.variable}`}
+      className={
+        locale === "ar"
+          ? `${arefRuqaa.variable} ${marhey.variable}`
+          : undefined
+      }
       suppressHydrationWarning
     >
       <body>
+        {/* Machine-readable summary for AI crawlers/assistants (llms.txt). */}
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt — AI summary of this site" />
         <CursorTrail />
         <Analytics />
         <Navbar navContent={navContent} locale={locale} />
