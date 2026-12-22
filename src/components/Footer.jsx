@@ -1,9 +1,8 @@
-"use client";
+import { getTranslation } from "@/lib/i18n/server";
 
-import { useTranslation } from "react-i18next";
 
-export default function Footer() {
-  const { t } = useTranslation();
+export default async function Footer({locale}) {
+  const  t  = await getTranslation(locale);
 
   return (
     <footer className="border-t border-ink/10 bg-paper">

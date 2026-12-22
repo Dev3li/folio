@@ -1,6 +1,4 @@
-"use client";
-
-import { useTranslation } from "react-i18next";
+import { getTranslation } from "@/lib/i18n/server";
 
 const accentColors = {
   sage: {
@@ -98,8 +96,8 @@ function ServiceItem({ service }) {
   );
 }
 
-export default function Services() {
-  const { t } = useTranslation();
+export default async function Services({locale}) {
+  const  t  = await getTranslation(locale)
   const servicesContent = t("services", { returnObjects: true });
   const services = servicesContent.items;
 

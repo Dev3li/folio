@@ -1,9 +1,8 @@
-"use client";
+import { getTranslation } from "@/lib/i18n/server";
 
-import { useTranslation } from "react-i18next";
 
-export default function Connect() {
-  const { t } = useTranslation();
+export default async function Connect({locale}) {
+  const t  = await getTranslation(locale);
   const connectContent = t("connect", { returnObjects: true });
   const socials = connectContent.socials;
 

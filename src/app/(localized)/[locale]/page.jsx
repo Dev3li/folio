@@ -1,4 +1,11 @@
+import Footer from "@/components/Footer";
+import ScrollToTop from "@/components/ScrollToTop";
+import About from "@/sections/About";
+import Connect from "@/sections/Connect";
 import Hero from "@/sections/hero/Hero";
+import Services from "@/sections/Services";
+import Skills from "@/sections/skills/Skills";
+import Work from "@/sections/work/Work";
 
 
 function Divider() {
@@ -18,18 +25,18 @@ export default async function HomePage({params}) {
       <main className="relative z-10 max-w-4xl mx-auto">
         <Hero locale={locale} />
         <Divider />
-        {/*  <About />
+        <About locale={locale} />
         <Divider />
-        <Skills />
+        <Skills  locale={locale} />
         <Divider />
-        <Services />
+        <Services locale={locale} />
         <Divider />
-        <Work />
+        <Work locale={locale} />
         <Divider />
-        <Connect /> */}
+        <Connect locale={locale} />
       </main>
-      {/* <Footer />
-      <ScrollToTop /> */}
+      <Footer locale={locale} />
+      <ScrollToTop />
     </>
   );
 }

@@ -1,6 +1,4 @@
-"use client";
-
-import { useTranslation } from "react-i18next";
+import { getTranslation } from "@/lib/i18n/server";
 
 function H({ children }) {
   return (
@@ -14,8 +12,8 @@ function H({ children }) {
   );
 }
 
-export default function About() {
-  const { t } = useTranslation();
+export default async function About({locale}) {
+  const t = await getTranslation(locale);
   const aboutContent = t("about", { returnObjects: true });
 
   return (

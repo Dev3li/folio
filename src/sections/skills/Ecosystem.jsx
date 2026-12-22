@@ -1,7 +1,3 @@
-"use client";
-
-import { useTranslation } from "react-i18next";
-
 /* Skills subsection (not its own section): the ecosystem categories
    are part of the skills story, rendered quietly inside the Skills
    section. This component stays in its own file — and its data in
@@ -9,6 +5,8 @@ import { useTranslation } from "react-i18next";
    separate from the `skills` orbit data — so categories/items can
    be edited or added there without touching the Skills component.
    Items may be plain strings or objects with a `name`. */
+
+import { getTranslation } from "@/lib/i18n/server";
 
 function EcosystemGroup({ category }) {
   const items = Array.isArray(category.items) ? category.items : [];
@@ -45,8 +43,9 @@ function EcosystemGroup({ category }) {
   );
 }
 
-export default function Ecosystem() {
-  const { t } = useTranslation();
+export default async function Ecosystem({ locale }) {
+  const  t  = await getTranslation(locale);
+
   const ecosystemContent = t("ecosystem", { returnObjects: true });
   const rawCategories = Array.isArray(ecosystemContent?.categories)
     ? ecosystemContent.categories
@@ -67,7 +66,10 @@ export default function Ecosystem() {
       </div>
 
       <h3 className="flex items-center justify-center gap-2 text-center font-hand text-2xl text-ink/75">
-        <span className="text-base text-[var(--color-accent)]" aria-hidden="true">
+        <span
+          className="text-base text-[var(--color-accent)]"
+          aria-hidden="true"
+        >
           ✦
         </span>
         {ecosystemContent.title}

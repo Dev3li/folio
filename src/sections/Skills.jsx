@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import Ecosystem from "./Ecosystem";
+import Ecosystem from "./skills/Ecosystem";
 
 /* ── layout ──────────────────────────────────────────────────
    Orbits are generated dynamically from the categories/items in
@@ -168,7 +168,8 @@ function OrbitLegend({ categories }) {
   );
 }
 
-export default function Skills() {
+export default function Skills({locale}) {
+
   const { t } = useTranslation();
   const skillsContent = t("skills", { returnObjects: true });
   const rawCategories = Array.isArray(skillsContent.categories)
@@ -569,7 +570,7 @@ export default function Skills() {
         </div>
 
         {/* ── ecosystem subsection (own component + data, part of Skills) ── */}
-        <Ecosystem />
+        <Ecosystem locale={locale} />
       </div>
     </section>
   );
