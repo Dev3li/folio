@@ -10,7 +10,7 @@ export default async function ProjectEntry({ project, index, locale }) {
 
   return (
     <Link
-      href={`/project/${project.slug}`}
+      href={`${locale}/project/${project.slug}`}
       className={`
         group relative grid grid-cols-1 items-center gap-8 py-12
         md:grid-cols-2 md:gap-12 md:py-16
