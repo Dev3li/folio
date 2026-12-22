@@ -68,6 +68,7 @@ export default async function HomePage({params}) {
   if (!LANGUAGES.includes(locale)) {
     notFound();
   }
+  const scrollToTopLabel = dictionaries[locale].a11y.scrollToTop;
   return (
     <>
       <JsonLd data={buildHomeJsonLd(locale)} />
@@ -85,7 +86,7 @@ export default async function HomePage({params}) {
         <Connect locale={locale} />
       </main>
       <Footer locale={locale} />
-      <ScrollToTop />
+      <ScrollToTop ariaLabel={scrollToTopLabel} />
     </>
   );
 }

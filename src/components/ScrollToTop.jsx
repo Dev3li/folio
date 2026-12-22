@@ -1,10 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useTranslation } from "react-i18next";
 
-export default function ScrollToTop() {
-  const { t } = useTranslation();
+export default function ScrollToTop({ ariaLabel }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -18,7 +16,7 @@ export default function ScrollToTop() {
   return (
     <button
       onClick={scrollToTop}
-      aria-label={t("a11y.scrollToTop")}
+      aria-label={ariaLabel}
       className={`fixed bottom-8 end-8 z-50 w-12 h-12 bg-[var(--color-paper)] text-ink shadow-lg border-2 border-ink/15 flex items-center justify-center font-hand text-2xl transition-all duration-300 hover:bg-[var(--color-accent-light)] hover:border-[var(--color-accent)] ${
         show
           ? "opacity-100 translate-y-0 pointer-events-auto"
