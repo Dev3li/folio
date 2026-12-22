@@ -10,6 +10,7 @@ import Skills from "@/sections/skills/Skills";
 import Work from "@/sections/work/Work";
 import { LANGUAGES } from "@/lib/i18n/config";
 import {
+  HOME_OG_IMAGE,
   OPENGRAPH_LOCALES,
   SITE_NAME,
   absoluteUrl,
@@ -25,10 +26,7 @@ export async function generateMetadata({ params }) {
   if (!LANGUAGES.includes(locale)) {
     notFound();
   }
-  const { meta } = dictionaries[locale];
-  // No explicit og/twitter images here: the colocated opengraph-image.js /
-  // twitter-image.js files in this segment inject the correct generated URL
-  // (hardcoding "/opengraph-image" 404s under the Turbopack route naming).
+  const { meta, hero } = dictionaries[locale];
   return {
     title: { absolute: meta.title },
     description: meta.description,
@@ -49,11 +47,18 @@ export async function generateMetadata({ params }) {
         lastName: "Ayman",
         username: "Dev3li",
       },
+      images: [
+        {
+          ...HOME_OG_IMAGE,
+          alt: `${hero.name} — ${hero.role}`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: meta.title,
       description: meta.description,
+      images: [HOME_OG_IMAGE.url],
     },
   };
 }
