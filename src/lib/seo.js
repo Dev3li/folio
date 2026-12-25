@@ -161,34 +161,94 @@ export function truncateDescription(text = "", maxLength = 160) {
   ).trim()}…`;
 }
 
+
 const HOME_KEYWORDS = {
   en: [
     "Ali Ayman",
+    "Ali Ayman Mohamed",
+
+    // Professional Identity
     "Full-Stack Developer",
     "Software Engineer",
+    "Web Developer",
+    "Software Developer",
+    "Freelance Software Developer",
+
+    // Software Companies & Services
+    "Software Company Egypt",
+    "Software Development Company Egypt",
+    "Web Development Company Egypt",
+    "Website Design Company Egypt",
+    "IT Company Egypt",
+    "Digital Solutions Company",
+    "Software Development Services",
+    "Custom Software Development",
+    "Business Software Solutions",
+    "Web Application Development",
+    "Enterprise Software Development",
+
+    // Technologies
     "Next.js Developer",
     "React Developer",
-    "TypeScript",
-    "Node.js",
-    "Supabase",
-    "PostgreSQL",
-    "Tailwind CSS",
+    "TypeScript Developer",
+    "Node.js Developer",
+    "Supabase Developer",
+    "JavaScript Developer",
+
+    // Location
+    "Software Company Assiut",
+    "Software Development Egypt",
     "Web Developer Egypt",
+    "Web Development Assiut",
   ],
+
   ar: [
     "علي أيمن",
+    "علي أيمن محمد",
+
+    // الهوية المهنية
     "مطور Full-Stack",
     "مهندس برمجيات",
+    "مطور مواقع",
+    "مطور تطبيقات ويب",
+    "مبرمج مواقع",
+    "مطور برمجيات",
+
+    // شركات البرمجيات والخدمات
+    "شركة برمجيات",
+    "شركة برمجة في مصر",
+    "شركات برمجيات مصر",
+    "شركة تطوير مواقع",
+    "شركة تصميم مواقع",
+    "شركة تطوير تطبيقات",
+    "شركة حلول تقنية",
+    "شركة حلول رقمية",
+    "خدمات تطوير البرمجيات",
+    "خدمات البرمجة",
+    "تطوير أنظمة مخصصة",
+    "برمجة مواقع للشركات",
+    "تصميم وتطوير مواقع",
+    "أنظمة إدارة الأعمال",
+    "حلول برمجية للشركات",
+    "تطوير تطبيقات الويب",
+
+    // التقنيات
     "مطور Next.js",
     "مطور React",
-    "TypeScript",
-    "Node.js",
-    "Supabase",
-    "PostgreSQL",
-    "Tailwind CSS",
+    "مطور TypeScript",
+    "مطور Node.js",
+    "مطور Supabase",
+    "مطور JavaScript",
+
+    // الموقع الجغرافي
+    "شركة برمجيات مصر",
+    "شركة برمجة أسيوط",
     "مطور ويب مصر",
+    "مطور مواقع أسيوط",
+    "خدمات برمجة مصر",
   ],
 };
+
 
 export function homeKeywords(locale) {
   return HOME_KEYWORDS[normalizeLanguage(locale)];
