@@ -15,7 +15,7 @@ export default function HeroImageSection({
   if (!src) return null;
 
   return (
-    <div className="mb-20 sketch-border overflow-hidden">
+    <div className="project-hero-media mb-20 sketch-border overflow-hidden">
       <ZoomableImage
         src={src}
         alt={alt}
