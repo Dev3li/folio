@@ -13,23 +13,25 @@ export default function ProjectHero({
   github,
   liveDemoLabel,
   viewSourceLabel,
+  demoOnRequestLabel,
+  privateProjectLabel,
 }) {
   return (
     <>
       {/* Back Navigation */}
       <Link
         href="/"
-        className="inline-flex items-center gap-2 font-hand text-lg text-ink-light hover:text-ink transition-colors mb-12"
+        className="project-back-link inline-flex items-center gap-2 font-hand text-lg text-ink-light hover:text-ink transition-colors mb-12"
       >
         <span className="dir-arrow">←</span>
         {backLabel}
       </Link>
 
       {/* Project Hero */}
-      <header className="mb-16 md:mb-20">
+      <header className="project-hero mb-16 md:mb-20">
         <div className="flex flex-wrap items-center gap-3 mb-5">
           {projectType && (
-            <span className="font-hand text-sm px-3 py-1 sketch-border">
+            <span className="project-type-badge font-hand text-sm px-3 py-1 sketch-border">
               {projectType}
             </span>
           )}
@@ -46,10 +48,11 @@ export default function ProjectHero({
           {description}
         </p>
 
-        <div className="flex flex-wrap items-center gap-3 mb-9">
+        <div className="project-role-row flex flex-wrap items-center gap-3 mb-9">
           {role && (
-            <span className="font-hand text-base text-ink-light">
-              {roleLabel}: {role}
+            <span className="project-role">
+              <span className="project-role-label font-hand">{roleLabel}</span>
+              <span className="project-role-value font-hand">{role}</span>
             </span>
           )}
         </div>
@@ -60,6 +63,8 @@ export default function ProjectHero({
           github={github}
           liveDemoLabel={liveDemoLabel}
           viewSourceLabel={viewSourceLabel}
+          demoOnRequestLabel={demoOnRequestLabel}
+          privateProjectLabel={privateProjectLabel}
           variant="hero"
         />
       </header>

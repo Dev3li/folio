@@ -304,7 +304,7 @@
         ],
 
         "demo": "",
-        "github": "https://github.com/Dev3li/Ahl-Elkhair-App",
+        "github": "",
 
         "projectType": "Full-Stack Web Application",
 
@@ -482,7 +482,7 @@
         ],
 
         "demo": "https://natigtakth3.vercel.app/",
-        "github": "https://github.com/Dev3li/natiga",
+        "github": "",
 
         "projectType": "Full-Stack Web Application",
 
@@ -646,6 +646,8 @@
     "back": "Back",
     "liveDemo": "Live Demo",
     "viewSource": "View Source",
+    "demoOnRequest": "Demo available on request",
+    "privateProject": "Private project",
     "features": "Features",
     "gallery": "Project Gallery",
     "screenshotAlt": "screenshot",

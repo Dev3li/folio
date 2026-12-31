@@ -19,7 +19,7 @@ export default function GallerySection({
     <Section title={labels.title} subtitle={labels.subtitle}>
       <div className="grid sm:grid-cols-2 gap-5">
         {images.slice(1).map((img, index) => (
-          <div key={`${img}-${index}`} className="sketch-border overflow-hidden">
+          <div key={`${img}-${index}`} className="project-gallery-media sketch-border overflow-hidden">
             <ZoomableImage
               src={img}
               alt={alts[index]}

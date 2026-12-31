@@ -73,7 +73,7 @@ export default async function ProjectDetail({ slug, locale }) {
   };
 
   return (
-    <article className="min-h-screen bg-[var(--color-paper)] pt-14">
+    <article className="project-detail min-h-screen bg-[var(--color-paper)] pt-14">
       <div className="max-w-6xl mx-auto px-6 md:px-12 py-12 md:py-20">
         <ProjectHero
           projectType={projectType}
@@ -87,6 +87,11 @@ export default async function ProjectDetail({ slug, locale }) {
           github={github}
           liveDemoLabel={t("projectDetail.liveDemo")}
           viewSourceLabel={t("projectDetail.viewSource")}
+          demoOnRequestLabel={label(
+            "demoOnRequest",
+            "Demo available on request",
+          )}
+          privateProjectLabel={label("privateProject", "Private project")}
         />
 
         <HeroImageSection
@@ -225,14 +230,20 @@ export default async function ProjectDetail({ slug, locale }) {
 
         <BottomCta
           title={label("endTitle", "Interested in this project?")}
-          subtitle={label(
-            "endSubtitle",
-            "Explore the live project or source code.",
-          )}
+          subtitle={
+            demo || github
+              ? label("endSubtitle", "Explore the live project or source code.")
+              : ""
+          }
           demo={demo}
           github={github}
           liveDemoLabel={t("projectDetail.liveDemo")}
           viewSourceLabel={t("projectDetail.viewSource")}
+          demoOnRequestLabel={label(
+            "demoOnRequest",
+            "Demo available on request",
+          )}
+          privateProjectLabel={label("privateProject", "Private project")}
         />
       </div>
     </article>

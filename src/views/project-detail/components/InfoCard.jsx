@@ -1,6 +1,6 @@
 export default function InfoCard({ title, description, index }) {
   return (
-    <div className="sketch-border p-5 md:p-6 h-full bg-[var(--color-paper)]">
+    <div className="project-card sketch-border p-5 md:p-6 h-full bg-[var(--color-paper)]">
       {index !== undefined && (
         <span className="font-hand text-sm text-ink-light mb-4 block">
           {String(index + 1).padStart(2, "0")}
