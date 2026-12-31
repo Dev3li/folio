@@ -289,7 +289,7 @@
         "slug": "ahl-elkhair-app",
         "title": "Ahl Elkhair App",
         "desc": "A full-stack charity management platform connecting contributors, supporters, and administrators through a secure, role-based system for managing charitable contributions and community support.",
-
+        "status": "Present",
         "longDesc": "Ahl Elkhair is a full-stack charitable management platform built to organize and simplify community support activities. It provides a centralized environment where users can manage contributions, support people in need, and coordinate charitable operations through a structured role-based system. The platform features Google OAuth authentication, user profile management, account activation workflows, and permission-based access control. Administrators can manage users, review activation requests, and oversee platform activities, while authorized supporters can manage contributions, register people in need, and access relevant supporter information. Built with React, TypeScript, and Supabase, the application combines a responsive Arabic RTL interface with PostgreSQL database security, Row Level Security (RLS), and controlled database operations to ensure data privacy and reliable access management.",
 
         "thumbnail": "/images/projects/ahl-elkhair/home_1.webp",
@@ -472,7 +472,7 @@
         "slug": "thanaweya-amma-results",
         "title": "Thanaweya Amma Results",
         "desc": "A full-stack web application for checking Egyptian General Secondary Education results using seat numbers. It provides a fast and seamless search experience through a responsive Arabic interface, backed by a PostgreSQL database and a dedicated API for retrieving results.",
-
+        "status": "Present",
         "longDesc": "Thanaweya Amma Results is a full-stack web application designed to simplify the process of checking Egyptian General Secondary Education results. Students can easily retrieve their results by entering their seat numbers through a simple and intuitive search interface. The project relies on a PostgreSQL database hosted on Neon to store student information and examination results, with a backend API built using Express.js to handle requests and retrieve data. Prisma ORM is used to interact with the database and organize queries, while Rate Limiting is implemented to prevent excessive requests and Zod is used for input validation. The frontend is built with React 19, Vite, and TypeScript, alongside Tailwind CSS v4 and shadcn/ui to create a modern interface that supports Arabic and Right-to-Left (RTL) layouts. The application also features Light and Dark modes, as well as smooth CSS animations to enhance the user experience. The frontend is deployed on Vercel, while the Backend API is hosted on Railway, with Vercel Analytics integrated to monitor application performance and usage.",
 
         "thumbnail": "/images/projects/natiga/natiga.webp",

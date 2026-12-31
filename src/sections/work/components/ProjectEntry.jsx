@@ -62,7 +62,7 @@ export default async function ProjectEntry({ project, index, locale }) {
           <span className="h-px w-10 bg-[#D4A373]/50" />
 
           <span className="font-hand text-sm text-ink-light">
-            {labels.featured}
+            {project.status}
           </span>
         </div>
 
